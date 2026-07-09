@@ -17,3 +17,22 @@
 - Define layouts and component system.
 - Plan content collections.
 - Plan SEO structure.
+
+## Day 2 — Project Foundation
+
+### Completed
+
+- Created website architecture blueprint
+- Created design system specification
+- Created design decisions log
+- Introduced design token system
+- Structured global styling architecture
+- Established documentation workflow
+- Defined long-term engineering standards
+
+### Next
+
+- Build CSS reset
+- Define typography system
+- Create reusable layout components
+- Build navigation
