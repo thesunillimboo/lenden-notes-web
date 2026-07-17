@@ -1,0 +1,45 @@
+---
+interface Props {
+  as?: keyof HTMLElementTagNameMap;
+  size?: "default" | "narrow";
+  class?: string;
+}
+
+const {
+  as: Tag = "div",
+  size = "default",
+  class: className,
+} = Astro.props;
+---
+
+<Tag
+  class:list={[
+    "container",
+    `container--${size}`,
+    className,
+  ]}
+>
+  <slot />
+</Tag>
+
+<style>
+  .container {
+    width: min(100% - 2rem, var(--container-width));
+    margin-inline: auto;
+  }
+
+  .container--narrow {
+    width: min(100% - 2rem, var(--content-width));
+  }
+
+  @media (min-width: 768px) {
+    .container,
+    .container--narrow {
+      width: min(100% - 3rem, var(--container-width));
+    }
+
+    .container--narrow {
+      width: min(100% - 3rem, var(--content-width));
+    }
+  }
+</style>

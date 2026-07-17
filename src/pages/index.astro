@@ -1,26 +1,34 @@
 ---
+import Container from "../components/common/Container.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout
-  title="LenDen Notes — Remember who owes what"
-  description="Track money you lent, borrowed, repayments, due dates, and interest with LenDen Notes."
->
-  <main>
-    <h1>LenDen Notes</h1>
-    <p>Never forget who owes what.</p>
-  </main>
-</BaseLayout>
-<main>
-  <h1>Simple records. Clear balances.</h1>
-
-  <h2>Know who owes what.</h2>
-
-  <h3>Your personal lending and borrowing ledger.</h3>
+<BaseLayout>
+<Container class="test-default">
+  <h1>Default Container</h1>
 
   <p>
-    LenDen Notes helps you keep track of money you lend, borrow, pay and receive.
+    This content should be centered and use the default website width.
   </p>
+</Container>
 
-  <small>Designed for everyday personal transactions.</small>
-</main>
+<hr />
+
+<Container size="narrow" class="test-narrow">
+  <h2>Narrow Container</h2>
+
+  <p>
+    This content should have a much narrower reading width.
+  </p>
+</Container>
+
+<style>
+  .test-default {
+    background: #e0f2fe;
+  }
+
+  .test-narrow {
+    background: #dcfce7;
+  }
+</style>
+</BaseLayout>
