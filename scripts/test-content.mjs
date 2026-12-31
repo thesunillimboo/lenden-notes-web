@@ -105,6 +105,12 @@ function verifyRoutes(mode) {
   assert.match(relatedArticle, /<img[^>]+alt="Fixture illustration"/);
   const legal = html("fixture-legal");
   const home = html("");
+  const productPages = [
+    home,
+    html("features"),
+    html("how-it-works"),
+    html("download"),
+  ];
   const filtered = [
     "blog/fixture-draft",
     "blog/fixture-default-draft",
@@ -120,7 +126,7 @@ function verifyRoutes(mode) {
       `Unexpected draft route: ${route}`,
     );
   }
-  for (const page of [article, guide, legal, home]) {
+  for (const page of [article, guide, legal, ...productPages]) {
     assert.equal((page.match(/<h1(?:\s|>)/g) ?? []).length, 1);
     assert.equal((page.match(/<main(?:\s|>)/g) ?? []).length, 1);
     assert.match(page, /href="#main-content"/);
@@ -146,8 +152,30 @@ function verifyRoutes(mode) {
   assert.match(guide, /href="\/help\/fixture-related\/"/);
   assert.doesNotMatch(guide, /href="\/help\/fixture-draft\/"/);
   assert.match(legal, /Effective date:/);
-  assert.match(home, /name="robots" content="noindex, nofollow"/);
-  assert.doesNotMatch(home, /rel="canonical"/);
+  // Keep product pages non-indexable until approved public cutover.
+  for (const page of productPages) {
+    assert.match(page, /name="robots" content="noindex, nofollow"/);
+    assert.doesNotMatch(page, /rel="canonical"/);
+    for (const path of ["/download/", "/features/", "/how-it-works/"]) {
+      assert.ok(page.includes(`href="${path}"`), `Missing navigation: ${path}`);
+    }
+    for (const [, path] of page.matchAll(/<img[^>]+src="(\/app\/[^"]+)"/g)) {
+      assert.ok(
+        existsSync(join(work, "dist", path)),
+        `Missing screen: ${path}`,
+      );
+    }
+  }
+  const download = html("download");
+  for (const page of [home, download]) {
+    assert.ok(
+      page.includes(
+        'href="https://play.google.com/store/apps/details?id=com.nepalifx.lendennotes"',
+      ),
+    );
+    assert.doesNotMatch(page, /href="https:\/\/apps\.apple\.com/);
+  }
+  assert.match(download, /App Store availability not yet confirmed/);
   assert.match(legal, /name="robots" content="noindex, nofollow"/);
   for (const [page, path] of [
     [article, "blog/fixture-article/"],

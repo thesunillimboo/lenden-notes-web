@@ -1,0 +1,175 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import Section from "../components/common/Section.astro";
+import SectionHeading from "../components/common/SectionHeading.astro";
+import AppScreen from "../components/marketing/AppScreen.astro";
+import DownloadCTA from "../components/marketing/DownloadCTA.astro";
+import Button from "../components/common/Button.astro";
+import { siteConfig } from "../config/site.mjs";
+---
+
+<MarketingLayout
+  title="How LenDen Notes works"
+  description="Learn how to record money lent or borrowed, add due dates and reminders, record repayments and understand remaining balances in LenDen Notes."
+  noindex
+>
+  <Section surface="white" spacing="spacious" labelledBy="how-title">
+    <div class="intro">
+      <div class="copy">
+        <h1 id="how-title">From a money promise to a clear record.</h1>
+        <p>
+          LenDen Notes helps you remember the amount, the person and the
+          payments. Start with one record and add details when you need them.
+        </p>
+        <Button href={siteConfig.paths.download}>Get LenDen Notes</Button>
+      </div>
+      <div class="visual">
+        <AppScreen screen="new-record" eager />
+      </div>
+    </div>
+  </Section>
+  <Section labelledBy="steps-title">
+    <SectionHeading id="steps-title" title="Three everyday steps." />
+    <ol class="steps">
+      <li>
+        <h3>Record the money.</h3>
+        <p>
+          Choose the person, enter the amount and currency, and indicate whether
+          you lent or borrowed the money.
+        </p>
+      </li>
+      <li>
+        <h3>Keep the details.</h3>
+        <p>
+          Add the reason or notes when helpful. Set a due date and optional
+          reminder if you agreed on a repayment date.
+        </p>
+      </li>
+      <li>
+        <h3>Record repayments.</h3>
+        <p>
+          When money is paid back, add the repayment to the person's ledger.
+          Check the remaining balance rather than guessing.
+        </p>
+      </li>
+    </ol>
+  </Section>
+  <Section surface="white" labelledBy="example-title">
+    <div class="example">
+      <div class="copy">
+        <h2 id="example-title">Even partial repayments stay clear.</h2>
+        <p>
+          Imagine lending a friend NPR 5,000. They pay back NPR 2,000 a few days
+          later. By recording both transactions, you can see the remaining NPR
+          3,000.
+        </p>
+        <p>
+          LenDen Notes records what happened between you and the other person.
+          It doesn't move money or collect payments.
+        </p>
+      </div>
+      <div class="example-card">
+        <h3>Example: money lent</h3>
+        <dl>
+          <div>
+            <dt>You lent</dt>
+            <dd>NPR 5,000</dd>
+          </div>
+          <div>
+            <dt>Repaid to you</dt>
+            <dd>− NPR 2,000</dd>
+          </div>
+          <div class="balance">
+            <dt>Remaining</dt>
+            <dd>NPR 3,000</dd>
+          </div>
+        </dl>
+        <small>Illustrative amounts, not an app screenshot.</small>
+      </div>
+    </div>
+  </Section>
+  <DownloadCTA />
+</MarketingLayout>
+
+<style>
+  .intro,
+  .example {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+  }
+  .copy p {
+    max-width: 55ch;
+    font-size: var(--font-size-lg);
+  }
+  .visual {
+    display: grid;
+    justify-items: center;
+    padding: var(--space-5);
+    border-radius: var(--radius-xl);
+    background: var(--color-primary-soft);
+  }
+  .steps {
+    display: grid;
+    gap: var(--space-5);
+    list-style: decimal inside;
+  }
+  .steps li {
+    border-top: 2px solid var(--color-primary);
+    padding-top: var(--space-4);
+  }
+  .steps li::marker {
+    color: var(--color-primary-dark);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+  }
+  .steps h3 {
+    display: inline;
+  }
+  .steps p {
+    margin-top: var(--space-3);
+  }
+  .example-card {
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+    background: var(--color-surface-muted);
+    border-radius: var(--radius-xl);
+  }
+  dl {
+    margin: var(--space-5) 0;
+  }
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+  }
+  dd {
+    margin: 0;
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  .balance {
+    border-top: 1px solid var(--color-control-border);
+    color: var(--color-primary-dark);
+    font-weight: var(--font-weight-bold);
+  }
+  small {
+    color: var(--color-text-muted);
+  }
+  @media (min-width: 800px) {
+    .intro,
+    .example {
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-8);
+    }
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

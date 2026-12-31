@@ -1,0 +1,126 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import Section from "../components/common/Section.astro";
+import StoreBadge from "../components/marketing/StoreBadge.astro";
+import Button from "../components/common/Button.astro";
+import Card from "../components/common/Card.astro";
+import { siteConfig } from "../config/site.mjs";
+const { paths, stores } = siteConfig;
+---
+
+<MarketingLayout
+  title="Download LenDen Notes"
+  description="Get the LenDen Notes personal lending and borrowing tracker on Google Play. Check Android and iOS app availability."
+  noindex
+>
+  <Section surface="white" spacing="spacious" labelledBy="download-title">
+    <div class="intro">
+      <img src="/logo.svg" alt="" width="96" height="96" />
+      <h1 id="download-title">Get LenDen Notes.</h1>
+      <p>
+        Keep track of the everyday money you lend and borrow, directly on your
+        phone.
+      </p>
+    </div>
+    <div class="platforms">
+      <Card as="article">
+        <div class="platform">
+          <h2>Android</h2>
+          {stores.android ? (
+            <>
+              <p class="status">Available on Google Play</p>
+              <p>
+                Open the official listing to install LenDen Notes on your
+                Android device.
+              </p>
+              <StoreBadge platform="android" />
+            </>
+          ) : (
+            <p>Android download availability has not been confirmed.</p>
+          )}
+        </div>
+      </Card>
+      <Card as="article">
+        <div class="platform">
+          <h2>iPhone</h2>
+          {stores.ios ? (
+            <>
+              <p class="status">Available on the App Store</p>
+              <p>
+                Open the official listing to install LenDen Notes on your
+                iPhone.
+              </p>
+              <StoreBadge platform="ios" />
+            </>
+          ) : (
+            <>
+              <p class="pending">App Store availability not yet confirmed</p>
+              <p>
+                We'll add the official App Store link here when it is available.
+              </p>
+            </>
+          )}
+        </div>
+      </Card>
+    </div>
+    <div class="help">
+      <p>Want to understand the app before downloading?</p>
+      <Button href={paths.howItWorks} variant="secondary">
+        See how it works
+      </Button>
+    </div>
+  </Section>
+</MarketingLayout>
+<style>
+  .intro {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: center;
+    text-align: center;
+    margin-bottom: var(--space-7);
+  }
+  .intro img {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .intro p {
+    max-width: 52ch;
+    font-size: var(--font-size-lg);
+  }
+  .platforms {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 850px;
+    margin-inline: auto;
+  }
+  .platform {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .platform h2 {
+    font-size: var(--font-size-3xl);
+  }
+  .status,
+  .pending {
+    font-weight: var(--font-weight-semibold);
+  }
+  .status {
+    color: var(--color-primary-dark);
+  }
+  .pending {
+    color: var(--color-text-muted);
+  }
+  .help {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    text-align: center;
+    margin-top: var(--space-7);
+  }
+  @media (min-width: 680px) {
+    .platforms {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

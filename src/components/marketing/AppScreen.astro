@@ -1,0 +1,46 @@
+---
+interface Props {
+  screen: "overview" | "person-ledger" | "due-dates" | "new-record";
+  eager?: boolean;
+}
+const { screen, eager = false } = Astro.props;
+const descriptions = {
+  overview:
+    "LenDen Notes home screen showing money to receive, money to repay and a list of people.",
+  "person-ledger":
+    "A personal ledger showing repayments and borrowing records for one person.",
+  "due-dates":
+    "Who's Due screen showing overdue and upcoming records in different currencies.",
+  "new-record":
+    "New Record screen with person, amount, currency, transaction direction, date and optional reminder fields.",
+};
+---
+
+<figure class="screen">
+  <img
+    src={`/app/${screen}.png`}
+    alt={descriptions[screen]}
+    width="498"
+    height="1080"
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={eager ? "high" : "auto"}
+  />
+</figure>
+
+<style>
+  .screen {
+    margin: 0;
+    width: 100%;
+    max-width: 268px;
+    border: 5px solid var(--color-text);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    background: var(--color-surface);
+  }
+  img {
+    width: 100%;
+    height: auto;
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import Section from "../common/Section.astro";
+import Button from "../common/Button.astro";
+import { siteConfig } from "../../config/site.mjs";
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "Let LenDen Notes remember for you.",
+  description = "Give everyday lending and borrowing a place of its own.",
+} = Astro.props;
+---
+
+<Section labelledBy="download-title" surface="white">
+  <div class="download-cta">
+    <div>
+      <h2 id="download-title">{title}</h2>
+      <p>{description}</p>
+    </div>
+    <Button href={siteConfig.paths.download}>Get LenDen Notes</Button>
+  </div>
+</Section>
+
+<style>
+  .download-cta {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    align-items: center;
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-xl);
+    padding: clamp(var(--space-5), 5vw, var(--space-8));
+  }
+  h2 {
+    max-width: 22ch;
+    color: var(--color-primary-dark);
+  }
+  p {
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 768px) {
+    .download-cta {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>
