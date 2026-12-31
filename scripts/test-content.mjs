@@ -111,6 +111,15 @@ function verifyRoutes(mode) {
     html("how-it-works"),
     html("download"),
   ];
+  const supportPages = [
+    html("about"),
+    html("contact"),
+    html("faq"),
+    html("privacy-policy"),
+    html("terms"),
+    readFileSync(join(work, "dist", "404.html"), "utf8"),
+  ];
+  const [about, contact, faq, privacy, terms] = supportPages;
   const filtered = [
     "blog/fixture-draft",
     "blog/fixture-default-draft",
@@ -126,11 +135,25 @@ function verifyRoutes(mode) {
       `Unexpected draft route: ${route}`,
     );
   }
-  for (const page of [article, guide, legal, ...productPages]) {
+  for (const page of [
+    article,
+    guide,
+    legal,
+    ...productPages,
+    ...supportPages,
+  ]) {
     assert.equal((page.match(/<h1(?:\s|>)/g) ?? []).length, 1);
     assert.equal((page.match(/<main(?:\s|>)/g) ?? []).length, 1);
     assert.match(page, /href="#main-content"/);
-    assert.doesNotMatch(page, /<script(?:\s|>)/);
+    if (page === home) {
+      assert.equal((page.match(/<script(?:\s|>)/g) ?? []).length, 1);
+      assert.match(page, /window\.location\.hash === "#privacy-policy"/);
+      assert.match(page, /window\.location\.replace\(privacyPath\)/);
+      assert.match(page, /privacyPath = "\/privacy-policy\/"/);
+      assert.match(page, /id="privacy-policy"/);
+    } else {
+      assert.doesNotMatch(page, /<script(?:\s|>)/);
+    }
     for (const [, path] of page.matchAll(/href="(\/(?!\/)[^"#?]*)[^"]*"/g)) {
       // Includes stylesheet/favicon links and every site-relative navigation target.
       const target = join(work, "dist", path);
@@ -139,6 +162,38 @@ function verifyRoutes(mode) {
         `Broken internal destination: ${path}`,
       );
     }
+  }
+  for (const page of [...productPages, ...supportPages]) {
+    for (const path of [
+      "/about/",
+      "/contact/",
+      "/faq/",
+      "/privacy-policy/",
+      "/terms/",
+    ]) {
+      assert.ok(
+        page.includes(`href="${path}"`),
+        `Missing support navigation: ${path}`,
+      );
+    }
+  }
+  for (const page of supportPages) {
+    assert.match(page, /name="robots" content="noindex, nofollow"/);
+    assert.doesNotMatch(page, /rel="canonical"/);
+  }
+  assert.match(about, /NepaliFx/);
+  assert.match(contact, /href="mailto:fxnepali@gmail.com"/);
+  assert.match(faq, /<details[^>]*>[\s\S]*?<summary/);
+  assert.match(
+    privacy,
+    /href="https:\/\/nepalifx.com\/lenden-notes\/privacy-policy.html"/,
+  );
+  if (mode === "preview") {
+    assert.match(privacy, /draft for review/);
+    assert.match(terms, /Draft for owner review/);
+  } else {
+    assert.doesNotMatch(privacy, /draft for review/);
+    assert.doesNotMatch(terms, /Draft for owner review/);
   }
   assert.match(article, /Fixture author/);
   assert.match(article, /datetime="2020-01-01"/);

@@ -1,0 +1,54 @@
+---
+import ReadingLayout from "../layouts/ReadingLayout.astro";
+import { siteConfig } from "../config/site.mjs";
+const { paths, support } = siteConfig;
+---
+
+<ReadingLayout
+  title="Contact LenDen Notes"
+  description="Need help with LenDen Notes or have feedback? Here is how to contact our app support team."
+  noindex
+>
+  <section class="support-panel" aria-labelledby="support-title">
+    <h2 id="support-title">Email support</h2>
+    <p>
+      <a href={`mailto:${support.email}`}>{support.email}</a>
+    </p>
+    <p>
+      Use this address for app questions, problems, suggestions and privacy
+      enquiries.
+    </p>
+  </section>
+  <h2>When reporting an issue</h2>
+  <p>To help us understand what happened, include:</p>
+  <ul>
+    <li>Your device and operating system.</li>
+    <li>The app version, if you know it.</li>
+    <li>What you were trying to do, and what happened instead.</li>
+  </ul>
+  <p>
+    Please do not send passwords, private financial details or other people's
+    personal information. If you send a screenshot, remove names, amounts and
+    other sensitive information first.
+  </p>
+  <h2>Find an answer first</h2>
+  <p>
+    Visit our <a href={paths.faq}>frequently asked questions</a>,{" "}
+    <a href={paths.howItWorks}>how-it-works guide</a> or{" "}
+    <a href={paths.privacy}>privacy policy page</a>.
+  </p>
+</ReadingLayout>
+<style>
+  .support-panel {
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+  }
+  .support-panel h2 {
+    margin-block: 0 var(--space-2);
+  }
+  .support-panel p + p {
+    margin-top: var(--space-2);
+  }
+</style>

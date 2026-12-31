@@ -14,6 +14,11 @@ export const availableRoutes: readonly string[] = [
   paths.features,
   paths.howItWorks,
   paths.download,
+  paths.about,
+  paths.contact,
+  paths.faq,
+  paths.privacy,
+  paths.terms,
 ];
 
 const primary: readonly NavLink[] = [
@@ -21,6 +26,7 @@ const primary: readonly NavLink[] = [
   { label: "How it works", href: paths.howItWorks },
   { label: "Blog", href: paths.blog },
   { label: "Help", href: paths.help },
+  { label: "FAQ", href: paths.faq },
 ];
 
 const footer: readonly NavLink[] = [

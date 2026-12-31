@@ -1,0 +1,48 @@
+---
+import ReadingLayout from "../layouts/ReadingLayout.astro";
+import { siteConfig } from "../config/site.mjs";
+const { paths } = siteConfig;
+---
+
+<ReadingLayout
+  title="About LenDen Notes"
+  description="A simpler way to keep track of everyday lending, borrowing and repayments between people."
+  noindex
+>
+  <p>
+    LenDen Notes is a personal record-keeping app developed by NepaliFx. It is
+    built around a simple idea: you should not have to remember every money
+    promise in your head.
+  </p>
+
+  <h2>Everyday money deserves clarity</h2>
+  <p>
+    When you lend a friend money, borrow from family or receive part of a
+    repayment, remembering the details can become difficult. LenDen Notes gives
+    those records a place of their own, so you can look back at what happened
+    and see what is outstanding.
+  </p>
+
+  <h2>Simple by design</h2>
+  <p>
+    Our focus is personal lending and borrowing records, not complicated
+    financial dashboards. We want the experience to feel approachable whether
+    you are keeping track of one transaction or several people's balances.
+  </p>
+  <p>
+    LenDen Notes is not a bank, lender or payment service. It helps you organise
+    your own records rather than move money or issue loans.
+  </p>
+
+  <h2>Get to know the app</h2>
+  <p>
+    Explore <a href={paths.features}>what you can track</a>, see{" "}
+    <a href={paths.howItWorks}>how it works</a>, or{" "}
+    <a href={paths.download}>download LenDen Notes</a> for your device.
+  </p>
+  <p>
+    We welcome suggestions and questions.{" "}
+    <a href={paths.contact}>Get in touch with us</a> or visit our{" "}
+    <a href={paths.faq}>frequently asked questions</a>.
+  </p>
+</ReadingLayout>

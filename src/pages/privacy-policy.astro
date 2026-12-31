@@ -1,0 +1,46 @@
+---
+import ReadingLayout from "../layouts/ReadingLayout.astro";
+import { siteConfig } from "../config/site.mjs";
+const { paths, support } = siteConfig;
+const preview = import.meta.env.PUBLIC_SITE_MODE !== "public";
+---
+
+<ReadingLayout
+  title="Privacy policy"
+  description="Find the published LenDen Notes mobile app privacy policy and contact details for privacy questions."
+  noindex
+>
+  <h2>Mobile app privacy policy</h2>
+  <p>
+    The published privacy policy linked from the LenDen Notes Google Play
+    listing remains available on the developer's website.
+  </p>
+  <p>
+    <a href={support.appPrivacyPolicy}>
+      Read the published LenDen Notes mobile app privacy policy
+    </a>
+    .
+  </p>
+  {preview && (
+    <>
+      <h2>Website privacy notice — draft for review</h2>
+      <p>
+        <strong>This draft is not an approved privacy notice.</strong> The new
+        website is designed to provide product information and guides, with no
+        account, newsletter sign-up or ledger-data form in this version. Email
+        correspondence and hosting logs may involve personal information.
+      </p>
+      <p>
+        The website operator must confirm actual hosting and logging practices,
+        any cookies and external services, the controller's identity, purposes
+        and lawful bases, recipients, transfers, retention and privacy rights
+        before publishing a final notice.
+      </p>
+    </>
+  )}
+  <h2>Privacy questions</h2>
+  <p>
+    For questions about the app or website, please{" "}
+    <a href={paths.contact}>contact support</a>.
+  </p>
+</ReadingLayout>

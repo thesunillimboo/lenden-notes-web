@@ -1,0 +1,50 @@
+---
+import ReadingLayout from "../layouts/ReadingLayout.astro";
+import { siteConfig } from "../config/site.mjs";
+const { paths } = siteConfig;
+const preview = import.meta.env.PUBLIC_SITE_MODE !== "public";
+---
+
+<ReadingLayout
+  title="Terms of use"
+  description="Information about the intended use of LenDen Notes and how to contact support."
+  noindex
+>
+  {preview ? (
+    <>
+      <p>
+        <strong>Draft for owner review — not in effect.</strong> This is a
+        proposed outline, not approved terms of use or a binding agreement.
+      </p>
+      <h2>Purpose</h2>
+      <p>
+        LenDen Notes is intended for personal records of lending, borrowing and
+        repayments. It is not a loan provider, payment service or substitute for
+        professional financial or legal advice.
+      </p>
+      <h2>Using records responsibly</h2>
+      <p>
+        Check the accuracy of your entries, amounts and dates. A personal record
+        or reminder does not itself transfer money or establish that a payment
+        has been made. Respect other people's privacy when recording their
+        details.
+      </p>
+      <h2>Downloading the app</h2>
+      <p>
+        Use the official store links on the{" "}
+        <a href={paths.download}>download page</a>. The relevant store's own
+        terms may also apply.
+      </p>
+      <h2>Privacy and support</h2>
+      <p>
+        See the <a href={paths.privacy}>privacy page</a> and{" "}
+        <a href={paths.contact}>contact support</a> with questions.
+      </p>
+    </>
+  ) : (
+    <p>
+      Website terms have not yet been published. For questions about intended
+      use or applicable terms, <a href={paths.contact}>contact support</a>.
+    </p>
+  )}
+</ReadingLayout>
