@@ -1,0 +1,31 @@
+---
+import { siteConfig } from "../../config/site.mjs";
+---
+
+<a
+  class="brand"
+  href={siteConfig.paths.home}
+  aria-label={`${siteConfig.name} home`}
+>
+  <img src="/logo.svg" alt="" width="40" height="40" />
+  <span>{siteConfig.name}</span>
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--target-size);
+    color: var(--color-text);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-tight);
+    white-space: nowrap;
+  }
+  img {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+  }
+</style>

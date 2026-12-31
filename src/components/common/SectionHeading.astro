@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  id?: string;
+  align?: "start" | "center";
+}
+const { title, description, id, align = "start" } = Astro.props;
+---
+
+<div class:list={["heading", `heading--${align}`]}>
+  <h2 id={id}>{title}</h2>
+  {description && <p>{description}</p>}
+</div>
+
+<style>
+  .heading {
+    max-width: var(--content-width);
+    margin-bottom: var(--space-6);
+  }
+  .heading--center {
+    margin-inline: auto;
+    text-align: center;
+  }
+  p {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-lg);
+  }
+</style>

@@ -2,7 +2,7 @@
 
 The official public website for **LenDen Notes** — the easiest way to remember who owes what.
 
-This Astro project is the long-term marketing, download, help and educational content platform for [lendennotes.com](https://lendennotes.com). It replaces the original Vite landing page when the new website is ready. **The current Astro homepage is a development test page; do not deploy it to the production domain.**
+This Astro project is the long-term marketing, download, help and educational content platform for [lendennotes.com](https://lendennotes.com). It replaces the original Vite landing page when the new website is ready. **The current Astro homepage is a non-indexable design preview; do not deploy it to the production domain.**
 
 ## Getting started
 
@@ -34,6 +34,8 @@ Open the URL printed by Astro. The existing dev server reloads when you save fil
 src/
   config/            # Shared public metadata and external links
   components/common/ # Reusable layout and UI primitives
+  components/layout/ # Shared brand, header, footer
+  components/marketing/ # Platform store link
   layouts/          # Shared page shell (BaseLayout)
   pages/            # File-based routes
   styles/           # Tokens, reset, typography, global entry point

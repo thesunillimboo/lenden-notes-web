@@ -1,30 +1,175 @@
 ---
-import Container from "../components/common/Container.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import Section from "../components/common/Section.astro";
+import SectionHeading from "../components/common/SectionHeading.astro";
+import Card from "../components/common/Card.astro";
+import Button from "../components/common/Button.astro";
+import StoreBadge from "../components/marketing/StoreBadge.astro";
+
+// Temporary, real in-page targets; future pages will use published routes.
+const links = [
+  { label: "Overview", href: "#overview" },
+  { label: "Features", href: "#features" },
+];
 ---
 
-<BaseLayout title="LenDen Notes — Development preview" noindex>
-  <Container class="test-default">
-    <h1>Default Container</h1>
+<BaseLayout title="LenDen Notes — Design preview" noindex>
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+  <Header links={links} downloadHref="#download" />
 
-    <p>This content should be centered and use the default website width.</p>
-  </Container>
+  <main id="main-content" tabindex="-1">
+    <Section
+      id="overview"
+      spacing="spacious"
+      surface="white"
+      labelledBy="intro-title"
+    >
+      <div class="intro">
+        <div class="intro-copy">
+          <h1 id="intro-title">
+            Remember who owes <span>what.</span>
+          </h1>
+          <p>
+            Keep a clear record of money you lend and borrow, without relying on
+            chats, scattered notes or memory.
+          </p>
+          <div class="actions">
+            <Button href="#download">Get LenDen Notes</Button>
+            <Button href="#features" variant="secondary">
+              See what you can track
+            </Button>
+          </div>
+        </div>
+        <div class="brand-panel">
+          <img
+            src="/logo.svg"
+            alt="LenDen Notes app icon"
+            width="180"
+            height="180"
+          />
+          <p>
+            Everyday money.
+            <br />
+            Clearly remembered.
+          </p>
+        </div>
+      </div>
+    </Section>
 
-  <hr />
+    <Section id="features" labelledBy="features-title">
+      <SectionHeading
+        id="features-title"
+        title="Keep money records simple."
+        description="A place for the everyday transactions that are easy to forget."
+      />
+      <div class="feature-grid">
+        <Card as="article">
+          <h3>Money you lend</h3>
+          <p>Remember who owes you and how much.</p>
+        </Card>
+        <Card as="article">
+          <h3>Money you borrow</h3>
+          <p>Keep track of what you need to pay back.</p>
+        </Card>
+        <Card as="article">
+          <h3>Repayments</h3>
+          <p>Record payments as you settle your balance.</p>
+        </Card>
+      </div>
+    </Section>
 
-  <Container size="narrow" class="test-narrow">
-    <h2>Narrow Container</h2>
+    <Section
+      id="download"
+      surface="muted"
+      size="narrow"
+      labelledBy="download-title"
+    >
+      <SectionHeading
+        id="download-title"
+        title="Get LenDen Notes"
+        description="Try the Android app on Google Play."
+        align="center"
+      />
+      <div class="store-actions">
+        <StoreBadge platform="android" />
+        <StoreBadge platform="ios" />
+      </div>
+    </Section>
+  </main>
 
-    <p>This content should have a much narrower reading width.</p>
-  </Container>
-
-  <style>
-    :global(.test-default) {
-      background: #e0f2fe;
-    }
-
-    :global(.test-narrow) {
-      background: #dcfce7;
-    }
-  </style>
+  <Footer links={[...links, { label: "Download", href: "#download" }]} />
 </BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    align-items: center;
+    gap: var(--space-7);
+  }
+  .intro-copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  h1 {
+    max-width: 15ch;
+  }
+  h1 span {
+    color: var(--color-primary);
+  }
+  .intro-copy > p {
+    max-width: 52ch;
+    font-size: var(--font-size-lg);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .brand-panel {
+    display: grid;
+    place-items: center;
+    gap: var(--space-5);
+    padding: var(--space-7) var(--space-5);
+    border-radius: var(--radius-xl);
+    background: var(--color-primary-soft);
+    text-align: center;
+  }
+  .brand-panel img {
+    width: min(100%, 180px);
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-panel p {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-xl);
+    color: var(--color-primary-dark);
+  }
+  .feature-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .feature-grid p {
+    margin-top: var(--space-3);
+  }
+  .store-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  @media (min-width: 768px) {
+    .intro {
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-8);
+    }
+    .feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

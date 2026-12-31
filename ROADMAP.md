@@ -1,6 +1,6 @@
 # LenDen Notes Web — roadmap
 
-**Current milestone:** v0.1 foundation · **Target:** v1.0 production release
+**Current milestone:** v0.2 design and UI foundation · **Target:** v1.0 production release
 
 The version numbers are project milestones, not released versions. Complete the acceptance criteria before moving to the next milestone. Do not hold back a useful first release for speculative features.
 
@@ -14,7 +14,7 @@ The version numbers are project milestones, not released versions. Complete the 
 - [x] Review ignore rules and document public build configuration.
 - [x] Add pull request/main CI validation without deployment.
 - [x] Verify locally from a clean install: Astro diagnostics, formatting and static build; preview/indexing guard smoke checks.
-- [ ] Review and merge the foundation PR after checks pass.
+- [x] Foundation PR #1 passed CI and was merged.
 - [x] Record dependency audit results in DEVLOG; document remaining security review below.
 - [ ] Resolve or explicitly review remaining dependency advisories before public launch.
 
@@ -23,10 +23,13 @@ Acceptance: repeatable clean install, diagnostics and formatting pass, static bu
 ## v0.2 — Phase 3–4: lean design and UI foundation
 
 - [x] Brand colour and initial CSS tokens, reset, typography, Container established.
-- [ ] Import approved brand assets and current screenshots (not an invented UI).
-- [ ] Review actual token contrast, sizing, responsiveness, focus and motion.
-- [ ] Build Section, Button/link, Card, Header, mobile navigation, Footer, and store badge only as needed for core pages.
-- [ ] Keep a dev-only test approach, verify desktop/mobile and keyboard behaviour; restore a real homepage before launch.
+- [x] Import the approved logo and favicon unchanged from the legacy website.
+- [ ] Obtain current, anonymised screenshots from the released app before the product homepage.
+- [x] Review core colour combinations, sizing, focus and reduced-motion styles.
+- [x] Build Section, Button/link, Card, SectionHeading, Brand, Header, mobile navigation, Footer, and a configurable store link.
+- [x] Compose a non-indexable design preview; verify desktop/mobile and keyboard behaviour.
+- [ ] Review and merge v0.2 PR after checks pass.
+- [ ] Replace the preview with the real homepage before launch.
 
 Acceptance: the same design language composes a small useful page; accessible responsive styles and verified assets.
 

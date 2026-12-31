@@ -1,0 +1,54 @@
+---
+import Container from "./Container.astro";
+
+interface Props {
+  id?: string;
+  size?: "default" | "narrow";
+  spacing?: "compact" | "default" | "spacious";
+  surface?: "default" | "white" | "muted";
+  class?: string;
+  labelledBy?: string;
+}
+
+const {
+  id,
+  size = "default",
+  spacing = "default",
+  surface = "default",
+  class: className,
+  labelledBy,
+} = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={labelledBy}
+  class:list={[
+    "section",
+    `section--${spacing}`,
+    `surface--${surface}`,
+    className,
+  ]}
+>
+  <Container size={size}>
+    <slot />
+  </Container>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--section-space);
+  }
+  .section--compact {
+    padding-block: var(--section-space-compact);
+  }
+  .section--spacious {
+    padding-block: var(--section-space-spacious);
+  }
+  .surface--white {
+    background: var(--color-surface);
+  }
+  .surface--muted {
+    background: var(--color-surface-muted);
+  }
+</style>

@@ -1,12 +1,12 @@
 # LenDen Notes Web Design System
 
-**Version:** 1.1 · **Updated:** 31 December 2026 · **Status:** Active foundation
+**Version:** 1.2 · **Updated:** 31 December 2026 · **Status:** Active foundation
 
 The goal is clarity, not decoration: a beautiful notebook for everyday money. Calm, premium, trustworthy, human, accessible and practical, not a bank, crypto exchange or accounting dashboard. Product screenshots should explain the app; text should help visitors decide or act. Avoid heavy gradients, glassmorphism, ornamental badges and unnecessary animation.
 
 ## Brand and colour
 
-`src/styles/tokens.css` is the source of truth for implemented visual values. Keep the owner's approved logo and locked teal identity. The approved app artwork will be imported in the design phase; do not substitute a different logo.
+`src/styles/tokens.css` is the source of truth for implemented visual values. Keep the owner's approved logo and locked teal identity. The original logo and favicon are imported unchanged from the legacy website. Use the shared Brand component; do not substitute another logo. Current product screenshots remain pending.
 
 | Role           | Token                   | Value     |
 | -------------- | ----------------------- | --------- |
@@ -34,25 +34,31 @@ Use the implemented type tokens: xs 0.75rem, sm 0.875rem, base 1rem, lg 1.125rem
 - Implemented spacing scale (`--space-1` through `--space-10`): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128px.
 - Default content maximum: 1180px (`--container-width`); reading width: 720px (`--content-width`). `Container` supports both; it centres content and owns horizontal margins (16px mobile, 24px at ≥768px).
 - Radius: 8, 16, 24, 32px or pill (`--radius-*`). Use subtle existing shadows only where needed to separate content; prefer whitespace and borders first.
-- `Section` will define responsive vertical rhythm when built. Use a single-column mobile layout first; increase columns only when content fits. Test at phone, tablet and wide desktop sizes and at enlarged text sizes. Breakpoints should respond to content, not assume a specific device.
+- `Section` defines compact, default and spacious responsive vertical rhythm. Use a single-column mobile layout first; increase columns only when content fits. Test at phone, tablet and wide desktop sizes and at enlarged text sizes. Breakpoints should respond to content, not assume a specific device.
 
-## Component standards (planned until implemented)
+## Component standards (implemented in v0.2)
 
-| Component         | Responsibility                                             |
-| ----------------- | ---------------------------------------------------------- |
-| Container         | Width and horizontal alignment (implemented)               |
-| Section           | Vertical spacing and optional surface                      |
-| Button / link     | Primary, secondary and text actions, correct semantics     |
-| Card              | Shared content surface; never an obligatory decoration     |
-| SectionHeading    | Consistent headings when repeated across pages             |
-| Store badge       | Verified platform-specific store link with accessible name |
-| Header and Footer | Clear navigation and support/legal access                  |
+| Component         | Responsibility                                                          |
+| ----------------- | ----------------------------------------------------------------------- |
+| Container         | Width and horizontal alignment (implemented)                            |
+| Section           | Vertical spacing and optional surface                                   |
+| Button / link     | Primary, secondary and text actions, correct semantics                  |
+| Card              | Shared content surface; never an obligatory decoration                  |
+| SectionHeading    | Consistent headings when repeated across pages                          |
+| Store badge       | Platform-specific text link with accessible name (hide if unconfigured) |
+| Header and Footer | Clear navigation; only published destinations                           |
 
 Use button elements for actions, link elements for navigation. Forms need labels, validation, loading/error/success feedback and accessible focus. Provide visible focus and adequately sized targets; aim for 44px targets where possible. Outline-style icons (Lucide preferred only if required), no icons for decoration alone. Use actual app screenshots with appropriate alt text, anonymised example data and reserved dimensions. Prefer simple, modest illustrations when they clarify a concept; no fictional app dashboards.
 
 ## Motion and accessibility
 
 Only subtle state transitions (150ms and 220ms tokens). Respect `prefers-reduced-motion`; no unavoidable autoplay, parallax or large motion. Every component must work with keyboard navigation, sensible focus order and screen readers. Colour contrast and accessibility must be verified, not inferred from style. Test headings, landmarks, labels, links, text zoom and mobile overflow. Target WCAG 2.2 AA.
+
+## Verified colour combinations
+
+WCAG relative-luminance calculation: white on primary 5.47:1; white on dark primary 7.58:1; muted text on background 7.22:1; soft text on white 4.83:1 and background 4.62:1; dark primary on soft teal 6.73:1. Interactive outlined controls use the new darker control border (#64748B), 4.76:1 against white, rather than the lighter decorative border. The dark teal focus ring is visible against white/light surfaces; check new dark surfaces separately. The warning token is not approved for small text on white. These checks are not a complete accessibility audit.
+
+Mobile navigation is a native details/summary disclosure; desktop navigation is exposed at 800px and above. A skip link and 44px minimum interactive target size are part of the preview. No JavaScript is shipped by the preview. The current store link is a text treatment, not an official store badge graphic; adopt the official branded assets after review if needed.
 
 ## Implementation rules
 

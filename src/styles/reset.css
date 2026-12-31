@@ -4,13 +4,8 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
-  min-width: 320px;
   background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);
