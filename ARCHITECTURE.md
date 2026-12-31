@@ -1,773 +1,98 @@
 # LenDen Notes Web Architecture
 
-> **Version:** 1.0.0  
-> **Status:** Active  
-> **Project:** LenDen Notes Web  
-> **Framework:** Astro  
-> **Last Updated:** Day 1
+**Version:** 1.1 · **Updated:** 31 December 2026 · **Status:** Active
 
----
+This document describes how to build and extend the website. See `PROJECT.md` for product goals and scope, `DESIGN_SYSTEM.md` for visual rules, and `ROADMAP.md` for implementation status.
 
-# Purpose
+## 1. Architecture and boundaries
 
-This document defines the architecture, philosophy, and long-term direction of the official LenDen Notes website.
+Astro, static generation by default, native CSS, Markdown content collections (when introduced), and npm with a committed lockfile. The website is product-first, with educational content and help supporting real use. Use minimal client JavaScript and do not add React, server rendering, a CMS or a database without a concrete requirement. Website and mobile app are separate projects.
 
-It serves as the primary reference for future development and should be reviewed before introducing major architectural changes.
+```text
+GitHub → CI validation → Coolify → DigitalOcean static hosting
+                                  (production cutover after approval)
+```
 
-The goal is to ensure that the website remains simple, scalable, maintainable, and consistent as the product evolves.
+Use Node 24 throughout local development, CI and production build. `npm ci` installs the same lockfile; the static output lives in `dist/`. No backend is needed for the initial website.
 
----
-
-# Vision
-
-LenDen Notes Web is more than a marketing website.
-
-It is the digital home of LenDen Notes.
-
-It exists to:
-
-- Introduce the product
-- Build trust
-- Convert visitors into app users
-- Educate users
-- Provide support
-- Grow through search engines
-- Become a trusted knowledge source for AI systems
-
-The website should continue to grow alongside the mobile application without requiring architectural redesign.
-
----
-
-# Product Philosophy
-
-The website must reflect the philosophy of the mobile app.
-
-## Core Values
-
-- Simple
-- Calm
-- Trustworthy
-- Practical
-- Human
-- Fast
-
-The website should never feel overwhelming.
-
-Users should immediately understand:
-
-- What LenDen Notes is
-- Who it is for
-- Why it exists
-- Why they should trust it
-- How to start using it
-
----
-
-# Success Criteria
-
-The website succeeds when it:
-
-- Converts visitors into app downloads
-- Answers user questions without support
-- Ranks for high-value search queries
-- Builds long-term authority
-- Scales without redesign
-
----
-
-# Primary Goals
-
-## Goal 1
-
-Increase Android installs.
-
----
-
-## Goal 2
-
-Prepare for iOS launch.
-
----
-
-## Goal 3
-
-Build long-term SEO authority.
-
----
-
-## Goal 4
-
-Reduce support requests.
-
----
-
-## Goal 5
-
-Become the most trusted resource for personal lending and borrowing management.
-
----
-
-# Website Identity
-
-The website is:
-
-- Product Website
-- Download Hub
-- Documentation Site
-- Help Center
-- Blog
-- Knowledge Base
-
-It is **not** simply a landing page.
-
----
-
-# Target Audience
-
-Primary users:
-
-- Friends lending money
-- Family lending money
-- Personal borrowing
-- Small informal businesses
-- Students
-- Freelancers
-- Nepali community
-- UK diaspora
-- Anyone tracking informal debts
-
----
-
-# Technology Stack
-
-## Framework
-
-Astro
-
-Reason:
-
-- Static-first
-- Excellent SEO
-- Extremely fast
-- Markdown-first
-- Minimal JavaScript
-- Future-proof
-
----
-
-## Styling
-
-CSS
-
-(No CSS framework unless there is a strong future need.)
-
----
-
-## Content
-
-Astro Content Collections.
-
-Markdown first.
-
----
-
-## Deployment
-
-GitHub
-
-↓
-
-Coolify
-
-↓
-
-DigitalOcean VPS
-
----
-
-## Analytics
-
-Phase 1
-
-Cloudflare Analytics
-
-Phase 2
-
-Google Search Console
-
-Possible future:
-
-- Plausible
-- PostHog
-
----
-
-## Forms
-
-Phase 1
-
-Formspree
-
-Phase 2
-
-Supabase
-
----
-
-## Newsletter
-
-Future:
-
-Brevo
-
-or
-
-MailerLite
-
----
-
-# Folder Structure
+## 2. Repository structure
 
 ```text
 src/
-│
-├── assets/
-│
-├── components/
-│   ├── common/
-│   ├── layout/
-│   ├── marketing/
-│   └── seo/
-│
-├── content/
-│   ├── blog/
-│   ├── help/
-│   └── faq/
-│
-├── layouts/
-│
-├── pages/
-│
-├── styles/
-│
-└── utils/
+  assets/                 # Astro-processed screenshots and images (planned)
+  config/site.mjs          # Canonical domain, brand metadata, store links, routes
+  components/
+    common/               # Container; next: Section, Button, Card
+    layout/               # Header, navigation, footer (planned)
+    marketing/            # Product-specific blocks (planned)
+    seo/                  # Reusable metadata helpers when needed (planned)
+  content/                # Blog and help collections (planned)
+  content.config.ts       # Astro collection schemas/loaders (planned)
+  layouts/                # BaseLayout now; additional layouts when needed
+  pages/                  # Public routes
+  styles/                 # tokens, reset, typography, global entry
+  utils/                  # Reusable helpers only when justified
+public/                   # Assets with stable direct URLs
+.github/workflows/        # CI
 ```
 
----
+Create directories when real files need them. Astro routes come from `src/pages/`; avoid a client-side SPA router. Components should have narrow responsibilities and use Astro props to support genuine reuse only. `Container` manages horizontal width; `Section` will own vertical rhythm and optional surface colour. Keep global imports in `BaseLayout`; use scoped styles for components. Where caller styles need to target child component output, use explicitly scoped `:global()` selectors or supported prop forwarding, not accidental CSS leakage.
 
-# Component Philosophy
+## 3. Layout and navigation
 
-Everything should be reusable.
+- `BaseLayout`: HTML shell, language, global CSS, default metadata, preview indexing guard, favicon. Every page must use it directly or through another layout.
+- `MarketingLayout` (planned): shared header, main landmark, footer for product pages.
+- `ArticleLayout` (planned): title, author/date, readable body, related content, CTA.
+- `HelpLayout` (planned): guide navigation, clear steps, related help and support.
+- `LegalLayout` (planned): accessible, readable policies with effective dates.
 
-Avoid page-specific components whenever possible.
+Primary navigation: Features, Blog, Help, Download; logo leads home. Only link to published routes. Keyboard navigation, mobile menu focus and visible current-page state are expected. Keep all route paths and external store URLs in shared configuration where reused.
 
-Good:
+## 4. Planned public routes
 
-```
-FeatureCard
-```
+| Route                       | Purpose                                                                                  |
+| --------------------------- | ---------------------------------------------------------------------------------------- |
+| `/`                         | Product explanation, screenshots, benefits, how it works, trust, FAQ and useful articles |
+| `/download`                 | Universal platform hub: Google Play now; iOS only once approved/verified                 |
+| `/features`                 | Overview of released features                                                            |
+| `/features/[slug]`          | Feature-specific pages only where there is distinct useful content                       |
+| `/how-it-works`             | Clear walkthrough using actual released UI                                               |
+| `/blog` and `/blog/[slug]`  | Educational content and helpful examples                                                 |
+| `/help` and `/help/[slug]`  | App documentation and troubleshooting                                                    |
+| `/faq`                      | Genuine questions and concise answers                                                    |
+| `/about`                    | Product background and purpose                                                           |
+| `/contact`                  | Clear support channel                                                                    |
+| `/privacy-policy`, `/terms` | Accurate legal and data practices; owner review before release                           |
+| `/404`                      | Useful recovery links                                                                    |
 
-Bad:
+Feature page candidates include due dates, reminders, interest tracking, personal ledgers, multiple currencies and repayments; confirm the released app, then publish only genuinely useful distinct pages.
 
-```
-HomepageFeatureCard
-```
+Generic CTAs link to `/download`. Clearly labelled platform-specific CTAs may link directly to the correct store using the same central configuration, avoiding a needless extra click on mobile. Do not automatically redirect by device, and do not claim the iOS app is live without verification.
 
-Good:
+## 5. Content system
 
-```
-Button
-```
+Start with local Markdown files in Astro collections. Add validated schemas when implementing collections, not empty scaffolding. Blog: title, description, publication/review date, author, draft status, category, image and alt text when relevant. Help: title, description, category, last reviewed, applicable platform/version where necessary, related guides and draft status. Use stable slugs and filter drafts out of listing, route generation and sitemap. Make every guide accurate, helpful and actionable. Distinguish product documentation from general education; avoid duplicated thin content or unreviewed financial advice.
 
-Bad:
+Initial article ideas: how to keep track of money lent to friends and family, how to remember who owes you money, how to record a partial repayment, and how to organise informal money records without spreadsheets. Verify all app-specific examples against the release.
 
-```
-GreenDownloadButton
-```
+Git is the content workflow; preview changes and review via pull requests. Only evaluate a CMS when real editing needs exceed this approach.
 
-Components should solve problems, not pages.
+## 6. SEO, accessibility and performance
 
----
+- Set the canonical origin using Astro's `site` configuration. At release implement page-specific title, description, canonical URL, social preview, sitemap and robots rules; use real share images in supported formats and truthful structured data where appropriate.
+- Preview builds are non-indexable by default (`PUBLIC_SITE_MODE` unset or `preview`); public indexing is an explicit launch decision. The foundation test page remains non-indexable even in public mode. `noindex` does not provide access control or prevent people accessing a preview; use a separate protected or unadvertised staging host if needed.
+- Provide crawlable static HTML, direct helpful answers, descriptive internal links and clear authorship/review dates. Search or AI visibility is a goal, not a guarantee.
+- Aim for excellent Core Web Vitals on representative mobile devices: LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile after launch; strive for LCP under 2 s where practical. Test rather than assume. Prioritise actual imagery, suitable responsive image sizes, reserved dimensions, restrained fonts and little JavaScript.
+- Target WCAG 2.2 AA: semantic landmarks, descriptive links, meaningful headings, labelled fields, keyboard focus, contrast, and support reduced motion. Use the design system for concrete visual rules.
 
-# Layout System
+## 7. Forms, data and measurement
 
-## BaseLayout
+Use an approved external form service (Formspree is the existing option) only once the endpoint, privacy notice, purpose and confirmation/error flow are reviewed. Do not expose subscriber data, service credentials or mobile financial data. A newsletter and Supabase are future decisions, not prerequisites. Prefer privacy-conscious analytics; decide provider and consent requirements before activating any scripts. Measure store clicks separately from completed installs. Search Console and analytics go live only after the production site is ready.
 
-Every page inherits from BaseLayout.
+## 8. Engineering and migration
 
-Responsibilities:
+`npm run verify` runs Astro diagnostics, formatting check and static build. CI validates pull requests and main without deployment. Review code and check the browser before merge; development server is not a production test. Keep secrets out of git and public builds. `.env.example` documents non-secret build configuration.
 
-- HTML structure
-- Global CSS
-- Meta tags
-- Favicon
-- Default SEO
+Before replacing Vite, identify every existing external URL (especially the app/store privacy policy links), port the approved policy unchanged unless an update is reviewed, test old paths and fragments, and implement compatibility handling for `/#privacy-policy`. HTTP redirects cannot see fragments; a tiny client-side compatibility handler may be needed. Verify the deployed legacy URL behaviour, waitlist/support flows and current app-store links. Test the new Astro site on a separate preview host, then switch domain only with owner approval and retain rollback to the existing deployment.
 
----
-
-## MarketingLayout
-
-Used for:
-
-- Homepage
-- Features
-- About
-- Download
-
-Includes:
-
-- Header
-- Footer
-
----
-
-## ArticleLayout
-
-Used for:
-
-- Blog
-- Guides
-
----
-
-## HelpLayout
-
-Used for:
-
-- Help articles
-
----
-
-## LegalLayout
-
-Used for:
-
-- Privacy
-- Terms
-
----
-
-# Information Architecture
-
-## Primary Navigation
-
-- Features
-- Blog
-- Help
-- Download
-
-Logo returns to homepage.
-
----
-
-# Planned Pages
-
-/
-
-Homepage
-
----
-
-/download
-
-Universal download page.
-
-Every CTA across the website points here.
-
-Current:
-
-Google Play
-
-Future:
-
-App Store
-
----
-
-/features
-
-Overview
-
-Sub-pages:
-
-- Due Dates
-- Interest
-- Reminders
-- Personal Ledger
-- Multi Currency
-- Repayments
-
----
-
-/how-it-works
-
-Product walkthrough.
-
----
-
-/blog
-
-Educational content.
-
----
-
-/help
-
-Support documentation.
-
----
-
-/faq
-
-Frequently asked questions.
-
----
-
-/about
-
-Story behind LenDen Notes.
-
----
-
-/contact
-
-Support.
-
----
-
-/privacy-policy
-
----
-
-/terms
-
----
-
-# Homepage Strategy
-
-Homepage has one job.
-
-Convert visitors into app users.
-
-Sections:
-
-1. Hero
-2. Download CTA
-3. Problem
-4. Solution
-5. Screenshots
-6. Features
-7. How It Works
-8. Privacy
-9. FAQ
-10. Latest Articles
-11. Final CTA
-
----
-
-# Download Strategy
-
-Never scatter Play Store links throughout the site.
-
-Every button links to:
-
-```
-/download
-```
-
-That page decides where users go.
-
-Advantages:
-
-- Android today
-- iOS tomorrow
-- Web app later
-
-Only one page changes.
-
----
-
-# Content Strategy
-
-Content supports the product.
-
-Not the opposite.
-
-Primary categories:
-
-- Money Tracking
-- Lending
-- Borrowing
-- Personal Finance
-- Productivity
-- App Guides
-
----
-
-# Blog Philosophy
-
-Every article should answer one real question.
-
-Examples:
-
-How to track money lent to friends
-
-How to remember who owes you money
-
-Why WhatsApp is a poor debt tracker
-
-How to record repayments
-
-How to calculate informal interest
-
----
-
-# Help Center Philosophy
-
-Help articles should be:
-
-- Simple
-- Short
-- Searchable
-- Screenshot-based
-
-Purpose:
-
-Reduce support.
-
----
-
-# SEO Strategy
-
-Primary search intent:
-
-- Track money lent
-- Borrowed money tracker
-- Personal debt tracker
-- Loan record app
-- Due date reminder
-
-Every page should include:
-
-- Title
-- Meta description
-- Canonical URL
-- Open Graph
-- Internal links
-
----
-
-# AI Discovery Strategy
-
-Write for humans first.
-
-Structure for machines second.
-
-Every article should:
-
-- Answer immediately
-- Use headings
-- Use FAQ
-- Explain clearly
-- Avoid fluff
-
-Goal:
-
-Become a source AI assistants confidently reference.
-
----
-
-# Performance Goals
-
-Largest Contentful Paint:
-
-< 2 seconds
-
-JavaScript:
-
-Only when necessary.
-
-Images:
-
-Optimized.
-
-Fonts:
-
-Minimal.
-
----
-
-# Accessibility
-
-Every page should support:
-
-- Keyboard navigation
-- Proper heading hierarchy
-- Semantic HTML
-- Alt text
-- Color contrast
-
-Accessibility is part of quality, not an afterthought.
-
----
-
-# Design Philosophy
-
-The app is already minimal.
-
-The website should amplify that.
-
-Avoid:
-
-- Heavy animations
-- Excessive gradients
-- Glassmorphism
-- Busy dashboards
-
-Prefer:
-
-- White space
-- Excellent typography
-- Real screenshots
-- Calm colors
-- Soft shadows
-
----
-
-# Brand
-
-Primary Color
-
-```
-#0F766E
-```
-
-Everything should reinforce trust.
-
----
-
-# Engineering Principles
-
-Before writing code:
-
-Plan.
-
-Before adding pages:
-
-Design architecture.
-
-Before creating components:
-
-Check for reuse.
-
-Before deploying:
-
-Test locally.
-
-Before ending the day:
-
-Commit.
-
----
-
-# Development Workflow
-
-Every session follows:
-
-1. Objective
-2. Architecture discussion
-3. Build
-4. Test
-5. Commit
-6. Push
-7. Update DEVLOG
-
----
-
-# Commit Convention
-
-Examples:
-
-```
-feat: add homepage hero
-
-feat: create download page
-
-docs: update architecture
-
-style: refine typography
-
-fix: resolve mobile navigation
-
-refactor: simplify layout structure
-```
-
----
-
-# Roadmap
-
-## Phase 1
-
-Foundation
-
-- Astro
-- Folder structure
-- Architecture
-- Design system
-
----
-
-## Phase 2
-
-Core Pages
-
-- Homepage
-- Features
-- Download
-- About
-- Contact
-- Legal
-
----
-
-## Phase 3
-
-Support
-
-- Help Center
-- FAQ
-
----
-
-## Phase 4
-
-Growth
-
-- Blog
-- SEO
-- Internal linking
-
----
-
-## Phase 5
-
-Expansion
-
-- iOS launch
-- Newsletter
-- Analytics improvements
-- Advanced documentation
-
----
-
-# Guiding Principle
-
-When making architectural decisions, always ask:
-
-> **Will this still make sense if LenDen Notes has one million users and hundreds of pages?**
-
-If the answer is yes, the decision is probably the right one.
-
----
-
-**End of Document**
+Significant decisions belong in `DESIGN_DECISIONS.md`; update the roadmap as milestones pass. See `AGENTS.md` for contributor workflow.

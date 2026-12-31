@@ -1,0 +1,70 @@
+# LenDen Notes Web — roadmap
+
+**Current milestone:** v0.1 foundation · **Target:** v1.0 production release
+
+The version numbers are project milestones, not released versions. Complete the acceptance criteria before moving to the next milestone. Do not hold back a useful first release for speculative features.
+
+## v0.1 — Phases 1 and 2: documentation and technical foundation
+
+- [x] Existing Astro project, GitHub repository and initial source structure reviewed.
+- [x] Read existing project docs, current code and intended product specification.
+- [x] Establish clear README, AGENTS, PROJECT, ARCHITECTURE, DESIGN_SYSTEM, DESIGN_DECISIONS, ROADMAP, DEVLOG responsibilities.
+- [x] Decide Node line, lockfile, formatting and strict Astro checking; configure scripts.
+- [x] Centralise site metadata, download paths and platform links plus preview indexing guard.
+- [x] Review ignore rules and document public build configuration.
+- [x] Add pull request/main CI validation without deployment.
+- [x] Verify locally from a clean install: Astro diagnostics, formatting and static build; preview/indexing guard smoke checks.
+- [ ] Review and merge the foundation PR after checks pass.
+- [x] Record dependency audit results in DEVLOG; document remaining security review below.
+- [ ] Resolve or explicitly review remaining dependency advisories before public launch.
+
+Acceptance: repeatable clean install, diagnostics and formatting pass, static build succeeds, no production changes; CI result verified or explicitly pending.
+
+## v0.2 — Phase 3–4: lean design and UI foundation
+
+- [x] Brand colour and initial CSS tokens, reset, typography, Container established.
+- [ ] Import approved brand assets and current screenshots (not an invented UI).
+- [ ] Review actual token contrast, sizing, responsiveness, focus and motion.
+- [ ] Build Section, Button/link, Card, Header, mobile navigation, Footer, and store badge only as needed for core pages.
+- [ ] Keep a dev-only test approach, verify desktop/mobile and keyboard behaviour; restore a real homepage before launch.
+
+Acceptance: the same design language composes a small useful page; accessible responsive styles and verified assets.
+
+## v0.3 — Phase 5: layouts and content infrastructure
+
+- [x] Root BaseLayout exists.
+- [ ] Complete reusable SEO head, MarketingLayout, ArticleLayout, HelpLayout and LegalLayout as needed.
+- [ ] Configure content collections and validated blog/help schemas; draft filtering.
+- [ ] Establish route navigation and content link helpers.
+
+## v0.4–0.5 — Phase 6: core product website
+
+- [ ] Homepage with real product screenshots and clear benefit/download CTA.
+- [ ] Download (Google Play, truthful iOS status), features and how-it-works pages.
+- [ ] About, Contact, FAQ, privacy policy, terms and useful 404.
+- [ ] Confirm current mobile release features, store URLs, privacy practices and support channels with owner.
+
+## v0.6 — Phase 7: initial content
+
+- [ ] Blog and help listing/detail routes, useful reviewed initial articles and getting-started guides.
+- [ ] Include introductory guides for adding a record, repayment and finding due records after checking the actual UI; link to relevant help and product pages.
+- [ ] Support distinct topics rather than dozens of thin pages; feature-specific pages can expand later.
+
+## v0.7 — Phase 8: discoverability
+
+- [ ] Page titles, descriptions, canonical URLs, social cards, XML sitemap, robots and appropriate truthful structured data.
+- [ ] Human-first clear content, internal links, semantic HTML and accessibility.
+- [ ] Review analytics provider/privacy and consent decisions; verify search indexing settings on release.
+
+## v0.9–v1.0 — Phase 9: QA, migration and release
+
+- [ ] Clean install/check/format/build, responsive and keyboard tests, broken links, accessibility and representative mobile performance.
+- [ ] Re-run the dependency audit, review the remaining SVG/DOM parsing advisory chain and remediate or explicitly accept documented risk before production.
+- [ ] Confirm published Android/iOS availability, accurate feature claims and valid store links; test every privacy/support URL currently referenced by apps/stores, especially the legacy `/#privacy-policy` fragment, with an explicit compatibility plan.
+- [ ] Create lean deployment config, test Coolify preview without indexing, document rollback to Vite.
+- [ ] Owner approves preview, policy text and cutover; configure production mode, domain/HTTPS, smoke test after deploy and submit sitemap to Search Console.
+- [ ] Tag v1.0 only after public site passes checks; retire legacy deployment only once safe (retain repo/history).
+
+## After v1.0
+
+Expand help and articles based on actual questions; add iOS store link once verified, release notes, and optional newsletter/contact database if justified. Measure organic discovery and store referrals; avoid promises of rankings, AI citation or installs. Review future feature requests separately from website scope.
