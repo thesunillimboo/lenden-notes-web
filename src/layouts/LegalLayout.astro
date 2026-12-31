@@ -1,0 +1,26 @@
+---
+import ReadingLayout from "./ReadingLayout.astro";
+import type { PageMeta } from "../utils/seo";
+import { formatDate } from "../utils/dates";
+
+interface Props extends PageMeta {
+  title: string;
+  effectiveDate: string;
+}
+const { effectiveDate, ...meta } = Astro.props;
+---
+
+<ReadingLayout {...meta}>
+  <p slot="meta" class="effective-date">
+    Effective date:{" "}
+    <time datetime={effectiveDate}>{formatDate(effectiveDate)}</time>
+  </p>
+  <slot />
+</ReadingLayout>
+
+<style>
+  .effective-date {
+    color: var(--color-text-soft);
+    font-size: var(--font-size-sm);
+  }
+</style>

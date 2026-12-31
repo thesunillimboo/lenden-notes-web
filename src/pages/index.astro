@@ -1,7 +1,5 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Header from "../components/layout/Header.astro";
-import Footer from "../components/layout/Footer.astro";
+import MarketingLayout from "../layouts/MarketingLayout.astro";
 import Section from "../components/common/Section.astro";
 import SectionHeading from "../components/common/SectionHeading.astro";
 import Card from "../components/common/Card.astro";
@@ -15,94 +13,91 @@ const links = [
 ];
 ---
 
-<BaseLayout title="LenDen Notes — Design preview" noindex>
-  <a class="skip-link" href="#main-content">
-    Skip to content
-  </a>
-  <Header links={links} downloadHref="#download" />
-
-  <main id="main-content" tabindex="-1">
-    <Section
-      id="overview"
-      spacing="spacious"
-      surface="white"
-      labelledBy="intro-title"
-    >
-      <div class="intro">
-        <div class="intro-copy">
-          <h1 id="intro-title">
-            Remember who owes <span>what.</span>
-          </h1>
-          <p>
-            Keep a clear record of money you lend and borrow, without relying on
-            chats, scattered notes or memory.
-          </p>
-          <div class="actions">
-            <Button href="#download">Get LenDen Notes</Button>
-            <Button href="#features" variant="secondary">
-              See what you can track
-            </Button>
-          </div>
-        </div>
-        <div class="brand-panel">
-          <img
-            src="/logo.svg"
-            alt="LenDen Notes app icon"
-            width="180"
-            height="180"
-          />
-          <p>
-            Everyday money.
-            <br />
-            Clearly remembered.
-          </p>
+<MarketingLayout
+  title="Design preview"
+  noindex
+  links={links}
+  footerLinks={[...links, { label: "Download", href: "#download" }]}
+  downloadHref="#download"
+>
+  <Section
+    id="overview"
+    spacing="spacious"
+    surface="white"
+    labelledBy="intro-title"
+  >
+    <div class="intro">
+      <div class="intro-copy">
+        <h1 id="intro-title">
+          Remember who owes <span>what.</span>
+        </h1>
+        <p>
+          Keep a clear record of money you lend and borrow, without relying on
+          chats, scattered notes or memory.
+        </p>
+        <div class="actions">
+          <Button href="#download">Get LenDen Notes</Button>
+          <Button href="#features" variant="secondary">
+            See what you can track
+          </Button>
         </div>
       </div>
-    </Section>
-
-    <Section id="features" labelledBy="features-title">
-      <SectionHeading
-        id="features-title"
-        title="Keep money records simple."
-        description="A place for the everyday transactions that are easy to forget."
-      />
-      <div class="feature-grid">
-        <Card as="article">
-          <h3>Money you lend</h3>
-          <p>Remember who owes you and how much.</p>
-        </Card>
-        <Card as="article">
-          <h3>Money you borrow</h3>
-          <p>Keep track of what you need to pay back.</p>
-        </Card>
-        <Card as="article">
-          <h3>Repayments</h3>
-          <p>Record payments as you settle your balance.</p>
-        </Card>
+      <div class="brand-panel">
+        <img
+          src="/logo.svg"
+          alt="LenDen Notes app icon"
+          width="180"
+          height="180"
+        />
+        <p>
+          Everyday money.
+          <br />
+          Clearly remembered.
+        </p>
       </div>
-    </Section>
+    </div>
+  </Section>
 
-    <Section
-      id="download"
-      surface="muted"
-      size="narrow"
-      labelledBy="download-title"
-    >
-      <SectionHeading
-        id="download-title"
-        title="Get LenDen Notes"
-        description="Try the Android app on Google Play."
-        align="center"
-      />
-      <div class="store-actions">
-        <StoreBadge platform="android" />
-        <StoreBadge platform="ios" />
-      </div>
-    </Section>
-  </main>
+  <Section id="features" labelledBy="features-title">
+    <SectionHeading
+      id="features-title"
+      title="Keep money records simple."
+      description="A place for the everyday transactions that are easy to forget."
+    />
+    <div class="feature-grid">
+      <Card as="article">
+        <h3>Money you lend</h3>
+        <p>Remember who owes you and how much.</p>
+      </Card>
+      <Card as="article">
+        <h3>Money you borrow</h3>
+        <p>Keep track of what you need to pay back.</p>
+      </Card>
+      <Card as="article">
+        <h3>Repayments</h3>
+        <p>Record payments as you settle your balance.</p>
+      </Card>
+    </div>
+  </Section>
 
-  <Footer links={[...links, { label: "Download", href: "#download" }]} />
-</BaseLayout>
+  <Section
+    id="download"
+    surface="muted"
+    size="narrow"
+    labelledBy="download-title"
+  >
+    <SectionHeading
+      id="download-title"
+      title="Get LenDen Notes"
+      description="Try the Android app on Google Play."
+      align="center"
+    />
+    <div class="store-actions">
+      <StoreBadge platform="android" />
+      <StoreBadge platform="ios" />
+    </div>
+  </Section>
+</MarketingLayout>
 
 <style>
   .intro {

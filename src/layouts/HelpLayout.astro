@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ReadingLayout from "./ReadingLayout.astro";
+import RelatedLinks from "../components/common/RelatedLinks.astro";
+import { formatDate } from "../utils/dates";
+import type { NavLink } from "../config/navigation";
+interface Props {
+  data: CollectionEntry<"help">["data"];
+  related?: readonly NavLink[];
+}
+const { data, related = [] } = Astro.props;
+const platformNames = data.platforms.map((platform) =>
+  platform === "android" ? "Android" : "iOS",
+);
+---
+
+<ReadingLayout
+  title={data.title}
+  description={data.description}
+  noindex={data.draft}
+  socialImage={data.socialImage}
+>
+  <div slot="meta" class="guide-meta">
+    <span>
+      Last reviewed{" "}
+      <time datetime={data.lastReviewed}>{formatDate(data.lastReviewed)}</time>
+    </span>
+    {platformNames.length > 0 && (
+      <span>Applies to {platformNames.join(" and ")}</span>
+    )}
+    {data.appVersion && <span>App version {data.appVersion}</span>}
+  </div>
+  <slot />
+  <RelatedLinks slot="after" title="Related guides" links={related} />
+</ReadingLayout>
+
+<style>
+  .guide-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    color: var(--color-text-soft);
+    font-size: var(--font-size-sm);
+  }
+</style>

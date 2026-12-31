@@ -59,3 +59,11 @@ Use a non-indexing preview default and an explicit `PUBLIC_SITE_MODE=public` bui
 **Status:** Proposed for owner review (31 December 2026)
 
 Use a native details/summary mobile menu, a shared skip link, visible keyboard focus, responsive Section spacing, and a text-based store CTA that is omitted if its platform URL is not configured. The header/footer accept existing navigation destinations; the design preview uses local section anchors until the real routes exist. No React, menu library, external font, or new runtime dependency. The preview is non-indexable in all modes. Existing logo and favicon are copied byte-for-byte from the legacy website; actual app screenshots and verified public store availability are required before release. Do not use a fictional interface or imply App Store availability.
+
+## DD-010 — Validated publication and SEO conventions
+
+**Status:** Proposed for owner review (31 December 2026)
+
+Use static Markdown collections with strict schemas, stable filename slugs, mandatory publication/review metadata, and draft-by-default plus future-date filtering in every build mode. Shared helpers supply the detail routes, future listings and related links. This makes accidental publication harder without adding a CMS. Drafts in Git are not private. Explicitly register implemented navigation routes; keep placeholders off the menu.
+
+Use one reusable SEO head. Indexable public pages use trailing-slash canonicals and production-origin social URLs; previews and explicitly non-indexable routes omit canonical/social metadata. This aligns with static directory hosting while leaving legacy privacy URL testing and redirects to the cutover milestone. Optional social images must be real local raster files; omit them rather than advertise an unapproved or missing image. Tests run in an isolated temporary project with synthetic content and never write fixture pages into the actual distribution.

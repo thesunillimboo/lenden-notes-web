@@ -1,6 +1,7 @@
 @import "./tokens.css";
 @import "./reset.css";
 @import "./typography.css";
+@import "./prose.css";
 
 /* Shared keyboard focus, with no layout shift. */
 :focus-visible {

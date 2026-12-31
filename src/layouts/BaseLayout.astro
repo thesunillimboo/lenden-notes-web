@@ -1,20 +1,10 @@
 ---
 import { siteConfig } from "../config/site.mjs";
+import SeoHead from "../components/seo/SeoHead.astro";
+import type { PageMeta } from "../utils/seo";
 import "../styles/global.css";
 
-interface Props {
-  title?: string;
-  description?: string;
-  /** A test/draft route may opt out even when the public build is enabled. */
-  noindex?: boolean;
-}
-
-const {
-  title = siteConfig.name,
-  description = siteConfig.description,
-  noindex = false,
-} = Astro.props;
-const isPublic = import.meta.env.PUBLIC_SITE_MODE === "public" && !noindex;
+interface Props extends PageMeta {}
 ---
 
 <!doctype html>
@@ -22,14 +12,7 @@ const isPublic = import.meta.env.PUBLIC_SITE_MODE === "public" && !noindex;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta
-      name="robots"
-      content={isPublic ? "index, follow" : "noindex, nofollow"}
-    />
-    <meta name="theme-color" content={siteConfig.themeColor} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <SeoHead {...Astro.props} />
   </head>
   <body>
     <slot />
