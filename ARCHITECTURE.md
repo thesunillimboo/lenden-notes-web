@@ -1,6 +1,6 @@
 # LenDen Notes Web Architecture
 
-**Version:** 1.1 · **Updated:** 31 December 2026 · **Status:** Active
+**Version:** 1.2 · **Updated:** 31 December 2026 · **Status:** Active
 
 This document describes how to build and extend the website. See `PROJECT.md` for product goals and scope, `DESIGN_SYSTEM.md` for visual rules, and `ROADMAP.md` for implementation status.
 
@@ -21,10 +21,11 @@ Use Node 24 throughout local development, CI and production build. `npm ci` inst
 src/
   assets/                 # Astro-processed screenshots and images (planned)
   config/site.mjs          # Canonical domain, brand metadata, store links, routes
+  config/navigation.ts     # Navigation link type
   components/
-    common/               # Container; next: Section, Button, Card
-    layout/               # Header, navigation, footer (planned)
-    marketing/            # Product-specific blocks (planned)
+    common/               # Container, Section, Button, Card, SectionHeading
+    layout/               # Brand, Header, Footer, native mobile navigation
+    marketing/            # StoreBadge; product blocks as needed
     seo/                  # Reusable metadata helpers when needed (planned)
   content/                # Blog and help collections (planned)
   content.config.ts       # Astro collection schemas/loaders (planned)
@@ -36,7 +37,7 @@ public/                   # Assets with stable direct URLs
 .github/workflows/        # CI
 ```
 
-Create directories when real files need them. Astro routes come from `src/pages/`; avoid a client-side SPA router. Components should have narrow responsibilities and use Astro props to support genuine reuse only. `Container` manages horizontal width; `Section` will own vertical rhythm and optional surface colour. Keep global imports in `BaseLayout`; use scoped styles for components. Where caller styles need to target child component output, use explicitly scoped `:global()` selectors or supported prop forwarding, not accidental CSS leakage.
+Create directories when real files need them. Astro routes come from `src/pages/`; avoid a client-side SPA router. Components should have narrow responsibilities and use Astro props to support genuine reuse only. `Container` manages horizontal width; `Section` owns vertical rhythm and optional surface colour. Keep global imports in `BaseLayout`; use scoped styles for components. Where caller styles need to target child component output, use explicitly scoped `:global()` selectors or supported prop forwarding, not accidental CSS leakage.
 
 ## 3. Layout and navigation
 
@@ -46,7 +47,7 @@ Create directories when real files need them. Astro routes come from `src/pages/
 - `HelpLayout` (planned): guide navigation, clear steps, related help and support.
 - `LegalLayout` (planned): accessible, readable policies with effective dates.
 
-Primary navigation: Features, Blog, Help, Download; logo leads home. Only link to published routes. Keyboard navigation, mobile menu focus and visible current-page state are expected. Keep all route paths and external store URLs in shared configuration where reused.
+Primary navigation: Features, Blog, Help, Download; logo leads home. Only link to published routes. The temporary design preview passes real section anchors to Header and Footer; these will be replaced by route destinations as pages are implemented. The mobile menu uses native details/summary with no client script. Keyboard navigation, mobile menu focus and visible current-page state are expected. Keep all route paths and external store URLs in shared configuration where reused.
 
 ## 4. Planned public routes
 
@@ -80,7 +81,7 @@ Git is the content workflow; preview changes and review via pull requests. Only 
 ## 6. SEO, accessibility and performance
 
 - Set the canonical origin using Astro's `site` configuration. At release implement page-specific title, description, canonical URL, social preview, sitemap and robots rules; use real share images in supported formats and truthful structured data where appropriate.
-- Preview builds are non-indexable by default (`PUBLIC_SITE_MODE` unset or `preview`); public indexing is an explicit launch decision. The foundation test page remains non-indexable even in public mode. `noindex` does not provide access control or prevent people accessing a preview; use a separate protected or unadvertised staging host if needed.
+- Preview builds are non-indexable by default (`PUBLIC_SITE_MODE` unset or `preview`); public indexing is an explicit launch decision. The design preview remains non-indexable even in public mode. `noindex` does not provide access control or prevent people accessing a preview; use a separate protected or unadvertised staging host if needed.
 - Provide crawlable static HTML, direct helpful answers, descriptive internal links and clear authorship/review dates. Search or AI visibility is a goal, not a guarantee.
 - Aim for excellent Core Web Vitals on representative mobile devices: LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile after launch; strive for LCP under 2 s where practical. Test rather than assume. Prioritise actual imagery, suitable responsive image sizes, reserved dimensions, restrained fonts and little JavaScript.
 - Target WCAG 2.2 AA: semantic landmarks, descriptive links, meaningful headings, labelled fields, keyboard focus, contrast, and support reduced motion. Use the design system for concrete visual rules.

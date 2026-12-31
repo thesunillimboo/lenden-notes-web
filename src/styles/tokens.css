@@ -88,4 +88,12 @@
   /* Z-index */
   --z-header: 50;
   --z-overlay: 100;
+
+  /* Responsive section rhythm and accessible interactive controls */
+  --section-space-compact: clamp(var(--space-5), 4vw, var(--space-7));
+  --section-space: clamp(var(--space-7), 7vw, var(--space-9));
+  --section-space-spacious: clamp(var(--space-8), 9vw, var(--space-10));
+  --target-size: 44px;
+  --color-control-border: #64748b;
+  --color-focus: #115e59;
 }

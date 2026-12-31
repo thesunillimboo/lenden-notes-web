@@ -1,0 +1,75 @@
+---
+import Brand from "./Brand.astro";
+import Container from "../common/Container.astro";
+import { siteConfig } from "../../config/site.mjs";
+import type { NavLink } from "../../config/navigation";
+
+interface Props {
+  links: readonly NavLink[];
+}
+const { links } = Astro.props;
+---
+
+<footer class="footer">
+  <Container class="footer-inner">
+    <div class="identity">
+      <Brand />
+      <p>{siteConfig.description}</p>
+    </div>
+    {links.length > 0 && (
+      <nav aria-label="Footer navigation">
+        {links.map(({ label, href }) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+    )}
+    <small>
+      © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+    </small>
+  </Container>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+  :global(.footer-inner) {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+  }
+  .identity {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+  }
+  nav a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+  small {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-5);
+    color: var(--color-text-soft);
+  }
+  @media (min-width: 800px) {
+    :global(.footer-inner) {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>

@@ -48,3 +48,11 @@
 ### Next
 
 Review the foundation branch and CI result, merge only after approval, then build the core UI system and real website pages. Verify app/store capabilities and approved assets before public marketing.
+
+## 31 December 2026 — v0.2 design and UI foundation (Phases 3 and 4)
+
+- Confirmed PR #1 was merged on main at `f51580c` after passing CI; branched from the merged foundation.
+- Copied original `logo.svg` and `favicon.svg` unchanged from the legacy website at `96fdf4262d355facdb653da968730625212bcec5`; removed the Astro starter ICO. The approved SVG wrappers contain the original embedded PNG artwork. No changes to the old repository or artwork.
+- Implemented Section, Button, Card, SectionHeading, Brand, Header, Footer, StoreBadge, and navigation link type. Replaced the container test with a small meaningful non-indexable design preview using actual section anchors. Native mobile disclosure, skip link, keyboard focus, reduced motion, responsive spacing and minimum target size; platform store links come from site config, with iOS hidden while unset. No dependencies added.
+- Reviewed core foreground/background contrast (see DESIGN_SYSTEM). Actual app screenshots, official store badge artwork review and final store listing validation are still pending.
+- Verification: `npm run verify` passed (15 checked files; zero errors, warnings or hints; formatting and static build passed). Browser smoke tests on the compiled static preview in headless Chromium at 320, 375, 768, 800 and 1440 CSS pixels found no horizontal overflow, missing anchor targets, failed logo images, page errors or shipped JavaScript. Verified one H1, preview noindex, Google Play URL presence, desktop/mobile navigation visibility, keyboard skip link, Enter/Space menu toggle and focus traversal. Visually inspected desktop and mobile screenshots and refined the open mobile menu. Confirmed the preview is still non-indexable in an explicit public-mode build. These smoke tests are not full WCAG, real-device or store availability verification. CI to be checked after PR creation.

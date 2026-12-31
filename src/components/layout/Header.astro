@@ -1,0 +1,149 @@
+---
+import Brand from "./Brand.astro";
+import Container from "../common/Container.astro";
+import Button from "../common/Button.astro";
+import type { NavLink } from "../../config/navigation";
+
+interface Props {
+  links: readonly NavLink[];
+  downloadHref: string;
+}
+const { links, downloadHref } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = (href: string) =>
+  href.startsWith("/") &&
+  !href.includes("#") &&
+  (href.replace(/\/$/, "") || "/") === path;
+---
+
+<header class="header">
+  <Container class="header-inner">
+    <Brand />
+    <nav class="desktop" aria-label="Main navigation">
+      {links.map(({ label, href }) => (
+        <a href={href} aria-current={current(href) ? "page" : undefined}>
+          {label}
+        </a>
+      ))}
+      <Button href={downloadHref}>Download</Button>
+    </nav>
+    <details class="mobile">
+      <summary>
+        Menu <span aria-hidden="true" class="chevron"></span>
+      </summary>
+      <nav aria-label="Main navigation">
+        {links.map(({ label, href }) => (
+          <a href={href} aria-current={current(href) ? "page" : undefined}>
+            {label}
+          </a>
+        ))}
+        <Button href={downloadHref}>Download</Button>
+      </nav>
+    </details>
+  </Container>
+</header>
+
+<style>
+  .header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  :global(.header-inner) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-4);
+    padding-block: var(--space-4);
+  }
+  .desktop {
+    display: none;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  nav > a:not(:global(.button)) {
+    display: flex;
+    align-items: center;
+    min-height: var(--target-size);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+  }
+  nav > a:not(:global(.button)):hover,
+  nav > a[aria-current="page"] {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .mobile {
+    flex: 1 0 100%;
+    margin-left: auto;
+  }
+  @media (max-width: 799px) {
+    :global(.header-inner) {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+    :global(.header-inner > .brand) {
+      grid-area: 1 / 1;
+      justify-self: start;
+      position: relative;
+      z-index: 1;
+    }
+    .mobile {
+      grid-area: 1 / 1;
+      width: 100%;
+    }
+  }
+  @media (max-width: 350px) {
+    :global(.header-inner > .brand) {
+      grid-area: auto;
+    }
+    .mobile {
+      grid-area: auto;
+    }
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: fit-content;
+    min-height: var(--target-size);
+    margin-left: auto;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    cursor: pointer;
+    list-style: none;
+    font-weight: var(--font-weight-semibold);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .chevron {
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+  }
+  details[open] .chevron {
+    transform: rotate(225deg);
+  }
+  .mobile nav {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+  }
+  @media (min-width: 800px) {
+    .desktop {
+      display: flex;
+    }
+    .mobile {
+      display: none;
+    }
+  }
+</style>

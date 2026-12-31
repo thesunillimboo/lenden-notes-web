@@ -53,3 +53,9 @@ Use Node 24 as the supported development/build line, commit the npm lockfile, us
 **Status:** Proposed for owner review (31 December 2026)
 
 Use a non-indexing preview default and an explicit `PUBLIC_SITE_MODE=public` build setting only for an approved launch. Keep the current test route non-indexable even in public mode. This prevents accidental search indexing if a build is shared, but `noindex` is not access control. A separate staging deployment is still needed for release testing.
+
+## DD-009 — Accessible native UI primitives
+
+**Status:** Proposed for owner review (31 December 2026)
+
+Use a native details/summary mobile menu, a shared skip link, visible keyboard focus, responsive Section spacing, and a text-based store CTA that is omitted if its platform URL is not configured. The header/footer accept existing navigation destinations; the design preview uses local section anchors until the real routes exist. No React, menu library, external font, or new runtime dependency. The preview is non-indexable in all modes. Existing logo and favicon are copied byte-for-byte from the legacy website; actual app screenshots and verified public store availability are required before release. Do not use a fictional interface or imply App Store availability.
