@@ -23,7 +23,14 @@ const { paths, stores } = siteConfig;
       </p>
     </div>
     <div class="platforms">
-      <Card as="article">
+      <Card
+        as="article"
+        class={
+          stores.android
+            ? "platform-card platform-card--available"
+            : "platform-card"
+        }
+      >
         <div class="platform">
           <h2>Android</h2>
           {stores.android ? (
@@ -40,7 +47,14 @@ const { paths, stores } = siteConfig;
           )}
         </div>
       </Card>
-      <Card as="article">
+      <Card
+        as="article"
+        class={
+          stores.ios
+            ? "platform-card platform-card--available"
+            : "platform-card"
+        }
+      >
         <div class="platform">
           <h2>iPhone</h2>
           {stores.ios ? (
@@ -92,6 +106,10 @@ const { paths, stores } = siteConfig;
     gap: var(--space-4);
     max-width: 850px;
     margin-inline: auto;
+  }
+  .platforms :global(.platform-card--available) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
   }
   .platform {
     display: grid;

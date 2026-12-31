@@ -23,7 +23,7 @@ import { siteConfig } from "../config/site.mjs";
         </p>
         <Button href={siteConfig.paths.download}>Get LenDen Notes</Button>
       </div>
-      <div class="visual">
+      <div class="product-panel">
         <AppScreen screen="new-record" eager />
       </div>
     </div>
@@ -107,14 +107,7 @@ import { siteConfig } from "../config/site.mjs";
     max-width: 55ch;
     font-size: var(--font-size-lg);
   }
-  .visual {
-    display: grid;
-    justify-items: center;
-    padding: var(--space-5);
-    border-radius: var(--radius-xl);
-    background: var(--color-product-surface);
-    border: 1px solid var(--color-product-border);
-  }
+
   .steps {
     display: grid;
     gap: var(--space-5);
@@ -166,7 +159,7 @@ import { siteConfig } from "../config/site.mjs";
   @media (min-width: 800px) {
     .intro,
     .example {
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: var(--space-8);
     }
     .steps {

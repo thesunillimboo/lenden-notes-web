@@ -166,6 +166,30 @@ function verifyRoutes(mode) {
       );
     }
   }
+  // Ensure the filled CTA and its global stylesheet ship together.
+  // This guards against markup referencing a variant that has no compiled style.
+  for (const page of productPages.slice(0, 3)) {
+    assert.match(
+      page,
+      /<div class="download-cta">.*?<a href="\/download\/" class="button button--primary">/s,
+    );
+    const styles = [
+      ...[...page.matchAll(/<style[^>]*>(.*?)<\/style>/gs)].map(
+        (match) => match[1],
+      ),
+      ...[...page.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(
+        (match) => readFileSync(join(work, "dist", match[1]), "utf8"),
+      ),
+    ].join("\n");
+    assert.match(
+      styles,
+      /\.button\s*\{[^}]*background(?:-color)?\s*:\s*var\(--color-primary[,)]/,
+    );
+    assert.match(
+      styles,
+      /\.download-cta\s*\{[^}]*background(?:-color)?\s*:\s*var\(--color-primary-soft\)/,
+    );
+  }
   const download = html("download");
   for (const page of [home, download]) {
     assert.ok(

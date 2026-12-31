@@ -37,7 +37,7 @@ const { paths, stores } = siteConfig;
           </Button>
         </div>
       </div>
-      <div class="hero-visual">
+      <div class="hero-visual product-panel">
         <div class="screen-area">
           <AppScreen screen="overview" eager />
         </div>
@@ -81,9 +81,6 @@ const { paths, stores } = siteConfig;
 
   <Section surface="white" labelledBy="people-title">
     <div class="detail">
-      <div class="detail-visual">
-        <AppScreen screen="person-ledger" />
-      </div>
       <div class="detail-copy">
         <h2 id="people-title">A little more clarity for every person.</h2>
         <p>
@@ -95,10 +92,13 @@ const { paths, stores } = siteConfig;
           Learn how it works
         </Button>
       </div>
+      <div class="detail-visual product-panel">
+        <AppScreen screen="person-ledger" />
+      </div>
     </div>
   </Section>
 
-  <Section labelledBy="purpose-title" size="narrow">
+  <Section labelledBy="purpose-title" size="narrow" spacing="compact">
     <SectionHeading
       id="purpose-title"
       title="Made for everyday money between people."
@@ -121,7 +121,7 @@ const { paths, stores } = siteConfig;
   .detail-copy {
     display: grid;
     justify-items: start;
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
   .category {
     color: var(--color-primary-dark);
@@ -129,8 +129,8 @@ const { paths, stores } = siteConfig;
     font-size: var(--font-size-sm);
   }
   h1 {
-    max-width: 14ch;
-    font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+    max-width: 15ch;
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
     line-height: var(--line-height-tight);
   }
   h1 span {
@@ -147,16 +147,13 @@ const { paths, stores } = siteConfig;
     flex-wrap: wrap;
     gap: var(--space-3);
   }
-  .hero-visual {
-    display: grid;
-    gap: var(--space-5);
-    padding: clamp(var(--space-5), 4vw, var(--space-7));
-    background: var(--color-product-surface);
-    border: 1px solid var(--color-product-border);
-    border-radius: var(--radius-xl);
+  .actions :global(.button) {
+    min-height: 56px;
   }
-  .screen-area,
-  .detail-visual {
+  .hero-visual {
+    padding: clamp(var(--space-5), 3vw, var(--space-6));
+  }
+  .screen-area {
     display: grid;
     justify-items: center;
   }
@@ -173,20 +170,28 @@ const { paths, stores } = siteConfig;
   .section-action {
     margin-top: var(--space-5);
   }
-  .detail-visual {
-    background: var(--color-product-surface);
-    border: 1px solid var(--color-product-border);
-    padding: var(--space-5);
-    border-radius: var(--radius-xl);
+  @media (max-width: 479px) {
+    .actions {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .actions :global(.store-link) {
+      align-items: center;
+      text-align: center;
+    }
   }
   @media (min-width: 800px) {
     .hero {
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: var(--space-8);
     }
     .detail {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-9);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+    .detail-visual {
+      order: -1;
     }
   }
 </style>

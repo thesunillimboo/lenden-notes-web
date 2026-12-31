@@ -31,7 +31,7 @@ src/
   content.config.ts       # Validated Astro collection schemas/loaders
   layouts/                # Base, Marketing, Reading, Article, Help, Legal
   pages/                  # Static routes and draft-filtered blog/help detail
-  styles/                 # tokens, reset, typography, global entry
+  styles/                 # tokens, reset, typography, components, global entry
   utils/                  # Content links, dates, SEO
 public/                   # Assets with stable direct URLs
 scripts/test-content.mjs  # Isolated content integration tests

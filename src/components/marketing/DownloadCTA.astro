@@ -12,39 +12,14 @@ const {
 } = Astro.props;
 ---
 
-<Section labelledBy="download-title" surface="white">
+<Section labelledBy="download-title" surface="white" spacing="compact">
   <div class="download-cta">
     <div>
       <h2 id="download-title">{title}</h2>
       <p>{description}</p>
     </div>
-    <Button href={siteConfig.paths.download} variant="inverse">
+    <Button href={siteConfig.paths.download} variant="primary">
       Get LenDen Notes
     </Button>
   </div>
 </Section>
-
-<style>
-  .download-cta {
-    display: grid;
-    gap: var(--space-5);
-    justify-items: start;
-    align-items: center;
-    background: var(--color-brand-surface);
-    border-radius: var(--radius-xl);
-    padding: clamp(var(--space-5), 5vw, var(--space-8));
-  }
-  h2 {
-    max-width: 28ch;
-    color: var(--color-white);
-  }
-  p {
-    margin-top: var(--space-3);
-    color: var(--color-brand-surface-text);
-  }
-  @media (min-width: 768px) {
-    .download-cta {
-      grid-template-columns: 1fr auto;
-    }
-  }
-</style>
