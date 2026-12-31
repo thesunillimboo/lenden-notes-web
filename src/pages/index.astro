@@ -2,169 +2,189 @@
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import Section from "../components/common/Section.astro";
 import SectionHeading from "../components/common/SectionHeading.astro";
-import Card from "../components/common/Card.astro";
 import Button from "../components/common/Button.astro";
 import StoreBadge from "../components/marketing/StoreBadge.astro";
+import AppScreen from "../components/marketing/AppScreen.astro";
+import FeatureList from "../components/marketing/FeatureList.astro";
+import DownloadCTA from "../components/marketing/DownloadCTA.astro";
+import { siteConfig } from "../config/site.mjs";
 
-// Temporary, real in-page targets; future pages will use published routes.
-const links = [
-  { label: "Overview", href: "#overview" },
-  { label: "Features", href: "#features" },
-];
+const { paths, stores } = siteConfig;
 ---
 
 <MarketingLayout
-  title="Design preview"
+  title="Remember who owes what"
+  description="LenDen Notes is a simple personal lending and borrowing tracker for recording money, repayments, due dates and balances. Get the Android app."
   noindex
-  links={links}
-  footerLinks={[...links, { label: "Download", href: "#download" }]}
-  downloadHref="#download"
 >
-  <Section
-    id="overview"
-    spacing="spacious"
-    surface="white"
-    labelledBy="intro-title"
-  >
-    <div class="intro">
-      <div class="intro-copy">
+  <Section surface="white" spacing="spacious" labelledBy="intro-title">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="category">Personal lending &amp; borrowing tracker</p>
         <h1 id="intro-title">
-          Remember who owes <span>what.</span>
+          Remember who <span>owes what.</span>
         </h1>
-        <p>
-          Keep a clear record of money you lend and borrow, without relying on
-          chats, scattered notes or memory.
+        <p class="lead">
+          A simple way to keep track of money you lend, money you borrow and
+          repayments. No more searching through old messages or trying to
+          remember every promise.
         </p>
         <div class="actions">
-          <Button href="#download">Get LenDen Notes</Button>
-          <Button href="#features" variant="secondary">
-            See what you can track
+          {stores.android && <StoreBadge platform="android" />}
+          {stores.ios && <StoreBadge platform="ios" />}
+          <Button href={paths.howItWorks} variant="secondary">
+            See how it works
           </Button>
         </div>
       </div>
-      <div class="brand-panel">
-        <img
-          src="/logo.svg"
-          alt="LenDen Notes app icon"
-          width="180"
-          height="180"
-        />
-        <p>
-          Everyday money.
-          <br />
-          Clearly remembered.
-        </p>
+      <div class="hero-visual">
+        <div class="screen-area">
+          <AppScreen screen="overview" eager />
+        </div>
+        <div class="hero-caption">
+          <strong>So you don't have to remember.</strong>
+          <p>Keep your everyday money records in one place.</p>
+        </div>
       </div>
     </div>
   </Section>
 
-  <Section id="features" labelledBy="features-title">
+  <Section labelledBy="features-title">
     <SectionHeading
       id="features-title"
-      title="Keep money records simple."
-      description="A place for the everyday transactions that are easy to forget."
+      title="Know where you stand."
+      description="Whether it's helping a friend, borrowing from family or tracking a partial repayment, make it easy to see what is outstanding."
     />
-    <div class="feature-grid">
-      <Card as="article">
-        <h3>Money you lend</h3>
-        <p>Remember who owes you and how much.</p>
-      </Card>
-      <Card as="article">
-        <h3>Money you borrow</h3>
-        <p>Keep track of what you need to pay back.</p>
-      </Card>
-      <Card as="article">
-        <h3>Repayments</h3>
-        <p>Record payments as you settle your balance.</p>
-      </Card>
+    <FeatureList
+      features={[
+        {
+          title: "Money you lend",
+          description: "Keep a record of who owes you and how much.",
+        },
+        {
+          title: "Money you borrow",
+          description: "Remember what you owe and when you need to repay it.",
+        },
+        {
+          title: "Repayments",
+          description:
+            "Record payments, including partial repayments, as they happen.",
+        },
+      ]}
+    />
+    <div class="section-action">
+      <Button href={paths.features} variant="secondary">
+        Explore all features
+      </Button>
     </div>
   </Section>
 
-  <Section
-    id="download"
-    surface="muted"
-    size="narrow"
-    labelledBy="download-title"
-  >
-    <SectionHeading
-      id="download-title"
-      title="Get LenDen Notes"
-      description="Try the Android app on Google Play."
-      align="center"
-    />
-    <div class="store-actions">
-      <StoreBadge platform="android" />
-      <StoreBadge platform="ios" />
+  <Section surface="white" labelledBy="people-title">
+    <div class="detail">
+      <div class="detail-visual">
+        <AppScreen screen="person-ledger" />
+      </div>
+      <div class="detail-copy">
+        <h2 id="people-title">A little more clarity for every person.</h2>
+        <p>
+          View the history of money you've lent, borrowed or repaid with each
+          person. Keep the amount and the reason together, so you can find the
+          details later.
+        </p>
+        <Button href={paths.howItWorks} variant="secondary">
+          Learn how it works
+        </Button>
+      </div>
     </div>
   </Section>
+
+  <Section labelledBy="purpose-title" size="narrow">
+    <SectionHeading
+      id="purpose-title"
+      title="Made for everyday money between people."
+      description="From helping family back home to lending a friend some money, LenDen Notes is designed for informal money records. It is a personal record-keeping app, not a bank, lender or payment service."
+      align="center"
+    />
+  </Section>
+
+  <DownloadCTA />
 </MarketingLayout>
 
 <style>
-  .intro {
+  .hero,
+  .detail {
     display: grid;
     align-items: center;
     gap: var(--space-7);
   }
-  .intro-copy {
+  .hero-copy,
+  .detail-copy {
     display: grid;
-    gap: var(--space-5);
     justify-items: start;
+    gap: var(--space-5);
+  }
+  .category {
+    color: var(--color-primary-dark);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
   }
   h1 {
-    max-width: 15ch;
+    max-width: 14ch;
+    font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+    line-height: var(--line-height-tight);
   }
   h1 span {
     color: var(--color-primary);
   }
-  .intro-copy > p {
-    max-width: 52ch;
+  .lead,
+  .detail-copy p {
+    max-width: 48ch;
     font-size: var(--font-size-lg);
   }
   .actions {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: var(--space-3);
   }
-  .brand-panel {
+  .hero-visual {
     display: grid;
-    place-items: center;
     gap: var(--space-5);
-    padding: var(--space-7) var(--space-5);
-    border-radius: var(--radius-xl);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
     background: var(--color-primary-soft);
+    border-radius: var(--radius-xl);
+  }
+  .screen-area,
+  .detail-visual {
+    display: grid;
+    justify-items: center;
+  }
+  .hero-caption {
     text-align: center;
   }
-  .brand-panel img {
-    width: min(100%, 180px);
-    height: auto;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-  }
-  .brand-panel p {
-    font-weight: var(--font-weight-semibold);
-    font-size: var(--font-size-xl);
+  .hero-caption strong {
+    font-size: var(--font-size-lg);
     color: var(--color-primary-dark);
   }
-  .feature-grid {
-    display: grid;
-    gap: var(--space-4);
+  .hero-caption p {
+    margin-top: var(--space-1);
   }
-  .feature-grid p {
-    margin-top: var(--space-3);
+  .section-action {
+    margin-top: var(--space-5);
   }
-  .store-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: var(--space-3);
+  .detail-visual {
+    background: var(--color-surface-muted);
+    padding: var(--space-5);
+    border-radius: var(--radius-xl);
   }
-  @media (min-width: 768px) {
-    .intro {
+  @media (min-width: 800px) {
+    .hero {
       grid-template-columns: 1.15fr 1fr;
       gap: var(--space-8);
     }
-    .feature-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .detail {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-9);
     }
   }
 </style>

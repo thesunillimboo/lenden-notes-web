@@ -1,6 +1,6 @@
 # LenDen Notes Web — roadmap
 
-**Current milestone:** v0.3 layouts and content infrastructure · **Target:** v1.0 production release
+**Current milestone:** v0.4 core product pages · **Target:** v1.0 production release
 
 The version numbers are project milestones, not released versions. Complete the acceptance criteria before moving to the next milestone. Do not hold back a useful first release for speculative features.
 
@@ -24,12 +24,12 @@ Acceptance: repeatable clean install, diagnostics and formatting pass, static bu
 
 - [x] Brand colour and initial CSS tokens, reset, typography, Container established.
 - [x] Import the approved logo and favicon unchanged from the legacy website.
-- [ ] Obtain current, anonymised screenshots from the released app before the product homepage.
+- [x] Obtain screenshots from the official Android store listing (owner to reconfirm recency and sample data before launch).
 - [x] Review core colour combinations, sizing, focus and reduced-motion styles.
 - [x] Build Section, Button/link, Card, SectionHeading, Brand, Header, mobile navigation, Footer, and a configurable store link.
 - [x] Compose a non-indexable design preview; verify desktop/mobile and keyboard behaviour.
 - [x] v0.2 PR #2 passed CI and was merged.
-- [ ] Replace the preview with the real homepage before launch.
+- [x] Replace the design preview with the real homepage in v0.4.
 
 Acceptance: the same design language composes a small useful page; accessible responsive styles and verified assets.
 
@@ -40,14 +40,14 @@ Acceptance: the same design language composes a small useful page; accessible re
 - [x] Configure content collections and validated blog/help schemas; drafts and future dates excluded from static detail routes.
 - [x] Establish route navigation and content link helpers; only implemented destinations and published related entries.
 - [x] Document editorial workflow and validate isolated content builds in CI via npm run verify.
-- [ ] Review and merge v0.3 PR after checks pass.
+- [x] v0.3 PR #3 passed CI and was merged.
 
 ## v0.4–0.5 — Phase 6: core product website
 
-- [ ] Homepage with real product screenshots and clear benefit/download CTA.
-- [ ] Download (Google Play, truthful iOS status), features and how-it-works pages.
+- [x] Homepage with real published Android screenshots and clear benefit/download CTA.
+- [x] Download (Google Play, truthful iOS status), features and how-it-works pages.
 - [ ] About, Contact, FAQ, privacy policy, terms and useful 404.
-- [ ] Confirm current mobile release features, store URLs, privacy practices and support channels with owner.
+- [ ] Confirm current mobile release features, screenshot recency and sample data, store URLs, privacy practices and support channels with owner; remove explicit product noindex only on approved release.
 
 ## v0.6 — Phase 7: initial content
 

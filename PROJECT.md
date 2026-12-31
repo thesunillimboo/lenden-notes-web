@@ -20,7 +20,7 @@ Android was publicly launched; the project record contains the Google Play URL i
 
 The original Vite site was deployed previously. Current production deployment/DNS has not been reverified in this session. Its privacy policy is especially important to preserve: the existing source references `/#privacy-policy` (and has a suspect pathname check for a fragment). During migration, test the exact URLs used by app settings and both store listings; fragments require client-side handling, not just a server redirect.
 
-The Astro repo has the technical and UI foundations, approved logo, shared page layouts and SEO metadata, plus validated Markdown blog/help collections. The homepage is still a non-indexable design preview, and the starting content remains in draft. The next milestone builds the actual product pages before publishing reviewed content.
+The Astro repo has the technical and UI foundations, approved logo, shared page layouts and SEO metadata, plus validated Markdown blog/help collections. The v0.4 homepage, features, how-it-works and download routes use authentic Android listing screenshots and a verified store URL. They remain explicitly non-indexable pending release approval; draft content remains unpublished. Next: trust, support, FAQ, legal and 404 pages (v0.5).
 
 ## Website v1.0 scope
 

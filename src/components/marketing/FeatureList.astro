@@ -1,0 +1,35 @@
+---
+import Card from "../common/Card.astro";
+interface Props {
+  features: readonly { title: string; description: string }[];
+}
+const { features } = Astro.props;
+---
+
+<div class="feature-grid">
+  {features.map(({ title, description }) => (
+    <Card as="article">
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </Card>
+  ))}
+</div>
+<style>
+  .feature-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+  p {
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 620px) {
+    .feature-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1000px) {
+    .feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

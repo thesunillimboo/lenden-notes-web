@@ -1,0 +1,129 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import Section from "../components/common/Section.astro";
+import SectionHeading from "../components/common/SectionHeading.astro";
+import FeatureList from "../components/marketing/FeatureList.astro";
+import AppScreen from "../components/marketing/AppScreen.astro";
+import DownloadCTA from "../components/marketing/DownloadCTA.astro";
+import Button from "../components/common/Button.astro";
+import { siteConfig } from "../config/site.mjs";
+---
+
+<MarketingLayout
+  title="Features — Lending and borrowing tracker"
+  description="Explore LenDen Notes features: personal ledgers, repayments, due dates, reminders, multiple currencies, notes and interest records."
+  noindex
+>
+  <Section surface="white" spacing="spacious" labelledBy="features-title">
+    <div class="intro">
+      <h1 id="features-title">
+        Everything you need to remember who owes what.
+      </h1>
+      <p>
+        Keep informal lending and borrowing straightforward, with the details
+        that matter in one place.
+      </p>
+      <Button href={siteConfig.paths.download}>Get LenDen Notes</Button>
+    </div>
+  </Section>
+  <Section labelledBy="records-title">
+    <SectionHeading id="records-title" title="Your everyday money records" />
+    <FeatureList
+      features={[
+        {
+          title: "Lending and borrowing",
+          description:
+            "Record money you give or receive as a loan and keep the direction clear.",
+        },
+        {
+          title: "Personal ledgers",
+          description:
+            "See the history of transactions with each person rather than searching scattered notes.",
+        },
+        {
+          title: "Partial and full repayments",
+          description:
+            "Record money paid back as it happens and keep track of outstanding balances.",
+        },
+        {
+          title: "Multiple currencies",
+          description:
+            "Keep records in different currencies, such as NPR, GBP and USD, without mixing their amounts.",
+        },
+        {
+          title: "Notes and reasons",
+          description:
+            "Add context to a transaction so it is easier to remember why the money was lent or borrowed.",
+        },
+        {
+          title: "Interest records",
+          description:
+            "Keep relevant interest details alongside a lending or borrowing record when needed.",
+        },
+      ]}
+    />
+  </Section>
+  <Section surface="white" labelledBy="due-title">
+    <div class="detail">
+      <div class="copy">
+        <h2 id="due-title">Remember when money is due.</h2>
+        <p>
+          Add an optional due date and reminder to a record. Use the due list to
+          see upcoming and overdue records, whether you are waiting for
+          repayment or need to repay someone.
+        </p>
+        <Button href={siteConfig.paths.howItWorks} variant="secondary">
+          See how it works
+        </Button>
+      </div>
+      <div class="visual">
+        <AppScreen screen="due-dates" />
+      </div>
+    </div>
+  </Section>
+  <Section size="narrow" labelledBy="language-title">
+    <SectionHeading
+      id="language-title"
+      title="Built for the way you speak."
+      description="English and Nepali language support makes everyday money records easier to understand. Keep things simple, wherever you live."
+      align="center"
+    />
+  </Section>
+  <DownloadCTA />
+</MarketingLayout>
+<style>
+  .intro,
+  .copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  .intro {
+    max-width: 840px;
+  }
+  h1 {
+    max-width: 20ch;
+  }
+  p {
+    max-width: 60ch;
+    font-size: var(--font-size-lg);
+  }
+  .detail {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .visual {
+    display: grid;
+    justify-items: center;
+    padding: var(--space-5);
+    border-radius: var(--radius-xl);
+    background: var(--color-primary-soft);
+  }
+  @media (min-width: 800px) {
+    .detail {
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-8);
+    }
+  }
+</style>
