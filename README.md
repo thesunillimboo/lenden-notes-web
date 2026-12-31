@@ -1,43 +1,66 @@
-# Astro Starter Kit: Minimal
+# LenDen Notes Web
+
+The official public website for **LenDen Notes** — the easiest way to remember who owes what.
+
+This Astro project is the long-term marketing, download, help and educational content platform for [lendennotes.com](https://lendennotes.com). It replaces the original Vite landing page when the new website is ready. **The current Astro homepage is a development test page; do not deploy it to the production domain.**
+
+## Getting started
+
+Requirements: Git, Node.js 24 (see `.nvmrc`) and npm. If using nvm:
 
 ```sh
-npm create astro@latest -- --template minimal
+nvm install
+nvm use
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open the URL printed by Astro. The existing dev server reloads when you save files; start another server only if the first was stopped. Use `Ctrl+C` to stop foreground mode. All commands run from the repository root.
 
-## 🚀 Project Structure
+| Command                | Purpose                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| `npm ci`               | Install the locked dependencies                         |
+| `npm run dev`          | Start the development server                            |
+| `npm run check`        | Run Astro and TypeScript diagnostics                    |
+| `npm run format`       | Format project source and docs                          |
+| `npm run format:check` | Verify formatting without modifying files               |
+| `npm run build`        | Generate the static website in `dist/`                  |
+| `npm run preview`      | Preview the production build locally                    |
+| `npm run verify`       | Run diagnostics, formatting check, and production build |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+  config/            # Shared public metadata and external links
+  components/common/ # Reusable layout and UI primitives
+  layouts/          # Shared page shell (BaseLayout)
+  pages/            # File-based routes
+  styles/           # Tokens, reset, typography, global entry point
+public/             # Static assets
+.github/workflows/  # Pull request and main-branch validation
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Additional content collections, components, layouts and pages are introduced when implemented, following the architecture rather than creating unused directories.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Documentation
 
-Any static assets, like images, can be placed in the `public/` directory.
+| File                                       | Responsibility                         |
+| ------------------------------------------ | -------------------------------------- |
+| [PROJECT.md](PROJECT.md)                   | Product context, scope, current state  |
+| [ARCHITECTURE.md](ARCHITECTURE.md)         | Technical structure and conventions    |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)       | Brand, visual and accessibility rules  |
+| [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | Important decision records             |
+| [ROADMAP.md](ROADMAP.md)                   | Milestones and acceptance criteria     |
+| [DEVLOG.md](DEVLOG.md)                     | Development history and actual checks  |
+| [AGENTS.md](AGENTS.md)                     | Contributor and AI coding instructions |
 
-## 🧞 Commands
+## Configuration and deployment
 
-All commands are run from the root of the project, from a terminal:
+The website is statically generated. Public metadata and store links are in `src/config/site.mjs`. No secrets or backend credentials are required at this stage. `PUBLIC_SITE_MODE` defaults to non-indexable preview mode; an approved production deployment will set it to `public` and publish only completed indexable pages. See `.env.example`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Deployment is planned through GitHub → Coolify → DigitalOcean. Node 24 builds `dist/`; a static web server will serve the result. The deployment configuration and migration are a later release milestone, not part of this foundation. Keep the existing Vite site and privacy policy links working until the Astro release is tested and approved.
 
-## 👀 Want to learn more?
+## Working on the project
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Use focused branches, meaningful Conventional Commits, and a pull request. Review `AGENTS.md` and the roadmap. Run `npm run verify` before opening a PR. Never merge or deploy without owner approval. No license has been granted for reuse of the brand or product assets; public repository visibility is not an open-source license.

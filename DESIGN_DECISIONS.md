@@ -1,0 +1,55 @@
+# LenDen Notes Web — decision records
+
+Record consequential design, product and engineering decisions here. Each entry records context, decision, trade-offs and status. Use a new numbered record to supersede an old one rather than rewriting history. Earlier decisions are recorded retrospectively on 31 December 2026; the original decision dates are not assumed.
+
+## DD-001 — Astro, static-first
+
+**Status:** Accepted (previous agreement, recorded 31 December 2026)
+
+**Context:** The original Vite landing page made multi-page content and privacy routing unnecessarily difficult.
+
+**Decision:** Build the long-term website in the separate Astro repo using native CSS, file-based routing and static HTML. Use minimal JavaScript and no app-wide client framework by default.
+
+**Alternatives/trade-offs:** Vite SPA, Next.js, and WordPress/headless CMS are useful in other contexts, but have more runtime, routing or maintenance overhead for this content-led website. Astro is not a guarantee of search rankings. Existing Vite deployment is retained until safe migration.
+
+## DD-002 — Git-managed content first
+
+**Status:** Accepted (previous agreement, recorded 31 December 2026)
+
+Use Astro Content Collections and Markdown for blog/help, with validation and Git review. No CMS/database initially. This reduces operational costs and supports versioned content, but non-technical editors will need a Git workflow. Revisit when a real editorial workload requires an interface.
+
+## DD-003 — One download configuration
+
+**Status:** Accepted (previous agreement, clarified 31 December 2026)
+
+The universal `/download` page presents supported platforms. All generic CTAs point there; explicit platform-specific store badges may link directly using the same config to reduce conversion friction. Keep App Store unset until verified. Avoid automatic redirects. A central configuration prevents scattered outdated links.
+
+## DD-004 — Locked brand and practical design tokens
+
+**Status:** Accepted (previous agreement, recorded 31 December 2026)
+
+Keep approved artwork and teal `#0F766E`. Prefer neutral surfaces, restrained motion, clear typography, authentic screenshots and reusable CSS tokens. Maintain default 1180px and narrow 720px containers as implemented. Native CSS fits the small team and avoids framework overhead. Do not implement speculative components or dark mode before the launch needs them.
+
+## DD-005 — Existing infrastructure and safe release
+
+**Status:** Accepted (previous agreement, recorded 31 December 2026)
+
+Use existing DigitalOcean/Coolify infrastructure with GitHub as source. Build and test the new site independently; never switch production domain or remove the legacy Vite site until legal URLs, old fragments, download flows and rollback are verified. Avoid extra infrastructure unless justified.
+
+## DD-006 — External forms before a database
+
+**Status:** Accepted (previous agreement, recorded 31 December 2026)
+
+Formspree is the initial option once its privacy/consent and working endpoint are reviewed. Supabase and an email/newsletter service are later options when a demonstrated use case exists. The static marketing website does not collect app ledger data. Website analytics are a future, privacy-reviewed choice.
+
+## DD-007 — Reproducible development and CI
+
+**Status:** Proposed for owner review (31 December 2026)
+
+Use Node 24 as the supported development/build line, commit the npm lockfile, use Astro checks and Prettier, and validate branch changes with a GitHub Actions CI workflow. Do not automatically deploy from CI. This adds small development-tool overhead in exchange for reproducible builds and earlier detection of regressions. A same-major Astro upgrade and compatible dependency updates are preferable to leaving known vulnerable dependencies in place; verify with the lockfile, audit and build. No forced major dependency upgrades.
+
+## DD-008 — Preview by default
+
+**Status:** Proposed for owner review (31 December 2026)
+
+Use a non-indexing preview default and an explicit `PUBLIC_SITE_MODE=public` build setting only for an approved launch. Keep the current test route non-indexable even in public mode. This prevents accidental search indexing if a build is shared, but `noindex` is not access control. A separate staging deployment is still needed for release testing.

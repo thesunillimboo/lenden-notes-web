@@ -1,472 +1,59 @@
 # LenDen Notes Web Design System
 
-> **Version:** 1.0.0  
-> **Status:** Active  
-> **Project:** LenDen Notes Web  
-> **Framework:** Astro
+**Version:** 1.1 · **Updated:** 31 December 2026 · **Status:** Active foundation
 
----
+The goal is clarity, not decoration: a beautiful notebook for everyday money. Calm, premium, trustworthy, human, accessible and practical, not a bank, crypto exchange or accounting dashboard. Product screenshots should explain the app; text should help visitors decide or act. Avoid heavy gradients, glassmorphism, ornamental badges and unnecessary animation.
 
-# Purpose
+## Brand and colour
 
-This document defines the visual language of the LenDen Notes website.
+`src/styles/tokens.css` is the source of truth for implemented visual values. Keep the owner's approved logo and locked teal identity. The approved app artwork will be imported in the design phase; do not substitute a different logo.
 
-It ensures every page, component, and interaction feels consistent regardless of when it is built.
+| Role           | Token                   | Value     |
+| -------------- | ----------------------- | --------- |
+| Primary action | `--color-primary`       | `#0F766E` |
+| Dark primary   | `--color-primary-dark`  | `#115E59` |
+| Soft teal      | `--color-primary-soft`  | `#CCFBF1` |
+| Background     | `--color-background`    | `#F8FAFC` |
+| Surface        | `--color-surface`       | `#FFFFFF` |
+| Muted surface  | `--color-surface-muted` | `#F1F5F9` |
+| Border         | `--color-border`        | `#E5E7EB` |
+| Main text      | `--color-text`          | `#111827` |
+| Muted text     | `--color-text-muted`    | `#4B5563` |
+| Secondary text | `--color-text-soft`     | `#6B7280` |
 
-The goal is not decoration.
+Neutral colours dominate; teal guides action. Use status colours with appropriate text, icons or labels, not colour alone. Verify actual foreground/background contrast before release; do not assume every token combination is accessible. A light-only website is the initial scope, with dark mode considered if justified later.
 
-The goal is clarity.
+## Typography
 
----
+Inter preferred, system UI fallback. The current stack declares Inter but does not load it; use the system fallback until a reviewed local font asset is added. Avoid unnecessary font downloads.
 
-# Design Philosophy
+Use the implemented type tokens: xs 0.75rem, sm 0.875rem, base 1rem, lg 1.125rem, xl 1.25rem, 2xl 1.5rem, 3xl 2rem, 4xl 2.75rem, 5xl 3.75rem. Headings are responsive via `clamp()` in `typography.css`, body line height 1.6. Use one meaningful H1 per page; headings must follow a logical hierarchy. Prioritise legible body text, not excessive compact labels. Plain human language and actual product wording are preferred.
 
-LenDen Notes should feel like:
+## Layout and spacing
 
-- Calm
-- Modern
-- Trustworthy
-- Lightweight
-- Premium
-- Human
+- Implemented spacing scale (`--space-1` through `--space-10`): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128px.
+- Default content maximum: 1180px (`--container-width`); reading width: 720px (`--content-width`). `Container` supports both; it centres content and owns horizontal margins (16px mobile, 24px at ≥768px).
+- Radius: 8, 16, 24, 32px or pill (`--radius-*`). Use subtle existing shadows only where needed to separate content; prefer whitespace and borders first.
+- `Section` will define responsive vertical rhythm when built. Use a single-column mobile layout first; increase columns only when content fits. Test at phone, tablet and wide desktop sizes and at enlarged text sizes. Breakpoints should respond to content, not assume a specific device.
 
-The website should never feel:
+## Component standards (planned until implemented)
 
-- Corporate
-- Complicated
-- Financial institution
-- Crypto exchange
-- Accounting software
+| Component         | Responsibility                                             |
+| ----------------- | ---------------------------------------------------------- |
+| Container         | Width and horizontal alignment (implemented)               |
+| Section           | Vertical spacing and optional surface                      |
+| Button / link     | Primary, secondary and text actions, correct semantics     |
+| Card              | Shared content surface; never an obligatory decoration     |
+| SectionHeading    | Consistent headings when repeated across pages             |
+| Store badge       | Verified platform-specific store link with accessible name |
+| Header and Footer | Clear navigation and support/legal access                  |
 
-Instead it should feel like:
+Use button elements for actions, link elements for navigation. Forms need labels, validation, loading/error/success feedback and accessible focus. Provide visible focus and adequately sized targets; aim for 44px targets where possible. Outline-style icons (Lucide preferred only if required), no icons for decoration alone. Use actual app screenshots with appropriate alt text, anonymised example data and reserved dimensions. Prefer simple, modest illustrations when they clarify a concept; no fictional app dashboards.
 
-> "A beautiful notebook for money."
+## Motion and accessibility
 
----
+Only subtle state transitions (150ms and 220ms tokens). Respect `prefers-reduced-motion`; no unavoidable autoplay, parallax or large motion. Every component must work with keyboard navigation, sensible focus order and screen readers. Colour contrast and accessibility must be verified, not inferred from style. Test headings, landmarks, labels, links, text zoom and mobile overflow. Target WCAG 2.2 AA.
 
-# Design Principles
+## Implementation rules
 
-## 1. Simplicity First
-
-Every element should have a purpose.
-
-If removing something improves clarity,
-
-remove it.
-
----
-
-## 2. Content Over Decoration
-
-Typography is more important than effects.
-
-White space is more important than shadows.
-
-Structure is more important than gradients.
-
----
-
-## 3. Trust Through Consistency
-
-Users should always know:
-
-- where they are
-- what to do next
-- what happens next
-
----
-
-## 4. Calm Interface
-
-The UI should reduce stress.
-
-Money conversations are already stressful.
-
-The website should not add visual noise.
-
----
-
-# Brand Identity
-
-Primary Color
-
-```
-#0F766E
-```
-
-This is the primary action color.
-
-Use it intentionally.
-
-Never flood pages with green.
-
----
-
-Neutral colors should dominate.
-
-Green should guide.
-
----
-
-# Visual Personality
-
-Keywords
-
-- Minimal
-- Friendly
-- Soft
-- Clean
-- Elegant
-- Honest
-
----
-
-# Typography
-
-Typography is the primary design element.
-
-Good typography reduces the need for decoration.
-
-Preferred Font
-
-Inter
-
-Fallback
-
-System UI
-
-Hierarchy
-
-Display
-
-H1
-
-H2
-
-H3
-
-Body Large
-
-Body
-
-Small
-
-Caption
-
-Button
-
-Monospace
-
----
-
-# Spacing System
-
-Never use random spacing.
-
-Spacing scale
-
-```
-4
-8
-12
-16
-24
-32
-48
-64
-96
-128
-```
-
-Every layout should use this scale.
-
----
-
-# Border Radius
-
-Small
-
-8px
-
-Medium
-
-16px
-
-Large
-
-24px
-
-Pill
-
-9999px
-
----
-
-# Shadows
-
-Use subtle shadows only.
-
-Shadows should separate,
-
-not decorate.
-
----
-
-# Containers
-
-Maximum content width
-
-1200px
-
-Readable text width
-
-700px
-
----
-
-# Buttons
-
-Primary
-
-Filled
-
-Secondary
-
-Outline
-
-Ghost
-
-Text only
-
-Download Button
-
-Platform-specific CTA
-
----
-
-# Cards
-
-Feature Card
-
-Article Card
-
-Help Card
-
-CTA Card
-
-Every card should follow the same spacing rules.
-
----
-
-# Forms
-
-Simple.
-
-Few fields.
-
-Clear labels.
-
-Helpful validation.
-
-No unnecessary fields.
-
----
-
-# Icons
-
-Style
-
-Outlined
-
-Rounded
-
-Minimal
-
-Preferred Library
-
-Lucide
-
----
-
-# Images
-
-Use
-
-Real screenshots
-
-Simple illustrations
-
-Product visuals
-
-Avoid
-
-Generic stock photography
-
-Fake dashboards
-
-Overly staged imagery
-
----
-
-# Animations
-
-Animations should support usability,
-
-not entertainment.
-
-Allowed
-
-Fade
-
-Slide
-
-Hover
-
-Small transitions
-
-Avoid
-
-Parallax
-
-Large motion
-
-Autoplay effects
-
-Heavy page transitions
-
----
-
-# Accessibility
-
-Every component should support
-
-Keyboard navigation
-
-Screen readers
-
-Proper contrast
-
-Visible focus states
-
-Semantic HTML
-
----
-
-# Design Tokens
-
-Colors
-
-```
---color-primary
---color-background
---color-surface
---color-border
---color-text
---color-muted
-```
-
-Spacing
-
-```
---space-1
---space-2
---space-3
-...
-```
-
-Radius
-
-```
---radius-sm
---radius-md
---radius-lg
-```
-
-Typography
-
-```
---font-display
---font-heading
---font-body
-```
-
-Shadows
-
-```
---shadow-sm
---shadow-md
---shadow-lg
-```
-
-Transitions
-
-```
---transition-fast
---transition-normal
-```
-
----
-
-# Component Rules
-
-Before creating a component ask
-
-Can this be reused?
-
-If not,
-
-rethink it.
-
-Components solve problems.
-
-Pages assemble components.
-
----
-
-# Visual Hierarchy
-
-Every page should naturally answer
-
-What is this?
-
-Why does it matter?
-
-What should I do next?
-
----
-
-# Performance Philosophy
-
-Beauty should never slow the website.
-
-Every visual choice should consider
-
-Performance
-
-Accessibility
-
-Maintainability
-
----
-
-# Future Design Evolution
-
-This design system should evolve.
-
-When changing it,
-
-update this document first.
-
-Then update components.
-
-Never the other way around.
-
----
-
-# Guiding Principle
-
-A visitor should leave thinking
-
-> "That felt incredibly simple."
-
-without realizing how much thought went into making it feel that way.
+Reuse CSS tokens, scoped styles and existing primitives before inventing abstractions. Keep `global.css` as the entry point for global CSS. Components solve a clear problem; pages assemble components. Do not create a component or dependency just for hypothetical future needs. Update design documentation and tokens together when a visual choice changes; record meaningful rationale in `DESIGN_DECISIONS.md`.

@@ -1,24 +1,36 @@
 ---
+import { siteConfig } from "../config/site.mjs";
 import "../styles/global.css";
 
+interface Props {
+  title?: string;
+  description?: string;
+  /** A test/draft route may opt out even when the public build is enabled. */
+  noindex?: boolean;
+}
+
 const {
-  title = "LenDen Notes",
-  description = "LenDen Notes helps you remember who owes what.",
+  title = siteConfig.name,
+  description = siteConfig.description,
+  noindex = false,
 } = Astro.props;
+const isPublic = import.meta.env.PUBLIC_SITE_MODE === "public" && !noindex;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={siteConfig.language}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>{title}</title>
     <meta name="description" content={description} />
-
-    <link rel="icon" href="/favicon.svg" />
+    <meta
+      name="robots"
+      content={isPublic ? "index, follow" : "noindex, nofollow"}
+    />
+    <meta name="theme-color" content={siteConfig.themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
-
   <body>
     <slot />
   </body>
