@@ -1,0 +1,127 @@
+/* Shared controls: one stylesheet in both development and static builds. */
+.button,
+.store-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--target-size);
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+/* Default to a filled primary action, even without a variant modifier. */
+.button {
+  background-color: var(--color-primary, #0f766e);
+  color: var(--color-white, #ffffff);
+}
+.button:hover {
+  background-color: var(--color-primary-dark);
+}
+.button--inverse {
+  background-color: var(--color-white);
+  color: var(--color-brand-surface);
+}
+.button--inverse:hover {
+  background-color: var(--color-primary-soft);
+}
+.button--inverse:focus-visible {
+  outline-color: var(--color-white);
+}
+.button--secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-control-border);
+  color: var(--color-primary-dark);
+}
+.button--secondary:hover {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+.button--text {
+  background-color: transparent;
+  color: var(--color-primary-dark);
+  padding-inline: var(--space-3);
+}
+.button--text:hover {
+  background-color: var(--color-primary-soft);
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.store-link {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  min-height: 56px;
+  padding-block: var(--space-2);
+  background-color: var(--color-text);
+  color: var(--color-white);
+  text-align: left;
+  line-height: 1.2;
+}
+.store-link:hover {
+  background-color: var(--color-brand-surface);
+}
+.store-link small {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+.store-link strong {
+  font-size: var(--font-size-xl);
+}
+
+/* Repeated product imagery uses the same quiet, neutral stage. */
+.product-panel {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: clamp(var(--space-4), 3vw, var(--space-6));
+  border: 1px solid var(--color-product-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-product-surface);
+}
+
+/* The final download action stays visibly filled on a subtle brand surface. */
+.download-cta {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  gap: var(--space-5);
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+  border: 1px solid var(--color-product-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary-soft);
+}
+.download-cta h2 {
+  max-width: 29ch;
+  color: var(--color-brand-surface);
+}
+.download-cta p {
+  margin-top: var(--space-3);
+  max-width: 60ch;
+}
+.download-cta .button {
+  min-height: 52px;
+}
+@media (max-width: 479px) {
+  .download-cta .button {
+    width: 100%;
+  }
+}
+@media (min-width: 800px) {
+  .download-cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-6);
+  }
+}

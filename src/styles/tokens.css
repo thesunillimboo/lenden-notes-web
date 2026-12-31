@@ -11,10 +11,10 @@
   --color-brand-surface-text: #e2efeb;
 
   /* Neutral */
-  --color-background: #f8fafc;
+  --color-background: #f8f9f6;
   --color-surface: #ffffff;
-  --color-surface-muted: #f1f5f9;
-  --color-border: #e5e7eb;
+  --color-surface-muted: #f1f3ef;
+  --color-border: #e1e5df;
 
   /* Text */
   --color-text: #111827;
@@ -73,6 +73,7 @@
 
   /* Radius */
   --radius-sm: 8px;
+  --radius-control: 12px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-xl: 32px;
@@ -97,9 +98,9 @@
 
   /* Responsive section rhythm and accessible interactive controls */
   --section-space-compact: clamp(var(--space-5), 4vw, var(--space-7));
-  --section-space: clamp(var(--space-7), 7vw, var(--space-9));
-  --section-space-spacious: clamp(var(--space-8), 9vw, var(--space-10));
-  --target-size: 44px;
+  --section-space: clamp(var(--space-7), 5.5vw, var(--space-8));
+  --section-space-spacious: clamp(var(--space-7), 6.5vw, var(--space-9));
+  --target-size: 48px;
   --color-control-border: #64748b;
   --color-focus: #115e59;
 }

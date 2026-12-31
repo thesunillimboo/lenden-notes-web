@@ -16,11 +16,14 @@ const { title, description, id, align = "start" } = Astro.props;
 <style>
   .heading {
     max-width: var(--content-width);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-5);
   }
   .heading--center {
     margin-inline: auto;
     text-align: center;
+  }
+  .heading--center:last-child {
+    margin-bottom: 0;
   }
   p {
     margin-top: var(--space-3);

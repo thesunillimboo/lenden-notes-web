@@ -41,7 +41,7 @@ src/
   content.config.ts # Validated collections
   layouts/          # Base, Marketing, Reading, Article, Help, Legal
   pages/            # File-based routes
-  styles/           # Tokens, reset, typography, global entry point
+  styles/           # Tokens, reset, typography, shared components, global entry
 public/             # Static assets
 .github/workflows/  # Pull request and main-branch validation
 ```

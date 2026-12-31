@@ -14,28 +14,3 @@ const store = platform === "android" ? "Google Play" : "App Store";
     <strong>{store}</strong>
   </a>
 )}
-
-<style>
-  .store-link {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    min-height: 56px;
-    padding: var(--space-2) var(--space-5);
-    background: var(--color-text);
-    color: var(--color-white);
-    border-radius: var(--radius-md);
-    line-height: 1.25;
-    transition: background var(--transition-fast);
-  }
-  .store-link:hover {
-    background: var(--color-primary-dark);
-  }
-  small {
-    font-size: var(--font-size-xs);
-  }
-  strong {
-    font-size: var(--font-size-xl);
-  }
-</style>

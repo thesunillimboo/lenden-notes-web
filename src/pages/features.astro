@@ -76,12 +76,12 @@ import { siteConfig } from "../config/site.mjs";
           See how it works
         </Button>
       </div>
-      <div class="visual">
+      <div class="product-panel">
         <AppScreen screen="due-dates" />
       </div>
     </div>
   </Section>
-  <Section size="narrow" labelledBy="language-title">
+  <Section size="narrow" labelledBy="language-title" spacing="compact">
     <SectionHeading
       id="language-title"
       title="Built for the way you speak."
@@ -113,17 +113,10 @@ import { siteConfig } from "../config/site.mjs";
     gap: var(--space-7);
     align-items: center;
   }
-  .visual {
-    display: grid;
-    justify-items: center;
-    padding: var(--space-5);
-    border-radius: var(--radius-xl);
-    background: var(--color-product-surface);
-    border: 1px solid var(--color-product-border);
-  }
+
   @media (min-width: 800px) {
     .detail {
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: var(--space-8);
     }
   }
