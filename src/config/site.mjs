@@ -20,6 +20,10 @@ export const siteConfig = Object.freeze({
     privacy: "/privacy-policy/",
     terms: "/terms/",
   }),
+  support: Object.freeze({
+    email: "fxnepali@gmail.com",
+    appPrivacyPolicy: "https://nepalifx.com/lenden-notes/privacy-policy.html",
+  }),
   stores: Object.freeze({
     // Previously supplied by the owner; recheck listing before launch.
     android:

@@ -1,0 +1,53 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import Section from "../components/common/Section.astro";
+import Button from "../components/common/Button.astro";
+import { siteConfig } from "../config/site.mjs";
+const { paths } = siteConfig;
+---
+
+<MarketingLayout
+  title="Page not found"
+  description="Find your way back to LenDen Notes."
+  noindex
+>
+  <Section size="narrow" spacing="spacious" labelledBy="missing-title">
+    <div class="missing">
+      <p class="error-code">404</p>
+      <h1 id="missing-title">Page not found.</h1>
+      <p>The page you were looking for may have moved or no longer exists.</p>
+      <div class="actions">
+        <Button href={paths.home}>Back to homepage</Button>
+        <Button href={paths.download} variant="secondary">
+          Download the app
+        </Button>
+      </div>
+      <p>
+        Need a hand? Visit our <a href={paths.faq}>FAQ</a> or{" "}
+        <a href={paths.contact}>contact support</a>.
+      </p>
+    </div>
+  </Section>
+</MarketingLayout>
+<style>
+  .missing {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    text-align: center;
+  }
+  .error-code {
+    color: var(--color-primary-dark);
+    font-weight: var(--font-weight-semibold);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+  .missing p a {
+    text-decoration: underline;
+    color: var(--color-primary-dark);
+  }
+</style>

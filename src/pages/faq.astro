@@ -1,0 +1,118 @@
+---
+import ReadingLayout from "../layouts/ReadingLayout.astro";
+import { siteConfig } from "../config/site.mjs";
+const { paths, stores, support } = siteConfig;
+---
+
+<ReadingLayout
+  title="Frequently asked questions"
+  description="Answers to common questions about tracking lent and borrowed money, repayments, downloading LenDen Notes and getting support."
+  noindex
+>
+  <div class="questions">
+    <h2>About the app</h2>
+    <details>
+      <summary>What is LenDen Notes?</summary>
+      <p>
+        LenDen Notes helps you record money you lend or borrow, repayments and
+        due dates. It is a personal lending and borrowing tracker, designed to
+        make everyday money records easier to remember.
+      </p>
+    </details>
+    <details>
+      <summary>Is LenDen Notes a loan or payment app?</summary>
+      <p>
+        No. LenDen Notes is for record-keeping. It does not lend money, arrange
+        loans or transfer money between people.
+      </p>
+    </details>
+    <h2>Managing records</h2>
+    <details>
+      <summary>Can I track both money I lent and money I borrowed?</summary>
+      <p>
+        Yes. You can keep records of both, and view your history and outstanding
+        balance with each person. See{" "}
+        <a href={paths.features}>the app features</a>.
+      </p>
+    </details>
+    <details>
+      <summary>Can I record partial repayments?</summary>
+      <p>
+        Yes. Record payments as they happen so you can keep track of what has
+        been repaid and what remains outstanding.
+      </p>
+    </details>
+    <details>
+      <summary>Can I record due dates and different currencies?</summary>
+      <p>
+        LenDen Notes supports due dates and records in multiple currencies. See{" "}
+        <a href={paths.howItWorks}>how it works</a>.
+      </p>
+    </details>
+    <h2>Availability and support</h2>
+    <details>
+      <summary>Where can I download LenDen Notes?</summary>
+      <p>
+        {stores.android
+          ? "LenDen Notes is available on Google Play for Android."
+          : "Android availability is not currently confirmed."}{" "}
+        {stores.ios
+          ? "It is also available on the App Store for iPhone."
+          : "App Store availability for iPhone has not yet been confirmed."}{" "}
+        Visit <a href={paths.download}>the download page</a> for current store
+        links.
+      </p>
+    </details>
+    <details>
+      <summary>How does LenDen Notes handle my information?</summary>
+      <p>
+        Read the{" "}
+        <a href={support.appPrivacyPolicy}>
+          published mobile app privacy policy
+        </a>{" "}
+        for details about storage, permissions and data handling. Our{" "}
+        <a href={paths.privacy}>privacy page</a> also explains where to find the
+        policy.
+      </p>
+    </details>
+    <details>
+      <summary>How can I report a problem or suggest an improvement?</summary>
+      <p>
+        Visit our <a href={paths.contact}>contact page</a> for the support email
+        and what to include. Please avoid sending sensitive financial
+        information.
+      </p>
+    </details>
+  </div>
+  <p>
+    Still have a question? <a href={paths.contact}>Contact us.</a>
+  </p>
+</ReadingLayout>
+<style>
+  .questions {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .questions h2:first-child {
+    margin-top: 0;
+  }
+  .questions details {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .questions summary {
+    padding: var(--space-4);
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    min-height: var(--target-size);
+    border-radius: var(--radius-md);
+  }
+  .questions details[open] summary {
+    color: var(--color-primary-dark);
+  }
+  .questions details p {
+    padding: 0 var(--space-4) var(--space-4);
+  }
+</style>

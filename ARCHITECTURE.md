@@ -103,3 +103,7 @@ Significant decisions belong in `DESIGN_DECISIONS.md`; update the roadmap as mil
 ### v0.4 product routes
 
 The four static product routes (`/`, `/features/`, `/how-it-works/`, `/download/`) compose the shared MarketingLayout, Section, Button and Card primitives. AppScreen serves local, dimensioned Android listing images from `public/app/`; FeatureList and DownloadCTA keep reusable presentation consistent. Product pages remain explicitly noindex until approved cutover. The common store destinations and route paths remain in site configuration, not hardcoded across templates.
+
+### Trust and support routes (v0.5)
+
+The support pages and 404 use the shared marketing/reading layouts. The footer groups product, support and company links, filtered through available routes. The site configuration holds the public support address and existing app privacy-policy URL. The homepage alone uses a narrowly scoped inline script for the legacy `/#privacy-policy` fragment; its matching footer anchor remains usable without JavaScript. Draft legal outlines are restricted to preview builds. See LEGAL_REVIEW.md for outstanding approval and hosting tests.

@@ -1,6 +1,6 @@
 # LenDen Notes Web — roadmap
 
-**Current milestone:** v0.4.2 final product CSS pass · **Target:** v1.0 production release
+**Current milestone:** v0.5 trust and support pages · **Target:** v1.0 production release
 
 The version numbers are project milestones, not released versions. Complete the acceptance criteria before moving to the next milestone. Do not hold back a useful first release for speculative features.
 
@@ -46,7 +46,8 @@ Acceptance: the same design language composes a small useful page; accessible re
 
 - [x] Homepage with real published Android screenshots and clear benefit/download CTA.
 - [x] Download (Google Play, truthful iOS status), features and how-it-works pages.
-- [ ] About, Contact, FAQ, privacy policy, terms and useful 404.
+- [x] About, Contact, FAQ, privacy policy handoff, draft terms and useful 404.
+- [ ] Approve website privacy notice and terms; verify legal operator, contact, actual data practices and app policy before cutover. See LEGAL_REVIEW.md.
 - [ ] Confirm current mobile release features, screenshot recency and sample data, store URLs, privacy practices and support channels with owner; remove explicit product noindex only on approved release.
 
 ## v0.6 — Phase 7: initial content

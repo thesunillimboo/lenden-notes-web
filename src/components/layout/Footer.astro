@@ -8,6 +8,30 @@ interface Props {
   links: readonly NavLink[];
 }
 const { links } = Astro.props;
+const { paths } = siteConfig;
+const product = [paths.features, paths.howItWorks, paths.download] as string[];
+const resources = [
+  paths.blog,
+  paths.help,
+  paths.faq,
+  paths.contact,
+] as string[];
+const groups = [
+  {
+    label: "Product",
+    links: links.filter(({ href }) => product.includes(href)),
+  },
+  {
+    label: "Support",
+    links: links.filter(({ href }) => resources.includes(href)),
+  },
+  {
+    label: "Company",
+    links: links.filter(
+      ({ href }) => !product.includes(href) && !resources.includes(href),
+    ),
+  },
+].filter((group) => group.links.length);
 ---
 
 <footer class="footer">
@@ -18,8 +42,18 @@ const { links } = Astro.props;
     </div>
     {links.length > 0 && (
       <nav aria-label="Footer navigation">
-        {links.map(({ label, href }) => (
-          <a href={href}>{label}</a>
+        {groups.map((group) => (
+          <div class="nav-group">
+            <p>{group.label}</p>
+            {group.links.map(({ label, href }) => (
+              <a
+                href={href}
+                id={href === paths.privacy ? "privacy-policy" : undefined}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
         ))}
       </nav>
     )}
@@ -41,14 +75,24 @@ const { links } = Astro.props;
   }
   .identity {
     display: grid;
+    align-content: start;
     justify-items: start;
     gap: var(--space-2);
   }
   nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-5);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+  .nav-group {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+  }
+  .nav-group p {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-1);
   }
   nav a {
     display: inline-flex;
@@ -61,15 +105,25 @@ const { links } = Astro.props;
     color: var(--color-primary-dark);
     text-decoration: underline;
   }
+  nav a:target {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
   small {
     grid-column: 1 / -1;
     border-top: 1px solid var(--color-border);
     padding-top: var(--space-5);
     color: var(--color-text-soft);
   }
-  @media (min-width: 800px) {
+  @media (min-width: 600px) {
+    nav {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 900px) {
     :global(.footer-inner) {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-7);
     }
   }
 </style>

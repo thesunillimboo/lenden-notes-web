@@ -108,6 +108,16 @@ const { paths, stores } = siteConfig;
   </Section>
 
   <DownloadCTA />
+  <!-- Compatibility for the legacy privacy-policy fragment linked by older clients. -->
+  <script is:inline define:vars={{ privacyPath: paths.privacy }}>
+    const redirectLegacyPrivacy = () => {
+      if (window.location.hash === "#privacy-policy") {
+        window.location.replace(privacyPath);
+      }
+    };
+    redirectLegacyPrivacy();
+    window.addEventListener("hashchange", redirectLegacyPrivacy);
+  </script>
 </MarketingLayout>
 
 <style>
