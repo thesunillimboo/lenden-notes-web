@@ -3,32 +3,28 @@ import Container from "../components/common/Container.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout>
-<Container class="test-default">
-  <h1>Default Container</h1>
+<BaseLayout title="LenDen Notes — Development preview" noindex>
+  <Container class="test-default">
+    <h1>Default Container</h1>
 
-  <p>
-    This content should be centered and use the default website width.
-  </p>
-</Container>
+    <p>This content should be centered and use the default website width.</p>
+  </Container>
 
-<hr />
+  <hr />
 
-<Container size="narrow" class="test-narrow">
-  <h2>Narrow Container</h2>
+  <Container size="narrow" class="test-narrow">
+    <h2>Narrow Container</h2>
 
-  <p>
-    This content should have a much narrower reading width.
-  </p>
-</Container>
+    <p>This content should have a much narrower reading width.</p>
+  </Container>
 
-<style>
-  .test-default {
-    background: #e0f2fe;
-  }
+  <style>
+    :global(.test-default) {
+      background: #e0f2fe;
+    }
 
-  .test-narrow {
-    background: #dcfce7;
-  }
-</style>
+    :global(.test-narrow) {
+      background: #dcfce7;
+    }
+  </style>
 </BaseLayout>
