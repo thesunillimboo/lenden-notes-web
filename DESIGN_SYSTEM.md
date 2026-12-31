@@ -1,27 +1,31 @@
 # LenDen Notes Web Design System
 
-**Version:** 1.3 · **Updated:** 31 December 2026 · **Status:** Active foundation
+**Version:** 1.4 · **Updated:** 31 December 2026 · **Status:** Active foundation
 
 The goal is clarity, not decoration: a beautiful notebook for everyday money. Calm, premium, trustworthy, human, accessible and practical, not a bank, crypto exchange or accounting dashboard. Product screenshots should explain the app; text should help visitors decide or act. Avoid heavy gradients, glassmorphism, ornamental badges and unnecessary animation.
 
 ## Brand and colour
 
-`src/styles/tokens.css` is the source of truth for implemented visual values. Keep the owner's approved logo and locked teal identity. The original logo and favicon are imported unchanged from the legacy website. Use the shared Brand component; do not substitute another logo. Current product screenshots remain pending.
+`src/styles/tokens.css` is the source of truth for implemented visual values. Keep the owner's approved logo and locked teal identity. The original logo and favicon are imported unchanged from the legacy website. Use the shared Brand component; do not substitute another logo. Product screenshots from the Android listing are used in v0.4; review their recency before release.
 
-| Role           | Token                   | Value     |
-| -------------- | ----------------------- | --------- |
-| Primary action | `--color-primary`       | `#0F766E` |
-| Dark primary   | `--color-primary-dark`  | `#115E59` |
-| Soft teal      | `--color-primary-soft`  | `#CCFBF1` |
-| Background     | `--color-background`    | `#F8FAFC` |
-| Surface        | `--color-surface`       | `#FFFFFF` |
-| Muted surface  | `--color-surface-muted` | `#F1F5F9` |
-| Border         | `--color-border`        | `#E5E7EB` |
-| Main text      | `--color-text`          | `#111827` |
-| Muted text     | `--color-text-muted`    | `#4B5563` |
-| Secondary text | `--color-text-soft`     | `#6B7280` |
+| Role                       | Token                        | Value     |
+| -------------------------- | ---------------------------- | --------- |
+| Primary action             | `--color-primary`            | `#0F766E` |
+| Dark primary               | `--color-primary-dark`       | `#115E59` |
+| Soft teal (small accents)  | `--color-primary-soft`       | `#E8F2EF` |
+| Product screenshot surface | `--color-product-surface`    | `#F3F4EF` |
+| Product surface border     | `--color-product-border`     | `#DFE3DC` |
+| Deep brand surface         | `--color-brand-surface`      | `#103F3B` |
+| Text on deep brand surface | `--color-brand-surface-text` | `#E2EFEB` |
+| Background                 | `--color-background`         | `#F8FAFC` |
+| Surface                    | `--color-surface`            | `#FFFFFF` |
+| Muted surface              | `--color-surface-muted`      | `#F1F5F9` |
+| Border                     | `--color-border`             | `#E5E7EB` |
+| Main text                  | `--color-text`               | `#111827` |
+| Muted text                 | `--color-text-muted`         | `#4B5563` |
+| Secondary text             | `--color-text-soft`          | `#6B7280` |
 
-Neutral colours dominate; teal guides action. Use status colours with appropriate text, icons or labels, not colour alone. Verify actual foreground/background contrast before release; do not assume every token combination is accessible. A light-only website is the initial scope, with dark mode considered if justified later.
+Neutral colours dominate; teal guides action. Large screenshot panels use a quiet stone-green neutral rather than saturated mint. The shared download CTA uses the deep teal brand surface with white headings and an inverse white button; reserve the dark treatment for strong conversion moments. Soft teal is for subtle hover/selection states, not large surfaces. Use status colours with appropriate text, icons or labels, not colour alone. Verify actual foreground/background contrast before release; do not assume every token combination is accessible. A light-only website is the initial scope, with dark mode considered if justified later.
 
 ## Typography
 
@@ -42,7 +46,7 @@ Use the implemented type tokens: xs 0.75rem, sm 0.875rem, base 1rem, lg 1.125rem
 | ----------------- | ----------------------------------------------------------------------- |
 | Container         | Width and horizontal alignment (implemented)                            |
 | Section           | Vertical spacing and optional surface                                   |
-| Button / link     | Primary, secondary and text actions, correct semantics                  |
+| Button / link     | Primary, secondary, inverse and text actions, correct semantics         |
 | Card              | Shared content surface; never an obligatory decoration                  |
 | SectionHeading    | Consistent headings when repeated across pages                          |
 | Store badge       | Platform-specific text link with accessible name (hide if unconfigured) |
@@ -56,7 +60,7 @@ Only subtle state transitions (150ms and 220ms tokens). Respect `prefers-reduced
 
 ## Verified colour combinations
 
-WCAG relative-luminance calculation: white on primary 5.47:1; white on dark primary 7.58:1; muted text on background 7.22:1; soft text on white 4.83:1 and background 4.62:1; dark primary on soft teal 6.73:1. Interactive outlined controls use the new darker control border (#64748B), 4.76:1 against white, rather than the lighter decorative border. The dark teal focus ring is visible against white/light surfaces; check new dark surfaces separately. The warning token is not approved for small text on white. These checks are not a complete accessibility audit.
+WCAG relative-luminance calculation: white on primary 5.47:1; white on dark primary 7.58:1; muted text on background 7.22:1; soft text on white 4.83:1 and background 4.62:1; dark primary on revised soft teal 6.64:1. White on deep brand surface is 11.69:1, its light supporting text 9.90:1, and dark primary or muted text on the stone-green product surface 6.86:1 and 6.84:1 respectively. The inverse button has a white focus outline on deep teal. Interactive outlined controls use the new darker control border (#64748B), 4.76:1 against white, rather than the lighter decorative border. The dark teal focus ring is visible against white/light surfaces; check new dark surfaces separately. The warning token is not approved for small text on white. These checks are not a complete accessibility audit.
 
 Mobile navigation is a native details/summary disclosure; desktop navigation is exposed at 800px and above. A skip link and 44px minimum interactive target size are part of the preview. No JavaScript is shipped by the preview. The current store link is a text treatment, not an official store badge graphic; adopt the official branded assets after review if needed.
 

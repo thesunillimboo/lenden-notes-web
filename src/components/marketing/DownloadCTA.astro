@@ -18,7 +18,9 @@ const {
       <h2 id="download-title">{title}</h2>
       <p>{description}</p>
     </div>
-    <Button href={siteConfig.paths.download}>Get LenDen Notes</Button>
+    <Button href={siteConfig.paths.download} variant="inverse">
+      Get LenDen Notes
+    </Button>
   </div>
 </Section>
 
@@ -28,16 +30,17 @@ const {
     gap: var(--space-5);
     justify-items: start;
     align-items: center;
-    background: var(--color-primary-soft);
+    background: var(--color-brand-surface);
     border-radius: var(--radius-xl);
     padding: clamp(var(--space-5), 5vw, var(--space-8));
   }
   h2 {
-    max-width: 22ch;
-    color: var(--color-primary-dark);
+    max-width: 28ch;
+    color: var(--color-white);
   }
   p {
     margin-top: var(--space-3);
+    color: var(--color-brand-surface-text);
   }
   @media (min-width: 768px) {
     .download-cta {
