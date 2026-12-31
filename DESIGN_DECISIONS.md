@@ -73,3 +73,7 @@ Use one reusable SEO head. Indexable public pages use trailing-slash canonicals 
 - Use the actual public Android listing screens, unmodified apart from the store-served size variant, rather than fabricated phone UI. Store them locally with descriptive alt text, explicit dimensions and lazy loading below the fold. Use the released UI as the baseline for copy; the owner must still confirm the screenshots represent the current release and contain suitably anonymised demo data before public launch.
 - Keep generic download links on `/download/`, with the verified Google Play link directly available from the homepage and download page. A configured iOS URL automatically adds its store link; no placeholder link or promised launch date while unset.
 - Product pages inherit the shared marketing layout and token-based typography, use native semantic HTML, and ship no client JavaScript. Keep explicit noindex until the rest of the site and migration are approved.
+
+## DD-011 — Restrained product surfaces (v0.4.1)
+
+Owner feedback identified the large bright mint panels as insufficiently premium. Keep the locked primary teal and original logo unchanged. Use a warm stone-green neutral and subtle border behind all product screenshots; reserve soft teal for small interaction states. Make the common download panel deep teal, with light text and an inverse white button including a visible light keyboard focus ring. No layout, assets, copy, store destinations, JavaScript or dependency changes.
