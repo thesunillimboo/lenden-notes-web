@@ -1,6 +1,6 @@
 # LenDen Notes Web Design System
 
-**Version:** 1.2 · **Updated:** 31 December 2026 · **Status:** Active foundation
+**Version:** 1.3 · **Updated:** 31 December 2026 · **Status:** Active foundation
 
 The goal is clarity, not decoration: a beautiful notebook for everyday money. Calm, premium, trustworthy, human, accessible and practical, not a bank, crypto exchange or accounting dashboard. Product screenshots should explain the app; text should help visitors decide or act. Avoid heavy gradients, glassmorphism, ornamental badges and unnecessary animation.
 
@@ -59,6 +59,10 @@ Only subtle state transitions (150ms and 220ms tokens). Respect `prefers-reduced
 WCAG relative-luminance calculation: white on primary 5.47:1; white on dark primary 7.58:1; muted text on background 7.22:1; soft text on white 4.83:1 and background 4.62:1; dark primary on soft teal 6.73:1. Interactive outlined controls use the new darker control border (#64748B), 4.76:1 against white, rather than the lighter decorative border. The dark teal focus ring is visible against white/light surfaces; check new dark surfaces separately. The warning token is not approved for small text on white. These checks are not a complete accessibility audit.
 
 Mobile navigation is a native details/summary disclosure; desktop navigation is exposed at 800px and above. A skip link and 44px minimum interactive target size are part of the preview. No JavaScript is shipped by the preview. The current store link is a text treatment, not an official store badge graphic; adopt the official branded assets after review if needed.
+
+## Reading layouts
+
+Blog, help and legal pages share a 720px maximum reading width, responsive heading scale, 1.75 body line height and generous section spacing. The article title is the single page H1; Markdown body headings start at H2. Metadata uses secondary text, links are underlined, lists retain markers, and wide tables/code can scroll within the content area. Keep app version/platform labels only when verified and show publication/review dates accurately. Omit empty related content rather than drawing empty shells.
 
 ## Implementation rules
 

@@ -6,6 +6,7 @@
 - `ARCHITECTURE.md`: technical structure and conventions.
 - `DESIGN_SYSTEM.md`: visual and accessibility standards.
 - `ROADMAP.md`: current priorities and acceptance criteria.
+- `CONTENT_GUIDE.md`: Markdown schemas, editorial approval and publishing rules.
 - `DESIGN_DECISIONS.md`: consequential decisions; `DEVLOG.md`: completed work and verification.
 
 ## Boundaries
@@ -15,14 +16,14 @@
 - Preserve the locked brand identity (`#0F766E`), approved logo, and calm, simple visual language. Do not invent capabilities, metrics, reviews, store links or screenshots. Verify claims against the released mobile app rather than the prototype specification alone.
 - Keep the website static-first; add client JavaScript, packages, services or a database only for a demonstrated need. No payment, lending or mobile ledger-data processing on this website.
 - Store public metadata and links in `src/config/site.mjs`. Use `/download` as the common destination for generic download CTAs; store-specific badges may link directly to verified store URLs from configuration.
-- Never commit credentials, subscriber records, user data or service secrets. `PUBLIC_` environment variables are visible to visitors. Keep preview builds non-indexable; never publish a test page.
+- Never commit credentials, subscriber records, user data or service secrets. Draft Markdown is visible in this public repository; drafts are not confidential. Generate listings, detail routes and sitemap from the shared published-content helpers; never raw collection data. `PUBLIC_` environment variables are visible to visitors. Keep preview builds non-indexable; never publish a test page.
 
 ## Engineering workflow
 
 1. Read current files and `git status`; preserve unrelated changes.
 2. Define the milestone and smallest useful change. Implement with existing tokens, components and layouts; every page must inherit `BaseLayout` directly or indirectly.
 3. Use semantic HTML, keyboard access, visible focus, accessible form labels and responsive layouts. Prefer native HTML and scoped CSS, with shared tokens rather than random visual values.
-4. Run `npm ci` when dependencies change, then `npm run verify`. For UI changes, inspect mobile/desktop, keyboard navigation and production preview. Do not claim unrun tests passed.
+4. Run `npm ci` when dependencies change, then `npm run verify` (includes isolated content tests). For UI changes, inspect mobile/desktop, keyboard navigation and production preview. Do not claim unrun tests passed.
 5. Update docs when behaviour, architecture or decisions change; append actual validation results to `DEVLOG.md`. Make focused Conventional Commits and review the diff before pushing.
 6. Do not alter deployment or production settings during development. Report blockers and decisions made without owner guidance.
 

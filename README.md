@@ -17,16 +17,17 @@ npm run dev
 
 Open the URL printed by Astro. The existing dev server reloads when you save files; start another server only if the first was stopped. Use `Ctrl+C` to stop foreground mode. All commands run from the repository root.
 
-| Command                | Purpose                                                 |
-| ---------------------- | ------------------------------------------------------- |
-| `npm ci`               | Install the locked dependencies                         |
-| `npm run dev`          | Start the development server                            |
-| `npm run check`        | Run Astro and TypeScript diagnostics                    |
-| `npm run format`       | Format project source and docs                          |
-| `npm run format:check` | Verify formatting without modifying files               |
-| `npm run build`        | Generate the static website in `dist/`                  |
-| `npm run preview`      | Preview the production build locally                    |
-| `npm run verify`       | Run diagnostics, formatting check, and production build |
+| Command                | Purpose                                                      |
+| ---------------------- | ------------------------------------------------------------ |
+| `npm ci`               | Install the locked dependencies                              |
+| `npm run dev`          | Start the development server                                 |
+| `npm run check`        | Run Astro and TypeScript diagnostics                         |
+| `npm run format`       | Format project source and docs                               |
+| `npm run format:check` | Verify formatting without modifying files                    |
+| `npm run build`        | Generate the static website in `dist/`                       |
+| `npm run preview`      | Preview the production build locally                         |
+| `npm run test:content` | Validate publishing rules and SEO in isolated fixture builds |
+| `npm run verify`       | Run diagnostics, formatting, static build and content tests  |
 
 ## Structure
 
@@ -36,26 +37,29 @@ src/
   components/common/ # Reusable layout and UI primitives
   components/layout/ # Shared brand, header, footer
   components/marketing/ # Platform store link
-  layouts/          # Shared page shell (BaseLayout)
+  content/          # Markdown blog and help drafts
+  content.config.ts # Validated collections
+  layouts/          # Base, Marketing, Reading, Article, Help, Legal
   pages/            # File-based routes
   styles/           # Tokens, reset, typography, global entry point
 public/             # Static assets
 .github/workflows/  # Pull request and main-branch validation
 ```
 
-Additional content collections, components, layouts and pages are introduced when implemented, following the architecture rather than creating unused directories.
+Read [CONTENT_GUIDE.md](CONTENT_GUIDE.md) before adding Markdown. The blog and help detail routes generate only approved, non-future-dated entries; listing pages will follow. Draft files are publicly readable in the repository, not published website pages.
 
 ## Documentation
 
-| File                                       | Responsibility                         |
-| ------------------------------------------ | -------------------------------------- |
-| [PROJECT.md](PROJECT.md)                   | Product context, scope, current state  |
-| [ARCHITECTURE.md](ARCHITECTURE.md)         | Technical structure and conventions    |
-| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)       | Brand, visual and accessibility rules  |
-| [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | Important decision records             |
-| [ROADMAP.md](ROADMAP.md)                   | Milestones and acceptance criteria     |
-| [DEVLOG.md](DEVLOG.md)                     | Development history and actual checks  |
-| [AGENTS.md](AGENTS.md)                     | Contributor and AI coding instructions |
+| File                                       | Responsibility                             |
+| ------------------------------------------ | ------------------------------------------ |
+| [PROJECT.md](PROJECT.md)                   | Product context, scope, current state      |
+| [ARCHITECTURE.md](ARCHITECTURE.md)         | Technical structure and conventions        |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)       | Brand, visual and accessibility rules      |
+| [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | Important decision records                 |
+| [ROADMAP.md](ROADMAP.md)                   | Milestones and acceptance criteria         |
+| [CONTENT_GUIDE.md](CONTENT_GUIDE.md)       | Editorial content and publication workflow |
+| [DEVLOG.md](DEVLOG.md)                     | Development history and actual checks      |
+| [AGENTS.md](AGENTS.md)                     | Contributor and AI coding instructions     |
 
 ## Configuration and deployment
 

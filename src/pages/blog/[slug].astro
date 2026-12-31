@@ -1,0 +1,27 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { getPublishedBlog, relatedLinks } from "../../utils/content";
+import type { NavLink } from "../../config/navigation";
+
+export async function getStaticPaths() {
+  const entries = await getPublishedBlog();
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, related: relatedLinks("blog", entry, entries) },
+  }));
+}
+interface Props {
+  entry: CollectionEntry<"blog">;
+  related: NavLink[];
+}
+const { entry, related } = Astro.props;
+const { Content, headings } = await render(entry);
+if (headings.some(({ depth }) => depth === 1)) {
+  throw new Error(`Content body must start at H2, not H1: ${entry.id}`);
+}
+---
+
+<ArticleLayout data={entry.data} related={related}>
+  <Content />
+</ArticleLayout>

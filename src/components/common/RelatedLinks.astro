@@ -1,0 +1,45 @@
+---
+import type { NavLink } from "../../config/navigation";
+interface Props {
+  title: string;
+  links: readonly NavLink[];
+}
+const { title, links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <aside class="related" aria-label={title}>
+    <h2>{title}</h2>
+    <ul>
+      {links.map(({ href, label }) => (
+        <li>
+          <a href={href}>{label}</a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .related {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+  h2 {
+    font-size: var(--font-size-2xl);
+  }
+  ul {
+    list-style: none;
+    margin-top: var(--space-3);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--target-size);
+    padding-block: var(--space-2);
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

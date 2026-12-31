@@ -9,8 +9,16 @@ export const siteConfig = Object.freeze({
   themeColor: "#0F766E",
   paths: Object.freeze({
     home: "/",
-    download: "/download",
-    privacy: "/privacy-policy",
+    download: "/download/",
+    features: "/features/",
+    howItWorks: "/how-it-works/",
+    blog: "/blog/",
+    help: "/help/",
+    faq: "/faq/",
+    about: "/about/",
+    contact: "/contact/",
+    privacy: "/privacy-policy/",
+    terms: "/terms/",
   }),
   stores: Object.freeze({
     // Previously supplied by the owner; recheck listing before launch.

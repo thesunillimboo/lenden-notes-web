@@ -1,0 +1,79 @@
+/* Article, help and legal bodies only. Never apply to marketing UI or navigation. */
+.prose {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.prose > * + * {
+  margin-block-start: var(--space-4);
+}
+.prose h2 {
+  font-size: clamp(var(--font-size-2xl), 3vw, var(--font-size-3xl));
+  margin-block-start: var(--space-7);
+}
+.prose h3 {
+  margin-block-start: var(--space-6);
+}
+.prose h4 {
+  margin-block-start: var(--space-5);
+}
+.prose ul,
+.prose ol {
+  padding-inline-start: var(--space-6);
+  color: var(--color-text-muted);
+}
+.prose li + li {
+  margin-block-start: var(--space-2);
+}
+.prose li > ul,
+.prose li > ol {
+  margin-block-start: var(--space-2);
+}
+.prose a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose a:hover {
+  color: var(--color-primary);
+}
+.prose img {
+  height: auto;
+  border-radius: var(--radius-md);
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-muted);
+  border-inline-start: 3px solid var(--color-primary);
+}
+.prose pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+}
+.prose :not(pre) > code {
+  padding: 0.1em 0.25em;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+.prose th {
+  background: var(--color-surface-muted);
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin-block: var(--space-7);
+}

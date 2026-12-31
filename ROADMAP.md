@@ -1,6 +1,6 @@
 # LenDen Notes Web — roadmap
 
-**Current milestone:** v0.2 design and UI foundation · **Target:** v1.0 production release
+**Current milestone:** v0.3 layouts and content infrastructure · **Target:** v1.0 production release
 
 The version numbers are project milestones, not released versions. Complete the acceptance criteria before moving to the next milestone. Do not hold back a useful first release for speculative features.
 
@@ -28,7 +28,7 @@ Acceptance: repeatable clean install, diagnostics and formatting pass, static bu
 - [x] Review core colour combinations, sizing, focus and reduced-motion styles.
 - [x] Build Section, Button/link, Card, SectionHeading, Brand, Header, mobile navigation, Footer, and a configurable store link.
 - [x] Compose a non-indexable design preview; verify desktop/mobile and keyboard behaviour.
-- [ ] Review and merge v0.2 PR after checks pass.
+- [x] v0.2 PR #2 passed CI and was merged.
 - [ ] Replace the preview with the real homepage before launch.
 
 Acceptance: the same design language composes a small useful page; accessible responsive styles and verified assets.
@@ -36,9 +36,11 @@ Acceptance: the same design language composes a small useful page; accessible re
 ## v0.3 — Phase 5: layouts and content infrastructure
 
 - [x] Root BaseLayout exists.
-- [ ] Complete reusable SEO head, MarketingLayout, ArticleLayout, HelpLayout and LegalLayout as needed.
-- [ ] Configure content collections and validated blog/help schemas; draft filtering.
-- [ ] Establish route navigation and content link helpers.
+- [x] Complete reusable SEO head, MarketingLayout, ReadingLayout, ArticleLayout, HelpLayout and LegalLayout.
+- [x] Configure content collections and validated blog/help schemas; drafts and future dates excluded from static detail routes.
+- [x] Establish route navigation and content link helpers; only implemented destinations and published related entries.
+- [x] Document editorial workflow and validate isolated content builds in CI via npm run verify.
+- [ ] Review and merge v0.3 PR after checks pass.
 
 ## v0.4–0.5 — Phase 6: core product website
 
@@ -49,13 +51,14 @@ Acceptance: the same design language composes a small useful page; accessible re
 
 ## v0.6 — Phase 7: initial content
 
-- [ ] Blog and help listing/detail routes, useful reviewed initial articles and getting-started guides.
+- [ ] Blog and help listing pages using published-content helpers; populate the implemented detail routes with reviewed articles and getting-started guides.
 - [ ] Include introductory guides for adding a record, repayment and finding due records after checking the actual UI; link to relevant help and product pages.
 - [ ] Support distinct topics rather than dozens of thin pages; feature-specific pages can expand later.
 
 ## v0.7 — Phase 8: discoverability
 
-- [ ] Page titles, descriptions, canonical URLs, social cards, XML sitemap, robots and appropriate truthful structured data.
+- [x] Reusable SEO head: titles, descriptions, canonical, robots and social metadata with preview guard.
+- [ ] Page-specific metadata and approved share images, XML sitemap, robots.txt and appropriate truthful structured data.
 - [ ] Human-first clear content, internal links, semantic HTML and accessibility.
 - [ ] Review analytics provider/privacy and consent decisions; verify search indexing settings on release.
 

@@ -32,5 +32,5 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      - name: Type check, formatting and production build
+      - name: Type check, formatting, build and content tests
         run: npm run verify
