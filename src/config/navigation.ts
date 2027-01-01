@@ -17,6 +17,8 @@ export const availableRoutes: readonly string[] = [
   paths.about,
   paths.contact,
   paths.faq,
+  paths.blog,
+  paths.help,
   paths.privacy,
   paths.terms,
 ];

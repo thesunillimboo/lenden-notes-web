@@ -13,8 +13,9 @@
     "check": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify": "npm run check && npm run format:check && npm run build && npm run test:content",
-    "test:content": "node scripts/test-content.mjs"
+    "verify": "npm run check && npm run format:check && npm run build && npm run test:content && npm run review:content -- --check",
+    "test:content": "node scripts/test-content.mjs",
+    "review:content": "node scripts/review-content.mjs"
   },
   "dependencies": {
     "astro": "^7.5.7"

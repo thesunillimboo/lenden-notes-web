@@ -7,9 +7,20 @@ import StoreBadge from "../components/marketing/StoreBadge.astro";
 import AppScreen from "../components/marketing/AppScreen.astro";
 import FeatureList from "../components/marketing/FeatureList.astro";
 import DownloadCTA from "../components/marketing/DownloadCTA.astro";
+import ContentGrid from "../components/content/ContentGrid.astro";
+import { getPublishedBlog, contentHref } from "../utils/content";
 import { siteConfig } from "../config/site.mjs";
 
 const { paths, stores } = siteConfig;
+const recentArticles = (await getPublishedBlog())
+  .slice(0, 3)
+  .map(({ id, data }) => ({
+    href: contentHref("blog", id),
+    title: data.title,
+    description: data.description,
+    category: data.category,
+    date: data.publishDate,
+  }));
 ---
 
 <MarketingLayout
@@ -107,6 +118,24 @@ const { paths, stores } = siteConfig;
     />
   </Section>
 
+  {recentArticles.length > 0 && (
+    <Section surface="white" labelledBy="learn-title">
+      <SectionHeading
+        id="learn-title"
+        title="Practical ideas for everyday money."
+        description="Learn how to keep lending, borrowing and repayment records clear."
+      />
+      <ContentGrid items={recentArticles} headingLevel="h3" />
+      <div class="section-action">
+        <Button href={paths.blog} variant="secondary">
+          Read the blog
+        </Button>
+        <Button href={paths.help} variant="text">
+          Explore app guides
+        </Button>
+      </div>
+    </Section>
+  )}
   <DownloadCTA />
   <!-- Compatibility for the legacy privacy-policy fragment linked by older clients. -->
   <script is:inline define:vars={{ privacyPath: paths.privacy }}>
@@ -178,6 +207,9 @@ const { paths, stores } = siteConfig;
     margin-top: var(--space-1);
   }
   .section-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
     margin-top: var(--space-5);
   }
   @media (max-width: 479px) {

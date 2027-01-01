@@ -1,0 +1,73 @@
+---
+import MarketingLayout from "../../layouts/MarketingLayout.astro";
+import Section from "../../components/common/Section.astro";
+import Button from "../../components/common/Button.astro";
+import ContentGrid from "../../components/content/ContentGrid.astro";
+import ContentJourney from "../../components/content/ContentJourney.astro";
+import { getPublishedBlog, contentHref } from "../../utils/content";
+import { siteConfig } from "../../config/site.mjs";
+const articles = await getPublishedBlog();
+const items = articles.map(({ id, data }) => ({
+  href: contentHref("blog", id),
+  title: data.title,
+  description: data.description,
+  category: data.category,
+  date: data.publishDate,
+}));
+const { paths } = siteConfig;
+---
+
+<MarketingLayout
+  title="Blog — Everyday money records"
+  description="Practical articles on keeping track of money lent, borrowed and repaid, without losing track of everyday promises."
+  noindex={items.length === 0}
+>
+  <Section labelledBy="blog-title">
+    <div class="intro">
+      <h1 id="blog-title">LenDen Notes blog</h1>
+      <p>
+        Simple ways to keep track of everyday lending, borrowing and repayments
+        — and make sense of the records you keep.
+      </p>
+    </div>
+    {items.length > 0 ? (
+      <div class="articles">
+        <h2>Latest articles</h2>
+        <ContentGrid items={items} headingLevel="h3" />
+      </div>
+    ) : (
+      <div class="empty">
+        <h2>Our first articles are on the way.</h2>
+        <p>For now, explore what LenDen Notes can do and how to get started.</p>
+        <Button href={paths.howItWorks} variant="secondary">
+          See how it works
+        </Button>
+      </div>
+    )}
+    <ContentJourney kind="blog" />
+  </Section>
+</MarketingLayout>
+<style>
+  .intro {
+    max-width: var(--content-width);
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-7);
+  }
+  .intro p {
+    font-size: var(--font-size-lg);
+  }
+  .articles {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    background: var(--color-surface);
+  }
+</style>

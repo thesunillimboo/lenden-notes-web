@@ -1,6 +1,6 @@
 # LenDen Notes Web — roadmap
 
-**Current milestone:** v0.5 trust and support pages · **Target:** v1.0 production release
+**Current milestone:** v0.6 blog and help centre · **Target:** v1.0 production release
 
 The version numbers are project milestones, not released versions. Complete the acceptance criteria before moving to the next milestone. Do not hold back a useful first release for speculative features.
 
@@ -52,9 +52,11 @@ Acceptance: the same design language composes a small useful page; accessible re
 
 ## v0.6 — Phase 7: initial content
 
-- [ ] Blog and help listing pages using published-content helpers; populate the implemented detail routes with reviewed articles and getting-started guides.
-- [ ] Include introductory guides for adding a record, repayment and finding due records after checking the actual UI; link to relevant help and product pages.
-- [ ] Support distinct topics rather than dozens of thin pages; feature-specific pages can expand later.
+- [x] Blog and help listing pages using published-content helpers, linked to shared navigation and detail layouts.
+- [x] Three educational articles and four app guides drafted for editorial review, with an isolated local review command.
+- [ ] Owner approves the actual content, confirms screenshot recency and tests the exact app flows; set final publication/review dates and publish approved entries.
+- [x] Draft introductory guides for adding a record, repayment and finding due records using official listing screenshots; link to relevant help and product pages. Live-release interaction testing remains pending.
+- [x] Support distinct topics rather than dozens of thin pages; feature-specific pages can expand later.
 
 ## v0.7 — Phase 8: discoverability
 

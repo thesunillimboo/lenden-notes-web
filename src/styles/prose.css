@@ -77,3 +77,12 @@
   border-top: 1px solid var(--color-border);
   margin-block: var(--space-7);
 }
+
+/* Store screenshots embedded in reviewed app guides. Keep their native ratio. */
+.prose img[src^="/app/"] {
+  width: min(100%, 318px);
+  aspect-ratio: 498 / 1080;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--color-border);
+}

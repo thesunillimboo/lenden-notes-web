@@ -101,10 +101,49 @@ function html(route) {
 function verifyRoutes(mode) {
   const article = html("blog/fixture-article");
   const guide = html("help/fixture-guide");
+  const blogIndex = html("blog");
+  const helpIndex = html("help");
+  assert.match(blogIndex, /href="\/blog\/fixture-article\/"/);
+  assert.match(helpIndex, /href="\/help\/fixture-guide\/"/);
+  assert.match(blogIndex, /href="\/blog\/fixture-related\/"/);
+  assert.match(helpIndex, /href="\/help\/fixture-related\/"/);
+  // Existing initial drafts and synthetic future/default drafts must not leak.
+  for (const [kind, page] of [
+    ["blog", blogIndex],
+    ["help", helpIndex],
+  ]) {
+    for (const name of readdirSync(join(work, "src/content", kind))) {
+      if (!name.endsWith(".md")) continue;
+      const md = readFileSync(join(work, "src/content", kind, name), "utf8");
+      if (
+        /^draft: true$/m.test(md) ||
+        name.includes("fixture-default-draft") ||
+        name.includes("fixture-future")
+      ) {
+        const route = `${kind}/${name.slice(0, -3)}`;
+        assert.ok(
+          !page.includes(`href="/${route}/"`),
+          `Unpublished listing link: ${route}`,
+        );
+        assert.ok(
+          !existsSync(join(work, "dist", route)),
+          `Unpublished detail: ${route}`,
+        );
+      }
+    }
+  }
+  for (const page of [blogIndex, helpIndex]) {
+    if (mode === "preview")
+      assert.match(page, /name="robots" content="noindex, nofollow"/);
+    else assert.match(page, /name="robots" content="index, follow"/);
+  }
+  assert.match(article, /href="\/blog\/"/);
+  assert.match(guide, /href="\/help\/"/);
   const relatedArticle = html("blog/fixture-related");
   assert.match(relatedArticle, /<img[^>]+alt="Fixture illustration"/);
   const legal = html("fixture-legal");
   const home = html("");
+  assert.match(home, /href="\/blog\/fixture-article\/"/);
   const productPages = [
     home,
     html("features"),
@@ -138,6 +177,8 @@ function verifyRoutes(mode) {
   for (const page of [
     article,
     guide,
+    blogIndex,
+    helpIndex,
     legal,
     ...productPages,
     ...supportPages,
@@ -165,6 +206,8 @@ function verifyRoutes(mode) {
   }
   for (const page of [...productPages, ...supportPages]) {
     for (const path of [
+      "/blog/",
+      "/help/",
       "/about/",
       "/contact/",
       "/faq/",
