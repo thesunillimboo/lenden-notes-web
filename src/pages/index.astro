@@ -47,7 +47,14 @@ const recentArticles = (await getPublishedBlog())
           </Button>
         </div>
         {!stores.ios && (
-          <p class="platform-note">Coming soon to iPhone (iOS).</p>
+          <p class="platform-note">
+            Coming soon to iPhone (iOS).
+            {siteConfig.waitlist.enabled && (
+              <a href={`${paths.download}#ios-waitlist`}>
+                Join the iOS waitlist
+              </a>
+            )}
+          </p>
         )}
       </div>
       <div class="hero-visual product-panel">
@@ -140,14 +147,22 @@ const recentArticles = (await getPublishedBlog())
   )}
   <DownloadCTA />
   <!-- Compatibility for the legacy privacy-policy fragment linked by older clients. -->
-  <script is:inline define:vars={{ privacyPath: paths.privacy }}>
-    const redirectLegacyPrivacy = () => {
+  <script
+    is:inline
+    define:vars={{
+      privacyPath: paths.privacy,
+      waitlistPath: paths.download + "#ios-waitlist",
+    }}
+  >
+    const redirectLegacyFragments = () => {
       if (window.location.hash === "#privacy-policy") {
         window.location.replace(privacyPath);
+      } else if (window.location.hash === "#waitlist") {
+        window.location.replace(waitlistPath);
       }
     };
-    redirectLegacyPrivacy();
-    window.addEventListener("hashchange", redirectLegacyPrivacy);
+    redirectLegacyFragments();
+    window.addEventListener("hashchange", redirectLegacyFragments);
   </script>
 </MarketingLayout>
 
@@ -194,6 +209,15 @@ const recentArticles = (await getPublishedBlog())
   .platform-note {
     color: var(--color-text-muted);
     font-size: var(--font-size-sm);
+  }
+  .platform-note a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    font-weight: var(--font-weight-semibold);
+    margin-inline-start: var(--space-1);
   }
   .hero-visual {
     padding: clamp(var(--space-5), 3vw, var(--space-6));

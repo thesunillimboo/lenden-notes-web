@@ -1,7 +1,7 @@
 ---
 import ReadingLayout from "../layouts/ReadingLayout.astro";
 import { siteConfig } from "../config/site.mjs";
-const { paths } = siteConfig;
+const { paths, operator, legal } = siteConfig;
 const preview = import.meta.env.PUBLIC_SITE_MODE !== "public";
 ---
 
@@ -10,11 +10,19 @@ const preview = import.meta.env.PUBLIC_SITE_MODE !== "public";
   description="Information about the intended use of LenDen Notes and how to contact support."
   noindex
 >
-  {preview ? (
+  {preview || legal.noticeApproved ? (
     <>
+      {!legal.noticeApproved ? (
+        <p>
+          <strong>Draft for owner review — not in effect.</strong>
+        </p>
+      ) : (
+        <p>Effective date: {legal.effectiveDate}</p>
+      )}
       <p>
-        <strong>Draft for owner review — not in effect.</strong> This is a
-        proposed outline, not approved terms of use or a binding agreement.
+        These terms cover the LenDen Notes website operated by {operator.name},
+        including the guides and iOS waitlist. They do not replace the mobile
+        app's applicable terms or the app store's terms.
       </p>
       <h2>Purpose</h2>
       <p>
@@ -34,6 +42,18 @@ const preview = import.meta.env.PUBLIC_SITE_MODE !== "public";
         Use the official store links on the{" "}
         <a href={paths.download}>download page</a>. The relevant store's own
         terms may also apply.
+      </p>
+      <h2>Website use</h2>
+      <p>
+        Use the website lawfully and do not interfere with its operation or
+        submit another person's email address without permission. Website guides
+        provide general information, not individual financial or legal advice.
+        We aim to keep the information accurate and the website available, but
+        content and availability may change.
+      </p>
+      <p>
+        Nothing in these terms limits rights you have under applicable law that
+        cannot lawfully be excluded.
       </p>
       <h2>Privacy and support</h2>
       <p>

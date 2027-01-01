@@ -1,13 +1,13 @@
 ---
 import ReadingLayout from "../layouts/ReadingLayout.astro";
 import { siteConfig } from "../config/site.mjs";
-const { paths, support } = siteConfig;
+const { paths, support, operator, legal } = siteConfig;
 const preview = import.meta.env.PUBLIC_SITE_MODE !== "public";
 ---
 
 <ReadingLayout
   title="Privacy policy"
-  description="Find the published LenDen Notes mobile app privacy policy and contact details for privacy questions."
+  description="Find information about website privacy, the iOS waitlist and the published LenDen Notes mobile app privacy policy."
   noindex
 >
   <h2>Mobile app privacy policy</h2>
@@ -21,26 +21,106 @@ const preview = import.meta.env.PUBLIC_SITE_MODE !== "public";
     </a>
     .
   </p>
-  {preview && (
+  {(preview || legal.noticeApproved) && (
     <>
-      <h2>Website privacy notice — draft for review</h2>
+      <h2>
+        Website privacy notice{!legal.noticeApproved && " — draft for review"}
+      </h2>
+      {!legal.noticeApproved ? (
+        <p>
+          <strong>Draft, not yet in effect.</strong> Hosting, retention and
+          international transfer arrangements must be confirmed before approval.
+        </p>
+      ) : (
+        <p>Effective date: {legal.effectiveDate}</p>
+      )}
+      <h3>Who we are</h3>
       <p>
-        <strong>This draft is not an approved privacy notice.</strong> The new
-        website is designed to provide product information and guides, with no
-        account, newsletter sign-up or ledger-data form in this version. Email
-        correspondence and hosting logs may involve personal information.
+        The website and its iOS waitlist are operated by {operator.name} in the
+        United Kingdom. For privacy questions, email{" "}
+        <a href={`mailto:${operator.privacyEmail}`}>{operator.privacyEmail}</a>.
       </p>
+      <h3>Information we use and why</h3>
+      <ul>
+        <li>
+          <strong>iOS waitlist:</strong> if you choose to sign up, we use your
+          email address, consent record and submission details to send one
+          notification when the iPhone app becomes available. We rely on your
+          consent. Joining is optional and does not create an app account.
+        </li>
+        <li>
+          <strong>Support:</strong> if you email us, we receive your contact
+          details and message to answer your request and maintain necessary
+          correspondence, based on our legitimate interest in responding to
+          enquiries.
+        </li>
+        <li>
+          <strong>Website delivery and security:</strong> hosting and network
+          services may process IP addresses, request details and error logs to
+          deliver the site and protect it, based on our legitimate interests in
+          maintaining a reliable, secure website.
+        </li>
+      </ul>
       <p>
-        The website operator must confirm actual hosting and logging practices,
-        any cookies and external services, the controller's identity, purposes
-        and lawful bases, recipients, transfers, retention and privacy rights
-        before publishing a final notice.
+        Please do not send personal financial records, passwords or other
+        sensitive information through the waitlist or support email.
+      </p>
+      <h3>Service providers and transfers</h3>
+      <p>
+        We use Formspree to receive waitlist submissions, DigitalOcean and
+        Coolify to host and operate the site, and email services to respond to
+        enquiries and send the notification. These services may process
+        information needed to provide their functions. External links to Google
+        Play, Facebook and other sites are subject to their own privacy
+        policies.
+      </p>
+      {!legal.noticeApproved && (
+        <p>
+          <strong>Review item:</strong> confirm provider processing locations,
+          agreements and international transfer safeguards before publishing.
+        </p>
+      )}
+      <h3>How long we keep information</h3>
+      <p>
+        We will use new iOS waitlist submissions only for the requested launch
+        notification, not for general marketing. You may withdraw your consent
+        before then by emailing us. We will remove information that is no longer
+        needed, subject to any applicable legal obligations.
+      </p>
+      {!legal.noticeApproved && (
+        <p>
+          <strong>Review item:</strong> confirm the deletion schedule for
+          waitlist submissions, support correspondence and hosting/proxy logs.
+          Previous waitlist submissions are not automatically added to the iOS
+          notification list.
+        </p>
+      )}
+      <h3>Cookies and analytics</h3>
+      <p>
+        This version of the website does not set its own analytics or
+        advertising cookies and does not embed social media trackers. Formspree
+        and external sites may use their own technologies when you interact with
+        them.
+      </p>
+      <h3>Your rights</h3>
+      <p>
+        Depending on the circumstances, you have rights to access, correct or
+        erase personal information, restrict its use, object to processing, or
+        receive a portable copy. You can withdraw consent at any time without
+        affecting the lawfulness of previous processing. Contact us at the
+        address below to exercise these rights. You can also complain to the
+        <a href="https://ico.org.uk/make-a-complaint/">
+          Information Commissioner's Office (ICO)
+        </a>
+        .
       </p>
     </>
   )}
   <h2>Privacy questions</h2>
   <p>
-    For questions about the app or website, please{" "}
-    <a href={paths.contact}>contact support</a>.
+    Email{" "}
+    <a href={`mailto:${operator.privacyEmail}`}>{operator.privacyEmail}</a> or
+    visit our
+    <a href={paths.contact}>support page</a>.
   </p>
 </ReadingLayout>

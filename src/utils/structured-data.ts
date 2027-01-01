@@ -24,6 +24,7 @@ function publisher() {
     "@id": publisherId,
     name,
     url: canonicalUrl(paths.about),
+    sameAs: [siteConfig.socials.facebook],
   };
 }
 

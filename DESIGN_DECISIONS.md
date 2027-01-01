@@ -109,3 +109,7 @@ Use Google's unmodified English Google Play badge, obtained from https://play.go
 **Status:** Implemented as v0.9 candidate; production not approved (1 January 2027).
 
 Build with Node 24 and npm ci, then copy only Astro's static output into Nginx stable Alpine. Avoid Nixpacks version drift, public Node runtime and SPA fallback. Serve a real 404, privacy directory redirect, health endpoint, cache policy and basic response headers. Reject an unapproved public Docker build; stage privately and keep the legacy Vite resource and rollback path. CI validates the actual preview image without deploying. Container tag digests, proxy logging, final legal notices, residual vulnerability acceptance, real app checks and actual Coolify/HTTPS remain owner release gates.
+
+## v1.0 candidate — iOS waitlist and Facebook
+
+Reuse the owner-confirmed Formspree endpoint for new, explicitly consented iOS launch notifications. Keep the form on the download page with a homepage link and legacy fragment redirect. The form has no client-side JavaScript, does not collect financial data and is disabled in previews and unapproved builds. A verified iOS store URL will replace it. Add the owner-supplied Facebook URL as a direct footer link and publisher identity reference, without a third-party embed. Separate legal approval and effective date from the release flag; both must be approved before production.
