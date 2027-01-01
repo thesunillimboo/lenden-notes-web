@@ -15,12 +15,13 @@ The owner approved the v0.8 design. That is not approval to publish the new webs
 
 ## Owner confirmation required before launch
 
-- [ ] Confirm actual legal operator/controller and verified contact address/channel for website privacy and app support. Play currently lists the developer as a person in the UK with `fxnepali@gmail.com`; published app policy gives `mail@nepalifx.com`. Which are monitored, and which public identity/contact should the new policies use?
+- [x] Owner confirmed Sunil Kumar Limbu (NepaliFx), with `fxnepali@gmail.com` for website privacy and app support. Confirm any further required controller contact details before final approval.
 - [ ] Confirm the Android release actually matches all seven reviewed guides and screenshots, especially reminders, repayments, currencies and interest; confirm example names/amounts are fictional or safe to publish. iOS is coming soon; do not activate a store link without public verification.
-- [ ] Confirm website logs at Coolify/proxy/DigitalOcean, retention, access/recipients/transfers, how correspondence is handled, user rights/contact, and existing Formspree waitlist data retention/deletion. No website accounts, forms, analytics, tracking scripts or newsletter collection in this candidate. Decide whether to introduce analytics later, after privacy/consent review.
+- [ ] Confirm website logs at Coolify/proxy/DigitalOcean, retention, access/recipients/transfers, how correspondence is handled, user rights/contact, and existing Formspree waitlist data retention/deletion. The v1.0 candidate adds a separately gated iOS-only Formspree waitlist. No website accounts, analytics, tracking scripts or newsletter. Decide whether to introduce analytics later, after privacy/consent review.
+- [x] Owner approved reuse of the active Formspree endpoint for new iOS sign-ups only, with consent, withdrawal and one launch email. Do not reuse earlier signups automatically.
 - [ ] Approve final website privacy notice and terms with accurate effective dates, and review the existing app policy/disclosures against the shipped release. Existing app privacy text is not rewritten automatically. Seek qualified advice where appropriate. See LEGAL_REVIEW.md.
 - [ ] Review official store badge presentation/branding permissions. Confirm social share image, OAI-SearchBot enabled at launch and GPTBot training disabled unless owner chooses otherwise.
 - [ ] Review residual build-time advisories, container base image security and proposed mitigations, resolve or explicitly accept documented residual risk before v1.0.
 - [ ] Approve protected staging, verify launch/rollback steps, current domain mapping and all production destinations, then explicitly approve cutover and search indexing.
 
-After these approvals, write the final policy text and set the release flag in a separate v1.0 PR. Only after approval set the production build mode and deploy.
+After these approvals, write the final policy text and set both the release and legal notice approval flags and effective date in a separate v1.0 PR. Only after approval set the production build mode and deploy.

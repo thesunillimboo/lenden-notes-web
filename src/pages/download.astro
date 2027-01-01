@@ -2,6 +2,7 @@
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import Section from "../components/common/Section.astro";
 import StoreBadge from "../components/marketing/StoreBadge.astro";
+import IosWaitlist from "../components/marketing/IosWaitlist.astro";
 import Button from "../components/common/Button.astro";
 import Card from "../components/common/Card.astro";
 import { siteConfig } from "../config/site.mjs";
@@ -54,7 +55,7 @@ const { paths, stores } = siteConfig;
             : "platform-card"
         }
       >
-        <div class="platform">
+        <div class="platform" id="ios-waitlist">
           <h2>iPhone</h2>
           {stores.ios ? (
             <>
@@ -71,6 +72,7 @@ const { paths, stores } = siteConfig;
               <p>
                 We'll add the official App Store link here when it is available.
               </p>
+              {siteConfig.waitlist.enabled && <IosWaitlist />}
             </>
           )}
         </div>
@@ -114,6 +116,9 @@ const { paths, stores } = siteConfig;
     display: grid;
     gap: var(--space-4);
     justify-items: start;
+  }
+  #ios-waitlist {
+    scroll-margin-top: 100px;
   }
   .platform h2 {
     font-size: var(--font-size-3xl);

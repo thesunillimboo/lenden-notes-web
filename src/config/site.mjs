@@ -37,6 +37,25 @@ export const siteConfig = Object.freeze({
     email: "fxnepali@gmail.com",
     appPrivacyPolicy: "https://nepalifx.com/lenden-notes/privacy-policy.html",
   }),
+  operator: Object.freeze({
+    name: "Sunil Kumar Limbu (NepaliFx)",
+    privacyEmail: "fxnepali@gmail.com",
+  }),
+  socials: Object.freeze({
+    facebook: "https://www.facebook.com/lendennotes",
+  }),
+  legal: Object.freeze({
+    // Set only after the owner approves the final notice and terms.
+    noticeApproved: false,
+    effectiveDate: "",
+  }),
+  waitlist: Object.freeze({
+    enabled: true,
+    endpoint: "https://formspree.io/f/xdajoaaq",
+    consentVersion: "ios-launch-v1",
+    consent:
+      "I agree to receive one email from LenDen Notes (NepaliFx) when the iPhone app launches.",
+  }),
   stores: Object.freeze({
     // Previously supplied by the owner; recheck listing before launch.
     android:

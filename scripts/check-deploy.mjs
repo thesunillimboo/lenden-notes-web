@@ -11,4 +11,12 @@ if (mode === "public" && !siteConfig.search.releaseApproved) {
     "Public deployment not approved. Complete release checklist before enabling the production flag.",
   );
 }
+if (
+  mode === "public" &&
+  (!siteConfig.legal.noticeApproved || !siteConfig.legal.effectiveDate)
+) {
+  throw new Error(
+    "Website privacy notice and terms must be reviewed and dated before public deployment.",
+  );
+}
 console.log(`Deployment build mode: ${mode}.`);

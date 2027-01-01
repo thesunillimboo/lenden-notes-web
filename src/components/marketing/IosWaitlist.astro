@@ -1,0 +1,115 @@
+---
+import Button from "../common/Button.astro";
+import { siteConfig } from "../../config/site.mjs";
+import { isPublicRelease } from "../../utils/seo";
+
+const { waitlist, paths, support, legal } = siteConfig;
+const active = isPublicRelease() && legal.noticeApproved && waitlist.enabled;
+---
+
+<form
+  class="ios-waitlist"
+  action={active ? waitlist.endpoint : undefined}
+  method="POST"
+  aria-labelledby="ios-waitlist-title"
+>
+  <h3 id="ios-waitlist-title">Join the iOS waitlist</h3>
+  <p>Get an email when LenDen Notes is available for iPhone.</p>
+  {!active && (
+    <p class="preview-note">Sign-ups are disabled in this preview.</p>
+  )}
+  <fieldset disabled={!active}>
+    <label for="ios-email">Email address</label>
+    <input
+      id="ios-email"
+      type="email"
+      name="email"
+      autocomplete="email"
+      placeholder="you@example.com"
+      required
+    />
+    <label class="consent">
+      <input type="checkbox" name="consent" value={waitlist.consent} required />
+      <span>{waitlist.consent}</span>
+    </label>
+    <input type="hidden" name="platform" value="ios" />
+    <input
+      type="hidden"
+      name="consent_version"
+      value={waitlist.consentVersion}
+    />
+    <input
+      type="hidden"
+      name="_subject"
+      value="LenDen Notes iOS waitlist signup"
+    />
+    <Button type="submit" disabled={!active}>
+      Notify me
+    </Button>
+  </fieldset>
+  <p class="privacy-note">
+    One launch email only. Submitted via Formspree. Withdraw at
+    <a href={`mailto:${support.email}`}>{support.email}</a>. See our{" "}
+    <a href={paths.privacy}>privacy notice</a>.
+  </p>
+</form>
+
+<style>
+  .ios-waitlist {
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+    min-width: 0;
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-4);
+  }
+  h3 {
+    font-size: var(--font-size-xl);
+  }
+  fieldset {
+    display: grid;
+    gap: var(--space-3);
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  label {
+    font-weight: var(--font-weight-medium);
+  }
+  input[type="email"] {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--target-size);
+    padding: var(--space-3);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+  }
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    min-height: var(--target-size);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-regular);
+  }
+  input[type="checkbox"] {
+    appearance: auto;
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--color-primary);
+  }
+  .privacy-note,
+  .preview-note {
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+  }
+  .privacy-note a {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+</style>

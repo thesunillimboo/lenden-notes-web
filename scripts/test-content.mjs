@@ -98,8 +98,9 @@ function html(route) {
   return readFileSync(join(work, "dist", route, "index.html"), "utf8");
 }
 
-function verifyRoutes(mode, approved = false) {
+function verifyRoutes(mode, approved = false, noticeApproved = false) {
   const indexable = mode === "public" && approved;
+  const waitlistActive = indexable && noticeApproved;
   const article = html("blog/fixture-article");
   const guide = html("help/fixture-guide");
   const blogIndex = html("blog");
@@ -191,6 +192,7 @@ function verifyRoutes(mode, approved = false) {
     ...productPages,
     ...supportPages,
   ]) {
+    assert.match(page, /href="https:\/\/www\.facebook\.com\/lendennotes"/);
     assert.equal((page.match(/<h1(?:\s|>)/g) ?? []).length, 1);
     assert.equal((page.match(/<main(?:\s|>)/g) ?? []).length, 1);
     assert.match(page, /href="#main-content"/);
@@ -244,7 +246,7 @@ function verifyRoutes(mode, approved = false) {
     privacy,
     /href="https:\/\/nepalifx.com\/lenden-notes\/privacy-policy.html"/,
   );
-  if (mode === "preview") {
+  if (mode === "preview" && !noticeApproved) {
     assert.match(privacy, /draft for review/);
     assert.match(terms, /Draft for owner review/);
   } else {
@@ -307,6 +309,21 @@ function verifyRoutes(mode, approved = false) {
     );
   }
   const download = html("download");
+  assert.match(home, /href="\/download\/#ios-waitlist"/);
+  assert.match(home, /window\.location\.hash === "#waitlist"/);
+  assert.match(download, /id="ios-waitlist"/);
+  assert.match(download, /name="platform" value="ios"/);
+  assert.match(download, /name="consent_version" value="ios-launch-v1"/);
+  assert.match(download, /type="checkbox" name="consent"[^>]*required/);
+  assert.doesNotMatch(download, /type="checkbox"[^>]*checked/);
+  if (waitlistActive) {
+    assert.match(download, /action="https:\/\/formspree\.io\/f\/xdajoaaq"/);
+    assert.doesNotMatch(download, /<fieldset disabled/);
+  } else {
+    assert.doesNotMatch(download, /action="https:\/\/formspree\.io/);
+    assert.match(download, /<fieldset disabled/);
+  }
+
   for (const page of [home, download]) {
     assert.ok(
       page.includes(
@@ -567,6 +584,15 @@ import LegalLayout from "../layouts/LegalLayout.astro";
   );
   build("public");
   verifyRoutes("public", true);
+  // A separate legal approval is required before the form can accept submissions.
+  writeFileSync(
+    siteFile,
+    readFileSync(siteFile, "utf8")
+      .replace("noticeApproved: false", "noticeApproved: true")
+      .replace('effectiveDate: ""', 'effectiveDate: "2020-01-01"'),
+  );
+  build("public");
+  verifyRoutes("public", true, true);
   console.log(
     "PASS: approved public mode has matching sitemap, robots, canonicals, social metadata and truthful schema.",
   );

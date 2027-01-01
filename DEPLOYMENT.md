@@ -55,12 +55,12 @@ For a private server-side Docker preview outside Coolify if necessary, bind only
 - Complete the legal/operator, app claim/screenshot and dependency advisory checks. Confirm legacy Formspree waitlist handling and retention; do not migrate subscribers or send messages without a separate decision.
 - Record the old Coolify resource ID, last good image/commit, configuration, domains and certificate state privately. Backup settings and ensure rollback access; do not delete the old resource. Record new tested image/commit and image digest.
 - Confirm both apex and any existing www hostname, HTTPS certificate, DNS and proxy routing. If both resources are on the same server, changing DNS may be unnecessary; do not assume. Prepare domain reattachment in Coolify.
-- Only after explicit owner approval, make a separate v1.0 PR with approved legal text and central release flag. Build with `PUBLIC_SITE_MODE=public`. Validate the isolated build's actual sitemap/canonicals. Switch production domain routing only when approved and with rollback ready. Check HTTPS and all critical pages immediately.
+- Only after explicit owner approval, make a separate v1.0 PR with approved legal text, legal approval/effective date and central release flag. Build with `PUBLIC_SITE_MODE=public`. Validate the isolated build's actual sitemap/canonicals. Switch production domain routing only when approved and with rollback ready. Check HTTPS and all critical pages immediately.
 
 ## Privacy compatibility and waitlist
 
 - Existing Android listing links to the developer's external privacy page; keep both the exact listing URL (including its double slash) and the normalized URL accessible. The Astro `/privacy-policy/` page links to it; legacy `/#privacy-policy` redirects in-browser, with a matching footer link fallback if JavaScript is disabled.
-- Old Vite `/#waitlist` is for the pre-Android launch campaign. No newsletter/waitlist submission service in v1.0. Decide whether to retain or retire the old Formspree data and link before cutover; never copy personal records into this repo.
+- Old Vite `/#waitlist` redirects to `/download/#ios-waitlist`. Owner approved reusing the existing Formspree endpoint for new iOS opt-ins only, tagged with platform and consent version. The form is disabled in preview and requires both a public release and legal approval. Do not automatically reuse old records; never copy personal records into this repo. Confirm provider settings, retention and a real owner-controlled test before cutover. Once iOS becomes available, its verified store link replaces the form.
 - Keep the mobile app and external policy URL unchanged until separately reviewed.
 
 ## Rollback
