@@ -9,8 +9,26 @@ const store = platform === "android" ? "Google Play" : "App Store";
 ---
 
 {href && (
-  <a href={href} class="store-link" aria-label={`Get LenDen Notes on ${store}`}>
-    <small>{platform === "android" ? "Get it on" : "Download on the"}</small>
-    <strong>{store}</strong>
+  <a
+    href={href}
+    class:list={[
+      "store-link",
+      { "store-link--google-play": platform === "android" },
+    ]}
+    aria-label={`Get LenDen Notes on ${store}`}
+  >
+    {platform === "android" ? (
+      <img
+        src="/stores/google-play-en.png"
+        alt="Get it on Google Play"
+        width="646"
+        height="250"
+      />
+    ) : (
+      <>
+        <small>Download on the</small>
+        <strong>{store}</strong>
+      </>
+    )}
   </a>
 )}

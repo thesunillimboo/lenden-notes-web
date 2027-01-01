@@ -46,6 +46,9 @@ const recentArticles = (await getPublishedBlog())
             See how it works
           </Button>
         </div>
+        {!stores.ios && (
+          <p class="platform-note">Coming soon to iPhone (iOS).</p>
+        )}
       </div>
       <div class="hero-visual product-panel">
         <div class="screen-area">
@@ -187,6 +190,10 @@ const recentArticles = (await getPublishedBlog())
   }
   .actions :global(.button) {
     min-height: 56px;
+  }
+  .platform-note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
   }
   .hero-visual {
     padding: clamp(var(--space-5), 3vw, var(--space-6));
