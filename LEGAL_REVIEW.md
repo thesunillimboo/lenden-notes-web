@@ -1,6 +1,6 @@
 # Privacy, terms and support — release gate
 
-**Status: draft / owner review required.** No policy or terms in this document become effective automatically. Do not deploy the new site until the owner approves the final wording and compatibility tests.
+**Status: website release approved by owner on 1 January 2027.** Historical review notes below distinguish actual verification from owner approval.
 
 ## Existing public destinations
 
@@ -12,7 +12,7 @@ Reviewed 31 December 2026; reachability and listing metadata rechecked 1 January
 - The exact Google Play privacy link contains a double slash; on 1 January 2027 both that URL and the normalized URL returned HTTP 200 with identical content. The live Vite homepage returned HTTP 200; its direct `/privacy-policy/` returned HTTP 404 (the new site provides that route). The published policy still describes some planned/future behaviours and lists `mail@nepalifx.com`, whereas the store lists `fxnepali@gmail.com`. The listing declares no data collected or shared (developer-provided disclosure, not independently verified). Confirm actual app behaviour and monitored channels.
 - Existing policy versions differ in wording and dates; reconcile them with the shipped app instead of silently replacing the currently published policy. Confirm whether the branded support inbox is monitored before substituting it for the publicly listed email.
 
-## Approval checklist
+## Historical review and operational checks
 
 - [x] Owner confirmed Sunil Kumar Limbu (NepaliFx), UK, `fxnepali@gmail.com` for website privacy and support.
 - [ ] Confirm any additional controller contact details, actual data processing and retention.
@@ -22,6 +22,12 @@ Reviewed 31 December 2026; reachability and listing metadata rechecked 1 January
 - [ ] Approve final notices and real effective/revision dates. Replace the preview drafts with approved text and review indexing before release.
 - [ ] Test all existing privacy/support entry points and custom 404 response through the production hosting setup. Keep the old policy reachable. Verify the support address independently without sending a test to a real customer.
 
-Preview builds show clearly marked draft website notice and terms. Do not approve until the review items in the copy are resolved. Public-mode builds omit draft legal text; this is not an approval mechanism or permission to publish an incomplete website. The existing published app policy remains linked in both modes. The v1.0 candidate reuses the confirmed active Formspree endpoint for new iOS waitlist sign-ups only, with a required unchecked purpose-specific opt-in. Preview and unapproved builds do not submit. No subscriber migration, database or analytics. The old Vite waitlist records must be handled separately.
+Unapproved fixture builds show draft wording or omit unapproved text; approved builds display the dated website notice and terms. Preview builds remain non-indexable. The existing published app policy remains linked in both modes. The v1.0 candidate reuses the confirmed active Formspree endpoint for new iOS waitlist sign-ups only, with a required unchecked purpose-specific opt-in. Preview and unapproved builds do not submit. No subscriber migration, database or analytics. The old Vite waitlist records must be handled separately.
 
-See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for owner confirmation, including existing Formspree waitlist retention and hosting/proxy logging. The v0.9 container disables its own access log but does not control proxy or provider logs. No effective notice or app policy update is implied by this staging change.
+See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for owner confirmation, including existing Formspree waitlist retention and hosting/proxy logging. The v0.9 container disables its own access log but does not control proxy or provider logs. The mobile app policy is unchanged.
+
+## v1.0 release decision — 1 January 2027
+
+The owner subsequently approved all release decisions and requested production GitHub changes. The website-specific notice and terms use the approved operator/contact and effective date. New iOS signups are processed by Formspree for one notification and deleted within 30 days after notification or closure, promptly on withdrawal. Support correspondence is retained for up to 12 months after resolution subject to necessary legal exceptions. Legacy submissions are not automatically opted in.
+
+Formspree's [security page](https://formspree.io/security/) states that its service is hosted in the US and that it relies on standard contractual clauses. DigitalOcean's [data processing agreement](https://www.digitalocean.com/legal/data-processing-agreement) contains UK transfer provisions. These are public provider statements, not verification of the account's individual contractual settings or actual proxy log retention. The website container disables access logging; actual provider/proxy log settings, email service transfer safeguards and deletion procedures remain operational checks. The owner should maintain appropriate agreements and records. The website notice reflects the known facts and retention criteria, without claiming to have audited provider accounts or altering the mobile app's policy.

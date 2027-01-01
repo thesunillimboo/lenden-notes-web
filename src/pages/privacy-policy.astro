@@ -28,8 +28,7 @@ const preview = import.meta.env.PUBLIC_SITE_MODE !== "public";
       </h2>
       {!legal.noticeApproved ? (
         <p>
-          <strong>Draft, not yet in effect.</strong> Hosting, retention and
-          international transfer arrangements must be confirmed before approval.
+          <strong>Draft, not yet in effect.</strong>
         </p>
       ) : (
         <p>Effective date: {legal.effectiveDate}</p>
@@ -67,34 +66,50 @@ const preview = import.meta.env.PUBLIC_SITE_MODE !== "public";
       </p>
       <h3>Service providers and transfers</h3>
       <p>
-        We use Formspree to receive waitlist submissions, DigitalOcean and
-        Coolify to host and operate the site, and email services to respond to
-        enquiries and send the notification. These services may process
-        information needed to provide their functions. External links to Google
-        Play, Facebook and other sites are subject to their own privacy
-        policies.
+        We use Formspree to process waitlist submissions. It hosts its service
+        in the United States and states that it uses Standard Contractual
+        Clauses for processing personal data. See
+        <a href="https://formspree.io/security/">
+          {" "}
+          Formspree's security information
+        </a>
+        . We use DigitalOcean for hosting, with Coolify running on our server,
+        and Google email services to handle correspondence and launch
+        notifications. These providers may process information outside the UK,
+        including in the United States. DigitalOcean publishes its
+        <a href="https://www.digitalocean.com/legal/data-processing-agreement">
+          {" "}
+          data processing agreement
+        </a>
+        , including UK international transfer provisions. You can contact us for
+        more information about applicable transfer arrangements and safeguards.
+        External links to Google Play, Facebook and other sites are subject to
+        their own privacy policies.
       </p>
-      {!legal.noticeApproved && (
-        <p>
-          <strong>Review item:</strong> confirm provider processing locations,
-          agreements and international transfer safeguards before publishing.
-        </p>
-      )}
       <h3>How long we keep information</h3>
-      <p>
-        We will use new iOS waitlist submissions only for the requested launch
-        notification, not for general marketing. You may withdraw your consent
-        before then by emailing us. We will remove information that is no longer
-        needed, subject to any applicable legal obligations.
-      </p>
-      {!legal.noticeApproved && (
-        <p>
-          <strong>Review item:</strong> confirm the deletion schedule for
-          waitlist submissions, support correspondence and hosting/proxy logs.
-          Previous waitlist submissions are not automatically added to the iOS
-          notification list.
-        </p>
-      )}
+      <ul>
+        <li>
+          <strong>iOS waitlist:</strong> we retain your email and associated
+          consent details until the launch notification is sent or the waitlist
+          is closed, then delete them within 30 days. If you withdraw consent,
+          we will remove your details promptly and will not send you a launch
+          notification. Older waitlist submissions are handled separately and
+          not automatically added to this notification list.
+        </li>
+        <li>
+          <strong>Support:</strong> we retain correspondence for up to 12 months
+          after resolution unless a longer period is necessary for a legal
+          obligation or to resolve a dispute.
+        </li>
+        <li>
+          <strong>Technical logs:</strong> the website container does not retain
+          normal web access logs. Error, hosting and proxy logs may be retained
+          according to operational and provider log settings. We retain logs we
+          control only as long as needed to troubleshoot issues, protect the
+          service or meet legal obligations.
+        </li>
+      </ul>
+      <p>We do not use waitlist information for unrelated marketing.</p>
       <h3>Cookies and analytics</h3>
       <p>
         This version of the website does not set its own analytics or
@@ -108,7 +123,9 @@ const preview = import.meta.env.PUBLIC_SITE_MODE !== "public";
         erase personal information, restrict its use, object to processing, or
         receive a portable copy. You can withdraw consent at any time without
         affecting the lawfulness of previous processing. Contact us at the
-        address below to exercise these rights. You can also complain to the
+        address below to exercise these rights. We do not use your waitlist
+        information to make automated decisions or profile you. You can also
+        complain to the
         <a href="https://ico.org.uk/make-a-complaint/">
           Information Commissioner's Office (ICO)
         </a>

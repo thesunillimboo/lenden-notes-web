@@ -252,6 +252,14 @@ function verifyRoutes(mode, approved = false, noticeApproved = false) {
   } else {
     assert.doesNotMatch(privacy, /draft for review/);
     assert.doesNotMatch(terms, /Draft for owner review/);
+    if (noticeApproved) {
+      assert.match(privacy, /Effective date: 2020-01-01/);
+      assert.match(privacy, /30 days/);
+      assert.match(privacy, /12 months/);
+      assert.match(privacy, /United States/);
+      assert.match(privacy, /Formspree/);
+      assert.doesNotMatch(privacy, /Review item:/);
+    }
   }
   assert.match(article, /Fixture author/);
   assert.match(article, /datetime="2020-01-01"/);
@@ -550,10 +558,10 @@ import LegalLayout from "../layouts/LegalLayout.astro";
   assert.match(sourceConfig, /releaseApproved: (?:true|false)/);
   writeFileSync(
     siteFile,
-    sourceConfig.replace(
-      /releaseApproved: (?:true|false)/,
-      "releaseApproved: false",
-    ),
+    sourceConfig
+      .replace(/releaseApproved: (?:true|false)/, "releaseApproved: false")
+      .replace(/noticeApproved: (?:true|false)/, "noticeApproved: false")
+      .replace(/effectiveDate: "[^"]*"/, 'effectiveDate: ""'),
   );
   build("preview");
   verifyRoutes("preview");

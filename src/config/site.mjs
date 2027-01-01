@@ -8,8 +8,8 @@ export const siteConfig = Object.freeze({
   language: "en",
   themeColor: "#0F766E",
   search: Object.freeze({
-    // Deliberately false until the owner approves the v1.0 release/cutover.
-    releaseApproved: false,
+    // Owner approved public release on 2027-01-01; preview still requires preview mode.
+    releaseApproved: true,
     defaultShareImage: Object.freeze({
       path: "/social/og-default.png",
       alt: "LenDen Notes — Remember who owes what. Personal lending and borrowing tracker.",
@@ -45,9 +45,9 @@ export const siteConfig = Object.freeze({
     facebook: "https://www.facebook.com/lendennotes",
   }),
   legal: Object.freeze({
-    // Set only after the owner approves the final notice and terms.
-    noticeApproved: false,
-    effectiveDate: "",
+    // Owner approved the website notice, terms and release on 2027-01-01.
+    noticeApproved: true,
+    effectiveDate: "2027-01-01",
   }),
   waitlist: Object.freeze({
     enabled: true,
