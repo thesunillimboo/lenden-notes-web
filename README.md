@@ -66,7 +66,7 @@ Read [CONTENT_GUIDE.md](CONTENT_GUIDE.md) before adding Markdown. The blog and h
 
 The website is statically generated. Public metadata and store links are in `src/config/site.mjs`. No secrets or backend credentials are required at this stage. `PUBLIC_SITE_MODE` defaults to non-indexable preview mode; an approved production deployment requires both the committed `siteConfig.search.releaseApproved: true` and `PUBLIC_SITE_MODE=public`. Until both are satisfied the sitemap is empty and every page remains noindex. See [SEO_AND_DISCOVERABILITY.md](SEO_AND_DISCOVERABILITY.md). See `.env.example`.
 
-Deployment is planned through GitHub → Coolify → DigitalOcean. Node 24 builds `dist/`; a static web server will serve the result. The deployment configuration and migration are a later release milestone, not part of this foundation. Keep the existing Vite site and privacy policy links working until the Astro release is tested and approved.
+Deployment uses GitHub → Coolify → DigitalOcean. The v0.9 Dockerfile builds with Node 24 and serves only `dist/` using Nginx. See [DEPLOYMENT.md](DEPLOYMENT.md), [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) and [SECURITY_REVIEW.md](SECURITY_REVIEW.md). Keep the existing Vite site and privacy policy links working until the Astro release is tested and explicitly approved. Docker/container CI and protected staging must pass before cutover.
 
 ## Working on the project
 

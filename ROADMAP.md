@@ -1,6 +1,6 @@
 # LenDen Notes Web — roadmap
 
-**Current milestone:** v0.8 store and launch polish · **Target:** v1.0 production release
+**Current milestone:** v0.9 release candidate and deployment preparation · **Target:** v1.0 production release
 
 The version numbers are project milestones, not released versions. Complete the acceptance criteria before moving to the next milestone. Do not hold back a useful first release for speculative features.
 
@@ -76,10 +76,14 @@ Acceptance: the same design language composes a small useful page; accessible re
 
 ## v0.9–v1.0 — Phase 9: QA, migration and release
 
-- [ ] Clean install/check/format/build, responsive and keyboard tests, broken links, accessibility and representative mobile performance.
-- [ ] Re-run the dependency audit, review the remaining SVG/DOM parsing advisory chain and remediate or explicitly accept documented risk before production.
-- [ ] Confirm published Android/iOS availability, accurate feature claims and valid store links; test every privacy/support URL currently referenced by apps/stores, especially the legacy `/#privacy-policy` fragment, with an explicit compatibility plan.
-- [ ] Create lean deployment config, test Coolify preview without indexing, document rollback to Vite.
+- [x] Clean install/check/format/build, responsive and keyboard tests, internal link checks, automated accessibility and representative simulated mobile performance preflight.
+- [ ] Verify on actual staged container and representative real devices; field performance after launch.
+- [x] Re-run dependency audit and document the residual SVG/DOM parsing advisory chain in SECURITY_REVIEW.md.
+- [ ] Resolve or explicitly accept documented risk before production, including actual container base image review.
+- [x] Recheck public Android listing and both official privacy URL spellings, legacy fragment and direct privacy route in static preview. iOS still coming soon.
+- [ ] Confirm actual app interactions, current screenshots, support/privacy contacts, and privacy URLs through protected Coolify preview and after cutover.
+- [x] Create lean Dockerfile/Nginx deployment config, add CI HTTP smoke test, document staging and rollback to Vite.
+- [ ] Container CI and actual protected Coolify preview pass; review [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 - [ ] Owner approves preview, policy text and cutover; approve both indexing switches, configure production mode, domain/HTTPS, smoke test after deploy and submit sitemap to Search Console.
 - [ ] Tag v1.0 only after public site passes checks; retire legacy deployment only once safe (retain repo/history).
 

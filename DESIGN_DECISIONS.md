@@ -103,3 +103,9 @@ At approved release allow ordinary search crawlers and OAI-SearchBot; provisiona
 **Status:** Accepted direction (1 January 2027); artwork/branding review before public cutover.
 
 Use Google's unmodified English Google Play badge, obtained from https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png (646 × 250 PNG, includes clear space). Serve it locally, retain the existing verified-config destination and accessible link name, and preserve its aspect ratio and colours. See [Google's brand guidance](https://developer.android.com/distribute/marketing-tools/brand-guidelines). For iOS, the owner approved coming-soon messaging rather than an unconfirmed release date or a disabled/fake App Store button. When a public listing is verified, configure its URL centrally and source the appropriate Apple badge.
+
+## DD-017 — Static release image and separate cutover
+
+**Status:** Implemented as v0.9 candidate; production not approved (1 January 2027).
+
+Build with Node 24 and npm ci, then copy only Astro's static output into Nginx stable Alpine. Avoid Nixpacks version drift, public Node runtime and SPA fallback. Serve a real 404, privacy directory redirect, health endpoint, cache policy and basic response headers. Reject an unapproved public Docker build; stage privately and keep the legacy Vite resource and rollback path. CI validates the actual preview image without deploying. Container tag digests, proxy logging, final legal notices, residual vulnerability acceptance, real app checks and actual Coolify/HTTPS remain owner release gates.

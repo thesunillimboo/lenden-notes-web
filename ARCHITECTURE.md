@@ -13,7 +13,7 @@ GitHub → CI validation → Coolify → DigitalOcean static hosting
                                   (production cutover after approval)
 ```
 
-Use Node 24 throughout local development, CI and production build. `npm ci` installs the same lockfile; the static output lives in `dist/`. No backend is needed for the initial website.
+Use Node 24 throughout local development, CI and production build. `npm ci` installs the same lockfile; the static output lives in `dist/`. The two-stage Dockerfile builds Astro, then serves only static files via Nginx on port 80. No Node runtime, backend or database is needed for the initial website. See DEPLOYMENT.md for protected staging and rollback.
 
 ## 2. Repository structure
 
