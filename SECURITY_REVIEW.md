@@ -16,6 +16,6 @@ Npm suggests a major **downgrade** of Astro to 5.15.9; do not run npm audit fix 
 - Serving rules return real 404, preserve security headers, revalidate stable URLs and cache fingerprinted assets.
 - HTTPS termination/routing, proxy-level access control, logs, base image vulnerability review and actual container execution must be verified on the selected host. Mutable supported base image tags are used here; record pulled digests and review/rebuild for fixes.
 - CI builds and tests loopback-only preview; actual CI result remains a gate.
-- No automatic production deployment. Owner must explicitly review/accept unresolved findings if no safe patch exists before release.
+- No automatic production deployment. The owner explicitly accepted documented residual risk on 1 January 2027; dependency versions are unchanged and ongoing monitoring remains necessary.
 
 This is a scoped dependency review, not a penetration test, a complete vulnerability assessment or an approval of residual risk.

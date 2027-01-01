@@ -85,7 +85,8 @@ Acceptance: the same design language composes a small useful page; accessible re
 - [x] Create lean Dockerfile/Nginx deployment config, add CI HTTP smoke test, document staging and rollback to Vite.
 - [ ] Container CI and actual protected Coolify preview pass; review [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 - [x] Prepare Facebook link and iOS-only waitlist, gated by public and legal approvals; preserve legacy waitlist fragment.
-- [ ] Owner approves preview, policy text and cutover; approve both indexing switches, configure production mode, domain/HTTPS, smoke test after deploy and submit sitemap to Search Console.
+- [x] Owner approved scope, legal text and public production release on 1 January 2027.
+- [ ] Verify actual production mode, domain/HTTPS, smoke test after deploy and submit sitemap to Search Console.
 - [ ] Tag v1.0 only after public site passes checks; retire legacy deployment only once safe (retain repo/history).
 
 ## After v1.0
