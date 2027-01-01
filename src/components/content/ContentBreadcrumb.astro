@@ -1,0 +1,47 @@
+---
+import { siteConfig } from "../../config/site.mjs";
+interface Props {
+  kind: "blog" | "help";
+}
+const { kind } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li>
+      <a href={siteConfig.paths.home}>Home</a>
+    </li>
+    <li>
+      <span aria-hidden="true">/</span>
+      <a href={siteConfig.paths[kind]}>
+        {kind === "blog" ? "Blog" : "Help Centre"}
+      </a>
+    </li>
+  </ol>
+</nav>
+<style>
+  .breadcrumb {
+    margin-bottom: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+  ol,
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    list-style: none;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    color: var(--color-primary-dark);
+    font-weight: var(--font-weight-medium);
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

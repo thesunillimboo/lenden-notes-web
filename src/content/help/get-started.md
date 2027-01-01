@@ -3,7 +3,7 @@ title: "Getting started with LenDen Notes"
 description: "Find your way around Home, the person ledger and Who's Due in the Android app."
 category: "Getting started"
 lastReviewed: "2027-01-01"
-draft: true
+draft: false
 related: [add-a-record, recording-a-repayment, finding-due-records]
 ---
 

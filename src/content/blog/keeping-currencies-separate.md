@@ -4,7 +4,7 @@ description: "How to organise informal money records involving different currenc
 category: "Everyday money records"
 author: "LenDen Notes"
 publishDate: "2027-01-01"
-draft: true
+draft: false
 related: [keeping-track-of-money, tracking-partial-repayments]
 ---
 

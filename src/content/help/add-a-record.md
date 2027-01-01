@@ -3,7 +3,7 @@ title: "How to add money you lent or borrowed"
 description: "Create a new record with the correct person, amount, currency and lending or borrowing direction."
 category: "Getting started"
 lastReviewed: "2027-01-01"
-draft: true
+draft: false
 related: [get-started, recording-a-repayment, finding-due-records]
 ---
 

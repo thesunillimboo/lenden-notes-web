@@ -1,6 +1,6 @@
 # LenDen Notes Web — roadmap
 
-**Current milestone:** v0.6 blog and help centre · **Target:** v1.0 production release
+**Current milestone:** v0.7 search and AI discoverability · **Target:** v1.0 production release
 
 The version numbers are project milestones, not released versions. Complete the acceptance criteria before moving to the next milestone. Do not hold back a useful first release for speculative features.
 
@@ -48,22 +48,25 @@ Acceptance: the same design language composes a small useful page; accessible re
 - [x] Download (Google Play, truthful iOS status), features and how-it-works pages.
 - [x] About, Contact, FAQ, privacy policy handoff, draft terms and useful 404.
 - [ ] Approve website privacy notice and terms; verify legal operator, contact, actual data practices and app policy before cutover. See LEGAL_REVIEW.md.
-- [ ] Confirm current mobile release features, screenshot recency and sample data, store URLs, privacy practices and support channels with owner; remove explicit product noindex only on approved release.
+- [ ] Confirm current mobile release features, screenshot recency and sample data, store URLs, privacy practices and support channels with owner; enable the central release indexing gate only on approved release.
 
 ## v0.6 — Phase 7: initial content
 
 - [x] Blog and help listing pages using published-content helpers, linked to shared navigation and detail layouts.
 - [x] Three educational articles and four app guides drafted for editorial review, with an isolated local review command.
-- [ ] Owner approves the actual content, confirms screenshot recency and tests the exact app flows; set final publication/review dates and publish approved entries.
+- [x] Owner editorially approved all seven entries on 1 January 2027; include them in normal builds.
+- [ ] Owner confirms screenshot recency and tests the exact app flows before public launch.
 - [x] Draft introductory guides for adding a record, repayment and finding due records using official listing screenshots; link to relevant help and product pages. Live-release interaction testing remains pending.
 - [x] Support distinct topics rather than dozens of thin pages; feature-specific pages can expand later.
 
 ## v0.7 — Phase 8: discoverability
 
 - [x] Reusable SEO head: titles, descriptions, canonical, robots and social metadata with preview guard.
-- [ ] Page-specific metadata and approved share images, XML sitemap, robots.txt and appropriate truthful structured data.
-- [ ] Human-first clear content, internal links, semantic HTML and accessibility.
-- [ ] Review analytics provider/privacy and consent decisions; verify search indexing settings on release.
+- [x] Page-specific metadata, branded share image for owner review, XML sitemap, robots.txt and truthful structured data.
+- [x] Dual indexing gate and tests for preview, unapproved public mode, approved preview and simulated approved public mode.
+- [x] Human-first content, visible breadcrumbs, internal links and semantic HTML. Responsive/keyboard smoke checks; full pre-launch accessibility review remains.
+- [x] Document search/AI strategy, crawler choices and measurement plan in SEO_AND_DISCOVERABILITY.md; no analytics scripts yet.
+- [ ] Owner reviews crawler/analytics/privacy/consent choices; verify public indexing after launch.
 
 ## v0.9–v1.0 — Phase 9: QA, migration and release
 
@@ -71,7 +74,7 @@ Acceptance: the same design language composes a small useful page; accessible re
 - [ ] Re-run the dependency audit, review the remaining SVG/DOM parsing advisory chain and remediate or explicitly accept documented risk before production.
 - [ ] Confirm published Android/iOS availability, accurate feature claims and valid store links; test every privacy/support URL currently referenced by apps/stores, especially the legacy `/#privacy-policy` fragment, with an explicit compatibility plan.
 - [ ] Create lean deployment config, test Coolify preview without indexing, document rollback to Vite.
-- [ ] Owner approves preview, policy text and cutover; configure production mode, domain/HTTPS, smoke test after deploy and submit sitemap to Search Console.
+- [ ] Owner approves preview, policy text and cutover; approve both indexing switches, configure production mode, domain/HTTPS, smoke test after deploy and submit sitemap to Search Console.
 - [ ] Tag v1.0 only after public site passes checks; retire legacy deployment only once safe (retain repo/history).
 
 ## After v1.0

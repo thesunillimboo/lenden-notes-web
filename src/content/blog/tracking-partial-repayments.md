@@ -4,7 +4,7 @@ description: "Understand why the initial amount and each repayment should be rec
 category: "Repayments"
 author: "LenDen Notes"
 publishDate: "2027-01-01"
-draft: true
+draft: false
 related: [keeping-track-of-money, keeping-currencies-separate]
 ---
 

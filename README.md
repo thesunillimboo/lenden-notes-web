@@ -46,24 +46,25 @@ public/             # Static assets
 .github/workflows/  # Pull request and main-branch validation
 ```
 
-Read [CONTENT_GUIDE.md](CONTENT_GUIDE.md) before adding Markdown. The blog and help detail routes generate only approved, non-future-dated entries; listing pages will follow. Draft files are publicly readable in the repository, not published website pages.
+Read [CONTENT_GUIDE.md](CONTENT_GUIDE.md) before adding Markdown. The blog and help detail routes generate only approved, non-future-dated entries; both listings and sitemap use the same publication filter. Draft files are publicly readable in the repository, not published website pages.
 
 ## Documentation
 
-| File                                       | Responsibility                             |
-| ------------------------------------------ | ------------------------------------------ |
-| [PROJECT.md](PROJECT.md)                   | Product context, scope, current state      |
-| [ARCHITECTURE.md](ARCHITECTURE.md)         | Technical structure and conventions        |
-| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)       | Brand, visual and accessibility rules      |
-| [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | Important decision records                 |
-| [ROADMAP.md](ROADMAP.md)                   | Milestones and acceptance criteria         |
-| [CONTENT_GUIDE.md](CONTENT_GUIDE.md)       | Editorial content and publication workflow |
-| [DEVLOG.md](DEVLOG.md)                     | Development history and actual checks      |
-| [AGENTS.md](AGENTS.md)                     | Contributor and AI coding instructions     |
+| File                                                     | Responsibility                                    |
+| -------------------------------------------------------- | ------------------------------------------------- |
+| [PROJECT.md](PROJECT.md)                                 | Product context, scope, current state             |
+| [ARCHITECTURE.md](ARCHITECTURE.md)                       | Technical structure and conventions               |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)                     | Brand, visual and accessibility rules             |
+| [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md)               | Important decision records                        |
+| [ROADMAP.md](ROADMAP.md)                                 | Milestones and acceptance criteria                |
+| [CONTENT_GUIDE.md](CONTENT_GUIDE.md)                     | Editorial content and publication workflow        |
+| [SEO_AND_DISCOVERABILITY.md](SEO_AND_DISCOVERABILITY.md) | Search strategy, technical SEO and release checks |
+| [DEVLOG.md](DEVLOG.md)                                   | Development history and actual checks             |
+| [AGENTS.md](AGENTS.md)                                   | Contributor and AI coding instructions            |
 
 ## Configuration and deployment
 
-The website is statically generated. Public metadata and store links are in `src/config/site.mjs`. No secrets or backend credentials are required at this stage. `PUBLIC_SITE_MODE` defaults to non-indexable preview mode; an approved production deployment will set it to `public` and publish only completed indexable pages. See `.env.example`.
+The website is statically generated. Public metadata and store links are in `src/config/site.mjs`. No secrets or backend credentials are required at this stage. `PUBLIC_SITE_MODE` defaults to non-indexable preview mode; an approved production deployment requires both the committed `siteConfig.search.releaseApproved: true` and `PUBLIC_SITE_MODE=public`. Until both are satisfied the sitemap is empty and every page remains noindex. See [SEO_AND_DISCOVERABILITY.md](SEO_AND_DISCOVERABILITY.md). See `.env.example`.
 
 Deployment is planned through GitHub → Coolify → DigitalOcean. Node 24 builds `dist/`; a static web server will serve the result. The deployment configuration and migration are a later release milestone, not part of this foundation. Keep the existing Vite site and privacy policy links working until the Astro release is tested and approved.
 
