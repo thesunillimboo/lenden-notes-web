@@ -4,7 +4,7 @@ description: "A practical way to remember who owes you money, what has been repa
 category: "Everyday money records"
 author: "LenDen Notes"
 publishDate: "2027-01-01"
-draft: true
+draft: false
 related: [tracking-partial-repayments, keeping-currencies-separate]
 ---
 

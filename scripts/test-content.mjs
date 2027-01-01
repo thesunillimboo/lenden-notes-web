@@ -79,7 +79,7 @@ function help(id, extra = "") {
   write(
     `src/content/help/${id}.md`,
     `---
-title: "Fixture ${id}"
+title: "Fixture help ${id}"
 description: "Synthetic help description."
 category: "Test"
 lastReviewed: "${fixtureDate}"
@@ -98,7 +98,8 @@ function html(route) {
   return readFileSync(join(work, "dist", route, "index.html"), "utf8");
 }
 
-function verifyRoutes(mode) {
+function verifyRoutes(mode, approved = false) {
+  const indexable = mode === "public" && approved;
   const article = html("blog/fixture-article");
   const guide = html("help/fixture-guide");
   const blogIndex = html("blog");
@@ -133,7 +134,7 @@ function verifyRoutes(mode) {
     }
   }
   for (const page of [blogIndex, helpIndex]) {
-    if (mode === "preview")
+    if (!indexable)
       assert.match(page, /name="robots" content="noindex, nofollow"/);
     else assert.match(page, /name="robots" content="index, follow"/);
   }
@@ -143,7 +144,14 @@ function verifyRoutes(mode) {
   assert.match(relatedArticle, /<img[^>]+alt="Fixture illustration"/);
   const legal = html("fixture-legal");
   const home = html("");
-  assert.match(home, /href="\/blog\/fixture-article\/"/);
+  assert.match(
+    home,
+    /href="\/blog\/(?:keeping-track-of-money|fixture-article)\/"/,
+  );
+  assert.doesNotMatch(
+    home,
+    /href="\/blog\/fixture-(?:draft|default-draft|future|future-publish)\/"/,
+  );
   const productPages = [
     home,
     html("features"),
@@ -186,14 +194,19 @@ function verifyRoutes(mode) {
     assert.equal((page.match(/<h1(?:\s|>)/g) ?? []).length, 1);
     assert.equal((page.match(/<main(?:\s|>)/g) ?? []).length, 1);
     assert.match(page, /href="#main-content"/);
+    const executable = page.replace(
+      /<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g,
+      "",
+    );
+    if (!indexable) assert.doesNotMatch(page, /application\/ld\+json/);
     if (page === home) {
-      assert.equal((page.match(/<script(?:\s|>)/g) ?? []).length, 1);
+      assert.equal((executable.match(/<script(?:\s|>)/g) ?? []).length, 1);
       assert.match(page, /window\.location\.hash === "#privacy-policy"/);
       assert.match(page, /window\.location\.replace\(privacyPath\)/);
       assert.match(page, /privacyPath = "\/privacy-policy\/"/);
       assert.match(page, /id="privacy-policy"/);
     } else {
-      assert.doesNotMatch(page, /<script(?:\s|>)/);
+      assert.doesNotMatch(executable, /<script(?:\s|>)/);
     }
     for (const [, path] of page.matchAll(/href="(\/(?!\/)[^"#?]*)[^"]*"/g)) {
       // Includes stylesheet/favicon links and every site-relative navigation target.
@@ -220,7 +233,7 @@ function verifyRoutes(mode) {
       );
     }
   }
-  for (const page of supportPages) {
+  for (const page of indexable ? supportPages.slice(3) : supportPages) {
     assert.match(page, /name="robots" content="noindex, nofollow"/);
     assert.doesNotMatch(page, /rel="canonical"/);
   }
@@ -250,10 +263,15 @@ function verifyRoutes(mode) {
   assert.match(guide, /href="\/help\/fixture-related\/"/);
   assert.doesNotMatch(guide, /href="\/help\/fixture-draft\/"/);
   assert.match(legal, /Effective date:/);
-  // Keep product pages non-indexable until approved public cutover.
+  // The public release config and environment must both permit indexing.
   for (const page of productPages) {
-    assert.match(page, /name="robots" content="noindex, nofollow"/);
-    assert.doesNotMatch(page, /rel="canonical"/);
+    assert.match(
+      page,
+      indexable
+        ? /name="robots" content="index, follow"/
+        : /name="robots" content="noindex, nofollow"/,
+    );
+    if (!indexable) assert.doesNotMatch(page, /rel="canonical"/);
     for (const path of ["/download/", "/features/", "/how-it-works/"]) {
       assert.ok(page.includes(`href="${path}"`), `Missing navigation: ${path}`);
     }
@@ -303,7 +321,7 @@ function verifyRoutes(mode) {
     [article, "blog/fixture-article/"],
     [guide, "help/fixture-guide/"],
   ]) {
-    if (mode === "public") {
+    if (indexable) {
       assert.match(page, /name="robots" content="index, follow"/);
       assert.ok(
         page.includes(`rel="canonical" href="https://lendennotes.com/${path}"`),
@@ -319,7 +337,7 @@ function verifyRoutes(mode) {
       assert.doesNotMatch(page, /rel="canonical"|property="og:url"/);
     }
   }
-  if (mode === "public") {
+  if (indexable) {
     assert.match(article, /property="og:type" content="article"/);
     assert.match(
       article,
@@ -331,8 +349,104 @@ function verifyRoutes(mode) {
       /property="og:image" content="https:\/\/lendennotes\.com\/fixture-card\.png"/,
     );
     assert.match(article, /name="twitter:card" content="summary_large_image"/);
-    assert.match(guide, /name="twitter:card" content="summary"/);
-    assert.doesNotMatch(guide, /property="og:image"/);
+    assert.match(guide, /name="twitter:card" content="summary_large_image"/);
+    assert.match(
+      guide,
+      /property="og:image" content="https:\/\/lendennotes\.com\/social\/og-default.png"/,
+    );
+    assert.match(home, /property="og:image:width" content="1200"/);
+    assert.match(home, /property="og:image:height" content="630"/);
+    const graph = (page) =>
+      JSON.parse(
+        page.match(
+          /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/,
+        )[1],
+      )["@graph"];
+    const app = graph(home).find(
+      (node) => node["@type"] === "SoftwareApplication",
+    );
+    assert.equal(app.name, "LenDen Notes");
+    assert.equal(app.operatingSystem, "Android");
+    assert.ok(
+      app.downloadUrl.includes(
+        "https://play.google.com/store/apps/details?id=com.nepalifx.lendennotes",
+      ),
+    );
+    assert.ok(
+      !("aggregateRating" in app) && !("offers" in app) && !("review" in app),
+    );
+    assert.ok(graph(home).some((node) => node["@type"] === "WebSite"));
+    const posting = graph(article).find(
+      (node) => node["@type"] === "BlogPosting",
+    );
+    assert.equal(posting.author.name, "Fixture author");
+    assert.equal(posting.datePublished, "2020-01-01");
+    assert.equal(posting.dateModified, "2020-02-01");
+    assert.ok(graph(guide).some((node) => node["@type"] === "BreadcrumbList"));
+    assert.match(guide, /aria-label="Breadcrumb"/);
+    assert.ok(!graph(faq).some((node) => node["@type"] === "FAQPage"));
+  }
+  const robots = readFileSync(join(work, "dist", "robots.txt"), "utf8");
+  const sitemap = readFileSync(join(work, "dist", "sitemap.xml"), "utf8");
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (match) => match[1],
+  );
+  const actualCanonicals = [];
+  const actualTitles = new Set();
+  for (const file of readdirSync(join(work, "dist"), {
+    recursive: true,
+  }).filter((name) => name.endsWith(".html"))) {
+    const markup = readFileSync(join(work, "dist", file), "utf8");
+    const canonical = markup.match(/rel="canonical" href="([^"]+)"/)?.[1];
+    const canIndex = markup.includes('name="robots" content="index, follow"');
+    assert.equal(
+      Boolean(canonical),
+      canIndex,
+      `Canonical/index mismatch: ${file}`,
+    );
+    if (canIndex) {
+      assert.ok(canonical.startsWith("https://lendennotes.com/"));
+      assert.ok(
+        markup.includes('property="og:url" content="' + canonical + '"'),
+      );
+      assert.ok(markup.includes('name="description"'));
+      assert.ok(markup.includes('property="og:image"'));
+      const title = markup.match(/<title>([^<]+)<\/title>/)?.[1];
+      assert.ok(
+        title && !actualTitles.has(title),
+        `Missing/duplicate title: ${file}`,
+      );
+      actualTitles.add(title);
+      actualCanonicals.push(canonical);
+      assert.ok(markup.includes('type="application/ld+json"'));
+    } else {
+      assert.match(markup, /name="robots" content="noindex, nofollow"/);
+      assert.doesNotMatch(markup, /property="og:url"|application\/ld\+json/);
+    }
+  }
+  assert.equal(new Set(locs).size, locs.length);
+  assert.deepEqual(
+    locs.slice().sort(),
+    actualCanonicals.slice().sort(),
+    "Sitemap and indexable HTML must match exactly",
+  );
+  if (indexable) {
+    assert.match(robots, /Sitemap: https:\/\/lendennotes\.com\/sitemap.xml/);
+    assert.match(robots, /User-agent: OAI-SearchBot\nAllow: \/\n/);
+    assert.match(robots, /User-agent: GPTBot\nDisallow: \/\n/);
+    assert.ok(locs.includes("https://lendennotes.com/"));
+    assert.match(
+      sitemap,
+      /<loc>https:\/\/lendennotes\.com\/blog\/fixture-article\/<\/loc><lastmod>2020-02-01<\/lastmod>/,
+    );
+    assert.doesNotMatch(
+      sitemap,
+      /fixture-legal|privacy-policy|\/terms\/|404|fixture-(?:draft|future|default-draft)/,
+    );
+  } else {
+    assert.equal(locs.length, 0);
+    assert.match(robots, /User-agent: \*\nDisallow: \/\n/);
+    assert.doesNotMatch(robots, /Sitemap:/);
   }
 }
 
@@ -407,6 +521,17 @@ import LegalLayout from "../layouts/LegalLayout.astro";
 `,
   );
 
+  // Exercise both release flag values independently of the actual repository state.
+  const siteFile = join(work, "src/config/site.mjs");
+  const sourceConfig = readFileSync(siteFile, "utf8");
+  assert.match(sourceConfig, /releaseApproved: (?:true|false)/);
+  writeFileSync(
+    siteFile,
+    sourceConfig.replace(
+      /releaseApproved: (?:true|false)/,
+      "releaseApproved: false",
+    ),
+  );
   build("preview");
   verifyRoutes("preview");
   console.log(
@@ -418,9 +543,26 @@ import LegalLayout from "../layouts/LegalLayout.astro";
     });
 
   build("public");
-  verifyRoutes("public");
+  verifyRoutes("public", false);
   console.log(
-    "PASS: canonical, social and article metadata; preview/legal exceptions remain noindex.",
+    "PASS: an unapproved public-mode build remains entirely non-indexable.",
+  );
+  // Simulate an approved launch in the isolated fixture only.
+  const config = readFileSync(siteFile, "utf8");
+  assert.match(config, /releaseApproved: false/);
+  writeFileSync(
+    siteFile,
+    config.replace("releaseApproved: false", "releaseApproved: true"),
+  );
+  build("preview");
+  verifyRoutes("preview", true);
+  console.log(
+    "PASS: approved config without public mode is still non-indexable.",
+  );
+  build("public");
+  verifyRoutes("public", true);
+  console.log(
+    "PASS: approved public mode has matching sitemap, robots, canonicals, social metadata and truthful schema.",
   );
 
   blog("fixture-invalid", 'draft: false\nupdatedDate: "2019-12-31"\n');

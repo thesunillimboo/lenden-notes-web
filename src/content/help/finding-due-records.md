@@ -3,7 +3,7 @@ title: "How to find upcoming and overdue records"
 description: "Use Who's Due to find recorded repayment dates and distinguish money to receive from money to pay."
 category: "Managing records"
 lastReviewed: "2027-01-01"
-draft: true
+draft: false
 related: [add-a-record, recording-a-repayment, get-started]
 ---
 

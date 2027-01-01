@@ -84,7 +84,7 @@ Title, description, category and last-reviewed date are required. Optional `plat
 
 ## Current milestone
 
-The blog and Help Centre listings are implemented. Three initial educational articles and four app guides are complete drafts, not approved content. The guides were checked against the existing official Android store screenshots, not a live-device walkthrough. Confirm the actual released app's labels, save/repayment flows, version, anonymised screenshot suitability and dates before approving the guides. Dates in drafts are proposed review/publication dates; set actual dates at approval. Use `draft: false` only for approved entries.
+The blog and Help Centre listings are implemented. Three initial educational articles and four app guides were editorially approved on 1 January 2027 and now generate normal static routes. The guides were checked against existing official Android store screenshots, not a live-device walkthrough. Confirm the actual released app's labels, save/repayment flows, version and screenshot suitability before public cutover. Use `draft: false` only for approved entries; set the actual publication/review date upon approval. All pages remain non-indexable until both launch safeguards are enabled.
 
 To review the real layouts and draft content locally, run:
 

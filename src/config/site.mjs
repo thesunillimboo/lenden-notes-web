@@ -7,6 +7,19 @@ export const siteConfig = Object.freeze({
   url: "https://lendennotes.com",
   language: "en",
   themeColor: "#0F766E",
+  search: Object.freeze({
+    // Deliberately false until the owner approves the v1.0 release/cutover.
+    releaseApproved: false,
+    defaultShareImage: Object.freeze({
+      path: "/social/og-default.png",
+      alt: "LenDen Notes — Remember who owes what. Personal lending and borrowing tracker.",
+      width: 1200,
+      height: 630,
+    }),
+    // Search discovery and model-training preferences are independent.
+    // Keep the search crawler allowed at launch; training policy is owner-reviewable.
+    allowOpenAITraining: false,
+  }),
   paths: Object.freeze({
     home: "/",
     download: "/download/",

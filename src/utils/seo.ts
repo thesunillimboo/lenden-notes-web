@@ -10,6 +10,40 @@ export interface PageMeta {
   socialImage?: { path: string; alt: string };
   publishedTime?: string;
   modifiedTime?: string;
+  articleAuthor?: string;
+  reviewedTime?: string;
+}
+
+/** These routes are eligible only after BOTH public launch switches are set. */
+const { paths } = siteConfig;
+export const indexableStaticPaths: readonly string[] = [
+  paths.home,
+  paths.features,
+  paths.howItWorks,
+  paths.download,
+  paths.about,
+  paths.contact,
+  paths.faq,
+  paths.blog,
+  paths.help,
+];
+
+export function isPublicRelease(): boolean {
+  return (
+    siteConfig.search.releaseApproved &&
+    import.meta.env.PUBLIC_SITE_MODE === "public"
+  );
+}
+
+/** Static route allowlist plus published detail routes; deny everything else by default. */
+export function isIndexablePath(pathname: string, noindex = false): boolean {
+  const path = pathname.replace(/\/+$/, "") + "/";
+  return (
+    isPublicRelease() &&
+    !noindex &&
+    (indexableStaticPaths.includes(path) ||
+      /^\/(?:blog|help)\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(path))
+  );
 }
 
 /** Always use the configured production origin, never a preview hostname. */
@@ -21,7 +55,9 @@ export function canonicalUrl(pathname: string): string {
 }
 
 export function pageTitle(title: string = siteConfig.name): string {
-  return title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
+  return title.toLowerCase().includes(siteConfig.name.toLowerCase())
+    ? title
+    : `${title} | ${siteConfig.name}`;
 }
 
 /** Social cards must use an approved, local raster asset, not an SVG or remote URL. */

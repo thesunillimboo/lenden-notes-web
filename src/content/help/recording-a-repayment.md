@@ -3,7 +3,7 @@ title: "How to record a repayment"
 description: "Keep a separate entry for money paid back and check the outstanding balance in the person's ledger."
 category: "Managing records"
 lastReviewed: "2027-01-01"
-draft: true
+draft: false
 related: [add-a-record, get-started, finding-due-records]
 ---
 
