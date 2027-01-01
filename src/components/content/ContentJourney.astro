@@ -1,0 +1,72 @@
+---
+import Button from "../common/Button.astro";
+import { siteConfig } from "../../config/site.mjs";
+interface Props {
+  kind: "blog" | "help";
+}
+const { kind } = Astro.props;
+const { paths } = siteConfig;
+---
+
+<aside
+  class="journey"
+  aria-label={kind === "blog" ? "Try LenDen Notes" : "Need more help"}
+>
+  <div>
+    <h2>
+      {kind === "blog"
+        ? "Give your money records a place of their own."
+        : "Still need a hand?"}
+    </h2>
+    <p>
+      {kind === "blog"
+        ? "Record lending, borrowing and repayments in LenDen Notes."
+        : "Find more answers or get in touch with our support team."}
+    </p>
+  </div>
+  <div class="actions">
+    {kind === "blog" ? (
+      <>
+        <Button href={paths.download}>Get LenDen Notes</Button>
+        <Button href={paths.help} variant="secondary">
+          App guides
+        </Button>
+      </>
+    ) : (
+      <>
+        <Button href={paths.contact}>Contact support</Button>
+        <Button href={paths.faq} variant="secondary">
+          Read the FAQ
+        </Button>
+      </>
+    )}
+  </div>
+</aside>
+<style>
+  .journey {
+    margin-top: var(--space-7);
+    display: grid;
+    gap: var(--space-4);
+    padding: clamp(var(--space-5), 4vw, var(--space-6));
+    border: 1px solid var(--color-product-border);
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-lg);
+  }
+  h2 {
+    font-size: var(--font-size-2xl);
+    color: var(--color-primary-dark);
+  }
+  p {
+    margin-top: var(--space-2);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  @media (max-width: 479px) {
+    .actions {
+      flex-direction: column;
+    }
+  }
+</style>

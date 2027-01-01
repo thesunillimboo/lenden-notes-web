@@ -2,6 +2,8 @@
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import ReadingLayout from "./ReadingLayout.astro";
+import ContentJourney from "../components/content/ContentJourney.astro";
+import { siteConfig } from "../config/site.mjs";
 import RelatedLinks from "../components/common/RelatedLinks.astro";
 import { formatDate } from "../utils/dates";
 import type { NavLink } from "../config/navigation";
@@ -22,6 +24,9 @@ const { data, related = [] } = Astro.props;
   modifiedTime={data.updatedDate}
   socialImage={data.socialImage}
 >
+  <a slot="before" class="back-link" href={siteConfig.paths.blog}>
+    ← All articles
+  </a>
   <div slot="meta" class="article-meta">
     <span>By {data.author}</span>
     <span>
@@ -44,10 +49,25 @@ const { data, related = [] } = Astro.props;
     />
   )}
   <slot />
-  <RelatedLinks slot="after" title="Related articles" links={related} />
+  <div slot="after">
+    <RelatedLinks title="Related articles" links={related} />
+    <ContentJourney kind="blog" />
+  </div>
 </ReadingLayout>
 
 <style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    margin-bottom: var(--space-4);
+    color: var(--color-primary-dark);
+    font-weight: var(--font-weight-medium);
+  }
+  .back-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .article-meta {
     display: flex;
     flex-wrap: wrap;

@@ -14,13 +14,13 @@ The official public website for LenDen Notes, a lightweight personal ledger for 
 - **Legacy repository:** https://github.com/thesunillimboo/lendennotes-website (React/Vite; leave intact during the rebuild).
 - **Mobile app:** separate `lenden-notes-app` repository (React Native, Expo, local-first SQLite; no website scope expansion into the app).
 
-## Current status (31 December 2026)
+## Current status (1 January 2027)
 
 Android was publicly launched; the project record contains the Google Play URL in `src/config/site.mjs`. Verify that listing and all publicly advertised capabilities at release. iOS has been tested; public App Store approval/link is not confirmed here. Do not publish a fabricated store badge or URL. If not available, provide a truthful status or an opt-in waitlist when ready.
 
 The original Vite site was deployed previously. Current production deployment/DNS has not been reverified in this session. Its privacy policy is especially important to preserve: the existing source references `/#privacy-policy` (and has a suspect pathname check for a fragment). During migration, test the exact URLs used by app settings and both store listings; fragments require client-side handling, not just a server redirect.
 
-The Astro repo has the technical and UI foundations, approved logo, shared page layouts and SEO metadata, plus validated Markdown blog/help collections. The v0.4 homepage, features, how-it-works and download routes use authentic Android listing screenshots and a verified store URL. They remain explicitly non-indexable pending release approval; draft content remains unpublished. Next: trust, support, FAQ, legal and 404 pages (v0.5).
+The Astro repo has the technical and UI foundations, approved logo, shared page layouts and SEO metadata, plus validated Markdown blog/help collections. The v0.4 homepage, features, how-it-works and download routes use authentic Android listing screenshots and a verified store URL. They remain explicitly non-indexable pending release approval; draft content remains unpublished. Trust, support, FAQ, legal and 404 routes are implemented; legal approval remains pending. v0.6 includes blog/help indexes, seven review-ready drafts and a local editorial preview. Drafts remain excluded from normal builds.
 
 ## Website v1.0 scope
 

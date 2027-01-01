@@ -1,0 +1,94 @@
+---
+import MarketingLayout from "../../layouts/MarketingLayout.astro";
+import Section from "../../components/common/Section.astro";
+import Button from "../../components/common/Button.astro";
+import ContentGrid from "../../components/content/ContentGrid.astro";
+import ContentJourney from "../../components/content/ContentJourney.astro";
+import { getPublishedHelp, contentHref } from "../../utils/content";
+import { siteConfig } from "../../config/site.mjs";
+const guides = await getPublishedHelp();
+const categories = [...new Set(guides.map(({ data }) => data.category))].sort(
+  (a, b) => {
+    if (a === "Getting started") return -1;
+    if (b === "Getting started") return 1;
+    return a.localeCompare(b);
+  },
+);
+const { paths } = siteConfig;
+---
+
+<MarketingLayout
+  title="Help Centre"
+  description="Learn how to use LenDen Notes with practical guides for recording money, repayments, due dates and personal ledgers."
+  noindex={guides.length === 0}
+>
+  <Section labelledBy="help-title">
+    <div class="intro">
+      <h1 id="help-title">How can we help?</h1>
+      <p>
+        Find step-by-step guidance for getting started, keeping your records
+        organised and understanding the app.
+      </p>
+      <Button href={paths.faq} variant="secondary">
+        Frequently asked questions
+      </Button>
+    </div>
+    {categories.length > 0 ? (
+      <div class="groups">
+        {categories.map((category) => (
+          <section class="group">
+            <h2>{category}</h2>
+            <ContentGrid
+              headingLevel="h3"
+              items={guides
+                .filter(({ data }) => data.category === category)
+                .map(({ id, data }) => ({
+                  href: contentHref("help", id),
+                  title: data.title,
+                  description: data.description,
+                }))}
+            />
+          </section>
+        ))}
+      </div>
+    ) : (
+      <div class="empty">
+        <h2>App guides are on the way.</h2>
+        <p>Visit the FAQ for quick answers or learn how the app works.</p>
+        <Button href={paths.howItWorks} variant="secondary">
+          See how it works
+        </Button>
+      </div>
+    )}
+    <ContentJourney kind="help" />
+  </Section>
+</MarketingLayout>
+<style>
+  .intro {
+    max-width: var(--content-width);
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    margin-bottom: var(--space-7);
+  }
+  .intro p {
+    font-size: var(--font-size-lg);
+  }
+  .groups {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .group {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    background: var(--color-surface);
+  }
+</style>

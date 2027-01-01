@@ -12,6 +12,7 @@ const { title, description, ...meta } = Astro.props;
 
 <MarketingLayout {...meta} title={title} description={description}>
   <Container size="narrow" class="reading-container">
+    <slot name="before" />
     <article aria-labelledby="reading-title">
       <header class="reading-header">
         <h1 id="reading-title">{title}</h1>

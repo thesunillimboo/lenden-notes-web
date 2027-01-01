@@ -78,13 +78,23 @@ Title, description, category and last-reviewed date are required. Optional `plat
 1. Identify one real reader question and write a helpful answer.
 2. Confirm claims, current app screens, platform applicability, permissions and workflow against the released app. Use anonymised examples and approved images.
 3. Check the title, summary, author, category, dates, accessible headings, descriptive links, image alt text and related content.
-4. Keep `draft: true` until editorial approval. Review Markdown in a PR. To view an approved layout locally without changing the public repo, work on a local branch and explicitly set `draft: false` in the local copy; keep `PUBLIC_SITE_MODE` unset or `preview`. Never commit that change before approval.
+4. Keep `draft: true` until editorial approval. Review Markdown in a PR. Use `npm run review:content` to view dated drafts locally without changing the repository, normal build output or publication flags. Never commit a publication flag change before approval.
 5. After approval, set `draft: false`, use the real publication/review date, and run `npm run verify`. Verify the generated page at its intended route. Check that every manual link resolves; draft filtering cannot repair an incorrect link typed inside Markdown.
 6. Merge after checks pass. Publishing to the production site remains a separate approved deployment step.
 
 ## Current milestone
 
-Two draft outlines are included as starting points, not finished articles. Detail route generation and schemas are implemented; the listing pages, initial reviewed articles, real screenshots, search sitemap and public launch are later milestones.
+The blog and Help Centre listings are implemented. Three initial educational articles and four app guides are complete drafts, not approved content. The guides were checked against the existing official Android store screenshots, not a live-device walkthrough. Confirm the actual released app's labels, save/repayment flows, version, anonymised screenshot suitability and dates before approving the guides. Dates in drafts are proposed review/publication dates; set actual dates at approval. Use `draft: false` only for approved entries.
+
+To review the real layouts and draft content locally, run:
+
+```sh
+npm run review:content
+```
+
+Open http://127.0.0.1:4325/blog/ or http://127.0.0.1:4325/help/ (use the URL printed by Astro). Press Ctrl+C when finished. The command creates an isolated temporary copy, renders explicitly marked, already-dated drafts only within that copy and serves a noindex build on loopback. It does not change source Markdown, the normal `dist/` or any hosted site. Future dates still stay excluded. It is for owner review only; it is not a deployment command. `npm run review:content -- --check` builds and validates the copy without starting a server.
+
+Both ordinary preview and public builds still exclude drafts. On approval, update the relevant Markdown in a focused PR, amend the date to the actual approval/publication date and explicitly mark it published.
 
 Run `npm run test:content` to exercise synthetic entries in an isolated temporary project. The test builds preview and public-mode variants and verifies draft exclusion, related links, metadata and schema failures. The test fixtures never enter the actual website build.
 

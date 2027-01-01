@@ -1,6 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import ReadingLayout from "./ReadingLayout.astro";
+import ContentJourney from "../components/content/ContentJourney.astro";
+import { siteConfig } from "../config/site.mjs";
 import RelatedLinks from "../components/common/RelatedLinks.astro";
 import { formatDate } from "../utils/dates";
 import type { NavLink } from "../config/navigation";
@@ -20,6 +22,9 @@ const platformNames = data.platforms.map((platform) =>
   noindex={data.draft}
   socialImage={data.socialImage}
 >
+  <a slot="before" class="back-link" href={siteConfig.paths.help}>
+    ← All guides
+  </a>
   <div slot="meta" class="guide-meta">
     <span>
       Last reviewed{" "}
@@ -31,10 +36,25 @@ const platformNames = data.platforms.map((platform) =>
     {data.appVersion && <span>App version {data.appVersion}</span>}
   </div>
   <slot />
-  <RelatedLinks slot="after" title="Related guides" links={related} />
+  <div slot="after">
+    <RelatedLinks title="Related guides" links={related} />
+    <ContentJourney kind="help" />
+  </div>
 </ReadingLayout>
 
 <style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    margin-bottom: var(--space-4);
+    color: var(--color-primary-dark);
+    font-weight: var(--font-weight-medium);
+  }
+  .back-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .guide-meta {
     display: flex;
     flex-wrap: wrap;

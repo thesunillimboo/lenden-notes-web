@@ -85,3 +85,9 @@ Owner liked the softer surface in their local preview but reported a download li
 ## DD-013 — Trust pages and privacy compatibility (v0.5)
 
 Keep the approved visual system. Add About, Contact and native disclosure FAQ pages, grouped footer navigation and a static 404. Use the published support email until the owner confirms a different inbox. Preserve the existing app policy rather than assert new data practices. Show review-only website privacy and terms outlines in preview mode; never render those drafts in public mode. Keep all new routes explicitly non-indexable until the release gate. The sole client-script exception is an exact legacy homepage fragment redirect, with a visible footer anchor fallback for JavaScript-disabled visitors. No form, database, analytics or new package.
+
+## DD-014 — Content-led outreach and safe editorial review (v0.6)
+
+Keep educational articles separate from app-specific Help Centre guides. Both use the same filtered collection helpers as their detail routes. Display a responsive editorial card grid with natural titles and summaries, group help by category, and use clear backlink/related-content/download/support journeys. Do not invent decorative stock art or fabricated UI; guides reuse existing Android listing screenshots when they are relevant. Keep the approved colour and type system.
+
+Seven initial manuscripts remain explicitly draft until owner editorial approval and live-release workflow confirmation. The local review command builds an isolated, loopback-only, noindex copy without changing source flags or the normal output directory. Empty listings give useful links and stay noindex even in public mode. No CMS, database, JavaScript, dependency or deployment change.
