@@ -16,7 +16,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       PUBLIC_SITE_MODE: preview
       ASTRO_TELEMETRY_DISABLED: "1"
@@ -34,3 +34,15 @@ jobs:
         run: npm ci
       - name: Type check, formatting, build and content tests
         run: npm run verify
+
+      - name: Build static deployment image
+        run: docker build --build-arg PUBLIC_SITE_MODE=preview -t lenden-notes-preview .
+      - name: Exercise the deployment image on loopback
+        run: |
+          docker run --rm -d --name lenden-preview -p 127.0.0.1:8080:80 lenden-notes-preview
+          trap 'docker rm -f lenden-preview >/dev/null 2>&1 || true' EXIT
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8080/healthz; then break; fi
+            sleep 1
+          done
+          node scripts/smoke-deployment.mjs
