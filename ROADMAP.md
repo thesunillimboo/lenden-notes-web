@@ -1,6 +1,6 @@
 # LenDen Notes Web — roadmap
 
-**Current milestone:** v0.7 search and AI discoverability · **Target:** v1.0 production release
+**Current milestone:** v0.8 store and launch polish · **Target:** v1.0 production release
 
 The version numbers are project milestones, not released versions. Complete the acceptance criteria before moving to the next milestone. Do not hold back a useful first release for speculative features.
 
@@ -67,6 +67,12 @@ Acceptance: the same design language composes a small useful page; accessible re
 - [x] Human-first content, visible breadcrumbs, internal links and semantic HTML. Responsive/keyboard smoke checks; full pre-launch accessibility review remains.
 - [x] Document search/AI strategy, crawler choices and measurement plan in SEO_AND_DISCOVERABILITY.md; no analytics scripts yet.
 - [ ] Owner reviews crawler/analytics/privacy/consent choices; verify public indexing after launch.
+
+## v0.8 — Store and launch polish
+
+- [x] Use the original, recognisable Google Play badge on the homepage and download page.
+- [x] Use consistent coming-soon iPhone (iOS) wording on the homepage, download page and FAQ; no unverified App Store link or date.
+- [ ] Review store badge presentation and applicable branding requirements before production.
 
 ## v0.9–v1.0 — Phase 9: QA, migration and release
 

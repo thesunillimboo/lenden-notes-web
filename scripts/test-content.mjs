@@ -313,9 +313,15 @@ function verifyRoutes(mode, approved = false) {
         'href="https://play.google.com/store/apps/details?id=com.nepalifx.lendennotes"',
       ),
     );
+    assert.match(
+      page,
+      /<img[^>]*src="\/stores\/google-play-en\.png"[^>]*alt="Get it on Google Play"/,
+    );
     assert.doesNotMatch(page, /href="https:\/\/apps\.apple\.com/);
   }
-  assert.match(download, /App Store availability not yet confirmed/);
+  for (const page of [home, download, html("faq")]) {
+    assert.match(page, /coming soon to iPhone \(iOS\)/i);
+  }
   assert.match(legal, /name="robots" content="noindex, nofollow"/);
   for (const [page, path] of [
     [article, "blog/fixture-article/"],

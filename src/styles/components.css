@@ -80,6 +80,22 @@
   font-size: var(--font-size-xl);
 }
 
+/* Use Google's original badge, including its built-in clear space. */
+.store-link--google-play,
+.store-link--google-play:hover {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+}
+.store-link--google-play img {
+  display: block;
+  width: 216px;
+  max-width: 100%;
+  height: auto;
+}
+
 /* Repeated product imagery uses the same quiet, neutral stage. */
 .product-panel {
   display: grid;

@@ -97,3 +97,9 @@ Seven initial manuscripts remain explicitly draft until owner editorial approval
 The owner approved the initial seven manuscripts on 1 January 2027, so normal builds now include them. Public indexing is not authorised. Centralise index eligibility and require both the committed owner-release flag and explicit public-mode environment. Generate static sitemap/robots from the same rules and collection helpers; omit empty, missing, draft, future and non-indexable URLs. Use site-wide brand share imagery rendered from the existing approved logo, page-specific metadata, safe non-executable JSON-LD for actual visible entities and visible detail breadcrumbs. Do not add unverifiable prices, reviews, dates or FAQ/HowTo rich-result promises.
 
 At approved release allow ordinary search crawlers and OAI-SearchBot; provisionally disallow GPTBot training separately pending owner preference. Do not promise search/AI visibility. Use Search Console and Play Console as the initial measurement sources, and defer analytics scripts, consent design and data processing until review. See SEO_AND_DISCOVERABILITY.md and LEGAL_REVIEW.md.
+
+## DD-016 — Official store artwork and upcoming iOS release
+
+**Status:** Accepted direction (1 January 2027); artwork/branding review before public cutover.
+
+Use Google's unmodified English Google Play badge, obtained from https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png (646 × 250 PNG, includes clear space). Serve it locally, retain the existing verified-config destination and accessible link name, and preserve its aspect ratio and colours. See [Google's brand guidance](https://developer.android.com/distribute/marketing-tools/brand-guidelines). For iOS, the owner approved coming-soon messaging rather than an unconfirmed release date or a disabled/fake App Store button. When a public listing is verified, configure its URL centrally and source the appropriate Apple badge.

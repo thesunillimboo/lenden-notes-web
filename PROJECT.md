@@ -16,7 +16,7 @@ The official public website for LenDen Notes, a lightweight personal ledger for 
 
 ## Current status (1 January 2027)
 
-Android was publicly launched; the project record contains the Google Play URL in `src/config/site.mjs`. Verify that listing and all publicly advertised capabilities at release. iOS has been tested; public App Store approval/link is not confirmed here. Do not publish a fabricated store badge or URL. If not available, provide a truthful status or an opt-in waitlist when ready.
+Android was publicly launched; the project record contains the Google Play URL in `src/config/site.mjs`. Verify that listing and all publicly advertised capabilities at release. iOS has been tested; public App Store approval/link is not confirmed here. Do not publish a fabricated store badge or URL. The owner requested “Coming soon to iPhone (iOS)” messaging; no date, download badge or link until the public listing is confirmed.
 
 The original Vite site was deployed previously. Current production deployment/DNS has not been reverified in this session. Its privacy policy is especially important to preserve: the existing source references `/#privacy-policy` (and has a suspect pathname check for a fragment). During migration, test the exact URLs used by app settings and both store listings; fragments require client-side handling, not just a server redirect.
 
